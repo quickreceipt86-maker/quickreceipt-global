@@ -9,12 +9,12 @@
       --primary: #059669;
       --primary-dark: #065f46;
       --accent: #10b981;
-      --gold: #d97706;
-      --bg: #eef2f6;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #dbe3ec;
+      --border: #cbd5e1;
+      --cell-border: #94a3b8;
     }
 
     * {
@@ -24,80 +24,82 @@
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
-    body {
-      background: linear-gradient(180deg, #e8eef5 0%, #f4f7fa 100%);
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      font-size: 14px;
+      line-height: 1.4;
+      top: 0 !important;
     }
 
     header {
-      background: linear-gradient(135deg, #064e3b 0%, #059669 60%, #10b981 100%);
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
       color: #fff;
-      padding: 14px 22px;
+      padding: 10px 14px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 6px 20px rgba(6, 78, 59, 0.22);
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 50;
+      box-shadow: 0 3px 12px rgba(6, 78, 59, 0.2);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
     }
 
     .brand-icon {
       background: #fff;
       color: var(--primary-dark);
       font-weight: 900;
-      font-size: 18px;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      font-size: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
     }
 
     .brand h1 {
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: -0.3px;
+      white-space: nowrap;
     }
 
     .header-controls {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 7px;
+      flex-shrink: 0;
     }
 
-    /* Globe-only language switcher without "Google Translate" text */
     .globe-only-wrap {
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 15px;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.18s ease;
     }
 
-    .globe-only-wrap:hover {
-      transform: scale(1.07);
-      background: rgba(255, 255, 255, 0.3);
+    .globe-only-wrap:active {
+      transform: scale(0.9);
     }
 
     #google_translate_element {
@@ -119,136 +121,116 @@
       display: none !important;
     }
 
-    body {
-      top: 0 !important;
-    }
-
     .quota-pill {
       background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(6px);
-      padding: 7px 14px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      white-space: nowrap;
     }
 
     .btn-logout {
-      background: rgba(15, 23, 42, 0.25);
+      background: rgba(15, 23, 42, 0.28);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.2s ease;
-    }
-
-    .btn-logout:hover {
-      background: rgba(15, 23, 42, 0.42);
-      transform: translateY(-1px);
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .btn-logout:active {
-      transform: scale(0.96);
+      transform: scale(0.93);
     }
 
-    /* Auth Card */
     .auth-wrapper {
-      max-width: 580px;
-      margin: 28px auto;
-      padding: 0 16px;
+      max-width: 480px;
+      margin: 16px auto;
+      padding: 0 12px;
     }
 
     .panel {
       background: var(--card);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      min-width: 0;
     }
 
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 18px;
-      background: #eef2f6;
-      padding: 5px;
-      border-radius: 12px;
+      gap: 4px;
+      margin-bottom: 12px;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
     }
 
     .auth-tab {
-      padding: 10px;
+      padding: 7px;
       border: none;
-      border-radius: 9px;
-      font-weight: 800;
-      font-size: 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
       cursor: pointer;
       background: transparent;
       color: var(--muted);
-      transition: all 0.2s ease;
+      transition: all 0.16s ease;
     }
 
     .auth-tab.active {
       background: #fff;
       color: var(--primary-dark);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
     }
 
-    /* Main Workspace Layout */
     .app-container {
-      max-width: 1320px;
-      margin: 22px auto 44px auto;
-      padding: 0 18px;
+      max-width: 1200px;
+      margin: 12px auto 28px auto;
+      padding: 0 12px;
       display: none;
     }
 
     .top-nav-tabs {
       display: flex;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .nav-tab {
-      padding: 11px 22px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
       background: #fff;
       color: var(--text);
-      font-weight: 800;
-      font-size: 14px;
+      font-weight: 700;
+      font-size: 12px;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      transition: all 0.2s ease;
-    }
-
-    .nav-tab:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
+      transition: all 0.16s ease;
     }
 
     .nav-tab:active {
-      transform: scale(0.97);
+      transform: scale(0.95);
     }
 
     .nav-tab.active {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: var(--primary);
       color: #fff;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+      border-color: var(--primary);
     }
 
     .workspace-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 24px;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
       align-items: start;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 900px) {
       .workspace-grid {
         grid-template-columns: 1fr;
       }
@@ -257,11 +239,11 @@
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 9px;
+      margin-bottom: 10px;
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 520px) {
       .form-grid {
         grid-template-columns: 1fr;
       }
@@ -270,7 +252,8 @@
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 3px;
+      min-width: 0;
     }
 
     .form-group.full {
@@ -278,205 +261,235 @@
     }
 
     label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: #334155;
     }
 
     input, select {
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
+      width: 100%;
+      min-width: 0;
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
       color: var(--text);
       background: #f8fafc;
       outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     input:focus, select:focus {
       border-color: var(--primary);
       background: #fff;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
     }
 
-    /* Multi-source Logo Picker (Gemini-style multi-action bar) */
+    /* Logo Picker with Gemini-style Action Chips */
     .logo-picker-card {
-      border: 1.5px dashed #94a3b8;
-      border-radius: 12px;
-      padding: 12px;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 8px;
       background: #f8fafc;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 7px;
     }
 
     .logo-actions-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .logo-chip-btn {
-      padding: 8px 12px;
-      border-radius: 9px;
+      padding: 5px 10px;
+      border-radius: 999px;
       border: 1px solid #cbd5e1;
       background: #fff;
       color: #0f172a;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .logo-chip-btn:hover {
       background: #ecfdf5;
       border-color: var(--primary);
       color: var(--primary-dark);
-      transform: translateY(-1px);
     }
 
     .logo-chip-btn:active {
-      transform: scale(0.96);
-    }
-
-    .logo-preview-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      transform: scale(0.94);
     }
 
     .logo-preview-thumb {
-      width: 52px;
-      height: 52px;
+      width: 38px;
+      height: 38px;
       object-fit: contain;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
       background: #fff;
       display: none;
     }
 
-    .item-row {
-      display: grid;
-      grid-template-columns: 2.2fr 0.9fr 1.25fr auto;
-      gap: 8px;
-      margin-bottom: 9px;
-      align-items: center;
+    /* Row & Column Cells Grid for Input */
+    .cells-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--cell-border);
+      border-radius: 8px;
+      margin-top: 4px;
+      background: #fff;
+    }
+
+    table.input-cells-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.input-cells-grid th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 6px;
+      border: 1px solid var(--cell-border);
+      text-align: left;
+    }
+
+    table.input-cells-grid td {
+      padding: 4px;
+      border: 1px solid var(--cell-border);
+      vertical-align: middle;
+    }
+
+    table.input-cells-grid td.row-num {
+      text-align: center;
+      font-weight: 700;
+      color: var(--muted);
+      width: 28px;
+      background: #f8fafc;
+    }
+
+    table.input-cells-grid td input {
+      padding: 5px 6px;
+      font-size: 12px;
+      border-radius: 5px;
+      background: #fff;
     }
 
     .sig-box {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px;
       background: #f8fafc;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     canvas.sig-pad {
       width: 100%;
-      height: 105px;
+      height: 76px;
       background: #fff;
-      border: 1.5px dashed #94a3b8;
-      border-radius: 10px;
+      border: 1px dashed #94a3b8;
+      border-radius: 7px;
       touch-action: none;
       display: block;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
-    /* Tactile Animated Buttons */
+    /* Gemini-like Pill & Spring Buttons */
     .btn {
-      padding: 11px 16px;
-      border-radius: 11px;
+      padding: 8px 14px;
+      border-radius: 999px;
       border: none;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      font-size: 13px;
-      letter-spacing: 0.2px;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, opacity 0.15s ease;
     }
 
     .btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.04);
+      transform: translateY(-1.5px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
     }
 
     .btn:active {
-      transform: translateY(1px) scale(0.97);
+      transform: scale(0.94);
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.55;
       cursor: not-allowed;
       transform: none;
+      box-shadow: none;
     }
 
     .btn-add {
       background: #d1fae5;
       color: var(--primary-dark);
-      margin-top: 2px;
+      margin-top: 6px;
+      padding: 6px 12px;
+      font-size: 11px;
     }
 
     .btn-remove {
       background: #fee2e2;
       color: #b91c1c;
-      padding: 9px 11px;
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 6px;
     }
 
     .btn-clear {
       background: #e2e8f0;
       color: #334155;
-      padding: 6px 12px;
-      font-size: 12px;
-      margin-top: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      margin-top: 5px;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: var(--primary);
       color: #fff;
-      font-size: 14px;
-      box-shadow: 0 5px 14px rgba(5, 150, 105, 0.25);
     }
 
     .btn-save {
-      background: linear-gradient(135deg, #0284c7, #0369a1);
+      background: #0284c7;
       color: #fff;
-      font-size: 14px;
-      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.24);
     }
 
     .btn-share {
-      background: linear-gradient(135deg, #0f766e, #115e59);
+      background: #0f766e;
       color: #fff;
-      font-size: 14px;
-      box-shadow: 0 5px 14px rgba(15, 118, 110, 0.24);
     }
 
     .btn-secondary {
-      background: linear-gradient(135deg, #475569, #1e293b);
+      background: #334155;
       color: #fff;
-      font-size: 14px;
     }
 
     .btn-pay {
-      background: linear-gradient(135deg, #f59e0b, #b45309);
+      background: #d97706;
       color: #fff;
-      font-size: 14px;
-      box-shadow: 0 5px 14px rgba(217, 119, 6, 0.28);
     }
 
     .actions-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 7px;
+      margin-top: 12px;
     }
 
     .toast {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 13px;
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 700;
       display: none;
     }
@@ -485,36 +498,34 @@
       display: block;
       background: #dcfce7;
       color: #166534;
-      border: 1px solid #86efac;
     }
 
     .toast.error {
       display: block;
       background: #fee2e2;
       color: #991b1b;
-      border: 1px solid #fca5a5;
     }
 
     .paywall-banner {
       display: none;
       background: #fef3c7;
-      border: 1.5px solid #f59e0b;
+      border: 1px solid #f59e0b;
       color: #78350f;
-      padding: 14px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      font-size: 13px;
+      padding: 10px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 12px;
     }
 
-    /* Ornate Receipt / Invoice Card */
+    /* Styled Receipt / Invoice Card with Explicit Row & Column Cells */
     .receipt-paper {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, #ffffff 0%, #fafffd 100%);
-      border: 2px solid #a7f3d0;
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: 0 14px 32px rgba(6, 78, 59, 0.09);
+      background: #fff;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.07);
     }
 
     .receipt-top-ribbon {
@@ -522,7 +533,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 7px;
+      height: 5px;
       background: linear-gradient(90deg, #059669, #10b981, #f59e0b);
     }
 
@@ -532,11 +543,11 @@
       pointer-events: none;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      gap: 18px;
       align-items: center;
       justify-items: center;
-      opacity: 0.065;
-      font-size: 20px;
+      opacity: 0.06;
+      font-size: 15px;
       font-weight: 900;
       transform: rotate(-22deg);
       z-index: 0;
@@ -551,130 +562,138 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      border-bottom: 2px solid #d1fae5;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      gap: 12px;
+      border-bottom: 1.5px solid #d1fae5;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      gap: 8px;
     }
 
     .biz-brand {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 8px;
+      min-width: 0;
     }
 
     .receipt-logo {
-      width: 52px;
-      height: 52px;
+      width: 38px;
+      height: 38px;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 7px;
       border: 1px solid #d1fae5;
       background: #fff;
-      padding: 2px;
       display: none;
+      flex-shrink: 0;
     }
 
     .biz-brand h2 {
-      font-size: 19px;
+      font-size: 15px;
       font-weight: 800;
+      word-break: break-word;
     }
 
     .biz-brand p {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
+      word-break: break-word;
     }
 
     .doc-meta-right {
       text-align: right;
+      flex-shrink: 0;
     }
 
     .doc-pill {
       display: inline-block;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: var(--primary);
       color: #fff;
       font-weight: 800;
-      font-size: 12px;
-      padding: 5px 12px;
-      border-radius: 8px;
-      letter-spacing: 0.5px;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
     }
 
     .doc-meta-right p {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
-      margin-top: 5px;
+      margin-top: 3px;
     }
 
     .amount-hero {
       text-align: center;
-      padding: 14px 10px;
-      margin-bottom: 14px;
+      padding: 9px;
+      margin-bottom: 10px;
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
-      border-radius: 14px;
+      border-radius: 10px;
     }
 
     .amount-hero .big-amt {
-      font-size: 28px;
+      font-size: 21px;
       font-weight: 900;
       color: var(--primary-dark);
     }
 
     .amount-hero .status-tag {
       display: inline-block;
-      margin-top: 5px;
-      font-size: 11px;
+      margin-top: 3px;
+      font-size: 10px;
       font-weight: 800;
       color: #065f46;
       background: #d1fae5;
-      padding: 3px 12px;
+      padding: 2px 9px;
       border-radius: 999px;
-      letter-spacing: 0.5px;
     }
 
     .parties-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      padding: 12px 14px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      font-size: 12px;
+      border: 1px solid var(--cell-border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      overflow: hidden;
     }
 
-    .parties-grid .lbl {
+    .party-cell {
+      padding: 7px 9px;
+      background: #f8fafc;
+    }
+
+    .party-cell:first-child {
+      border-right: 1px solid var(--cell-border);
+    }
+
+    .party-cell .lbl {
       color: var(--muted);
       font-weight: 700;
-      margin-bottom: 2px;
+      font-size: 10px;
     }
 
-    .parties-grid .val {
+    .party-cell .val {
       font-weight: 800;
-      color: var(--text);
-      font-size: 13px;
+      font-size: 12px;
     }
 
     table.receipt-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 14px;
-      font-size: 13px;
+      margin-bottom: 10px;
+      font-size: 11px;
     }
 
     table.receipt-table th {
       background: #ecfdf5;
       color: #065f46;
       text-align: left;
-      padding: 8px 9px;
-      border-bottom: 1.5px solid #a7f3d0;
+      padding: 6px 7px;
+      border: 1px solid var(--cell-border);
       font-weight: 800;
     }
 
     table.receipt-table td {
-      padding: 8px 9px;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 7px;
+      border: 1px solid var(--cell-border);
     }
 
     table.receipt-table th.num,
@@ -685,11 +704,13 @@
     .total-line {
       display: flex;
       justify-content: space-between;
-      font-size: 17px;
+      font-size: 14px;
       font-weight: 900;
-      border-top: 2px solid #0f172a;
-      padding-top: 10px;
-      margin-bottom: 14px;
+      border: 1.5px solid #0f172a;
+      background: #f8fafc;
+      padding: 7px 9px;
+      border-radius: 7px;
+      margin-bottom: 10px;
       color: var(--primary-dark);
     }
 
@@ -697,16 +718,16 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 14px;
-      padding-top: 12px;
+      gap: 10px;
+      padding-top: 8px;
       border-top: 1px dashed #cbd5e1;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
     }
 
     .sig-img {
-      max-height: 54px;
-      max-width: 155px;
+      max-height: 42px;
+      max-width: 120px;
       object-fit: contain;
       display: none;
     }
@@ -717,49 +738,50 @@
 
     .search-bar {
       width: 100%;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .history-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
     }
 
     .history-card {
-      border: 1.5px solid var(--border);
+      border: 1px solid #cbd5e1;
       background: #f8fafc;
-      border-radius: 14px;
-      padding: 15px;
-      font-size: 13px;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 12px;
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .history-card:active {
+      transform: scale(0.98);
     }
 
     .history-card:hover {
       border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
     }
 
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.6);
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 100;
     }
 
     .modal {
       background: #fff;
-      max-width: 430px;
+      max-width: 380px;
       width: 100%;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+      border-radius: 14px;
+      padding: 18px;
     }
 
     @media print {
@@ -775,9 +797,7 @@
   <header>
     <div class="brand">
       <div class="brand-icon">QR</div>
-      <div>
-        <h1 class="notranslate">QuickReceipt</h1>
-      </div>
+      <h1 class="notranslate">QuickReceipt</h1>
     </div>
 
     <div class="header-controls">
@@ -785,7 +805,7 @@
         <span>🌐</span>
         <div id="google_translate_element"></div>
       </div>
-      <div class="quota-pill" id="quotaPill" style="display: none;">Free left: 5 / 5</div>
+      <div class="quota-pill" id="quotaPill" style="display: none;">Free: 5/5</div>
       <button class="btn-logout" id="logoutBtn" style="display: none;" onclick="logout()">Logout</button>
     </div>
   </header>
@@ -800,7 +820,7 @@
       <div id="registerForm">
         <div class="form-grid">
           <div class="form-group">
-            <label>Your Name (Issued By)</label>
+            <label>Your Name</label>
             <input type="text" id="regFullName" placeholder="Full name" />
           </div>
           <div class="form-group">
@@ -830,15 +850,13 @@
             <input type="text" id="regBizName" placeholder="Business or shop name" />
           </div>
           <div class="form-group">
-            <label>Business Phone / Email</label>
+            <label>Phone / Email</label>
             <input type="text" id="regBizContact" placeholder="Phone or email" />
           </div>
           <div class="form-group">
-            <label>Business Address</label>
+            <label>Address</label>
             <input type="text" id="regBizAddress" placeholder="Street, city, country" />
           </div>
-
-          <!-- Multi-method Logo Upload (Files, Camera, Link) -->
           <div class="form-group full">
             <label>Logo</label>
             <div class="logo-picker-card">
@@ -849,14 +867,12 @@
               </div>
               <input type="file" id="logoFileInput" accept="image/*" style="display: none;" onchange="handleLogoFile(this)" />
               <input type="file" id="logoCameraInput" accept="image/*" capture="environment" style="display: none;" onchange="handleLogoFile(this)" />
-              <input type="url" id="logoUrlInput" placeholder="Paste image link (https://...)" style="display: none;" oninput="applyLogoUrl(this.value)" />
-              <div class="logo-preview-row">
-                <img id="regLogoPreview" class="logo-preview-thumb" alt="Logo" />
-              </div>
+              <input type="url" id="logoUrlInput" placeholder="https://..." style="display: none;" oninput="applyLogoUrl(this.value)" />
+              <img id="regLogoPreview" class="logo-preview-thumb" alt="Logo" />
             </div>
           </div>
         </div>
-        <button class="btn btn-primary" style="width: 100%;" onclick="registerUser()">Create Account</button>
+        <button class="btn btn-primary" id="registerBtn" style="width: 100%;" onclick="registerUser()">Create Account</button>
       </div>
 
       <div id="loginForm" style="display: none;">
@@ -870,7 +886,7 @@
             <input type="password" id="loginPassword" placeholder="Password" />
           </div>
         </div>
-        <button class="btn btn-primary" style="width: 100%;" onclick="loginUser()">Login</button>
+        <button class="btn btn-primary" id="loginBtn" style="width: 100%;" onclick="loginUser()">Login</button>
       </div>
 
       <div id="authToast" class="toast"></div>
@@ -886,8 +902,8 @@
     <div class="workspace-grid" id="createView">
       <section class="panel editor-panel">
         <div class="paywall-banner" id="paywallBanner">
-          <strong>Free limit reached.</strong> Pay to continue creating receipts and invoices.
-          <div style="margin-top: 8px;">
+          <strong>Free limit reached.</strong> Pay to continue.
+          <div style="margin-top: 6px;">
             <button class="btn btn-pay" onclick="openPaymentModal()">Pay to Continue</button>
           </div>
         </div>
@@ -900,33 +916,42 @@
               <option value="INVOICE">Invoice</option>
             </select>
           </div>
-
           <div class="form-group">
             <label>Number</label>
             <input type="text" id="docNumber" oninput="updatePreview()" />
           </div>
-
           <div class="form-group">
             <label>Date</label>
             <input type="date" id="docDate" oninput="updatePreview()" />
           </div>
-
           <div class="form-group">
             <label>Customer Name</label>
             <input type="text" id="custName" placeholder="Customer name" oninput="updatePreview()" />
           </div>
-
           <div class="form-group full">
             <label>Customer Phone / Email</label>
-            <input type="text" id="custContact" placeholder="Customer phone or email" oninput="updatePreview()" />
+            <input type="text" id="custContact" placeholder="Phone or email" oninput="updatePreview()" />
           </div>
         </div>
 
-        <label>Items</label>
-        <div id="itemsContainer" style="margin-top: 6px;"></div>
-        <button type="button" class="btn btn-add" onclick="addItem()">+ Add Item</button>
+        <label>Items (Row & Column)</label>
+        <div class="cells-table-wrap">
+          <table class="input-cells-grid">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Del</th>
+              </tr>
+            </thead>
+            <tbody id="itemsCellsBody"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn btn-add" onclick="addItem()">+ Row</button>
 
-        <div class="form-group full" style="margin-top: 12px;">
+        <div class="form-group full" style="margin-top: 10px;">
           <label>Note</label>
           <input type="text" id="notes" placeholder="Optional note" oninput="updatePreview()" />
         </div>
@@ -939,7 +964,7 @@
 
         <div class="actions-bar">
           <button type="button" class="btn btn-save" id="saveBtn" onclick="saveDocument()">Save</button>
-          <button type="button" class="btn btn-share" onclick="shareReceiptCard()">Share</button>
+          <button type="button" class="btn btn-share" id="shareBtn" onclick="shareReceiptCard()">Share</button>
           <button type="button" class="btn btn-primary" onclick="window.print()">Print / PDF</button>
           <button type="button" class="btn btn-secondary" onclick="resetDocumentForm()">New</button>
         </div>
@@ -975,12 +1000,12 @@
             </div>
 
             <div class="parties-grid">
-              <div>
+              <div class="party-cell">
                 <div class="lbl">Customer</div>
                 <div class="val" id="prevCustName">-</div>
                 <div id="prevCustContact" style="color: var(--muted);"></div>
               </div>
-              <div style="text-align: right;">
+              <div class="party-cell" style="text-align: right;">
                 <div class="lbl">Issued By</div>
                 <div class="val" id="prevSellerName">-</div>
                 <div id="prevBizNameSmall" style="color: var(--muted);"></div>
@@ -990,6 +1015,7 @@
             <table class="receipt-table">
               <thead>
                 <tr>
+                  <th>#</th>
                   <th>Item</th>
                   <th class="num">Qty</th>
                   <th class="num">Unit Price</th>
@@ -1007,7 +1033,7 @@
             <div class="sig-display-row">
               <div>
                 <div id="prevNotes"></div>
-                <div style="margin-top: 4px; font-weight: 700;" class="notranslate">QuickReceipt</div>
+                <div style="margin-top: 3px; font-weight: 700;" class="notranslate">QuickReceipt</div>
               </div>
               <div style="text-align: right;">
                 <img id="prevSigImg" class="sig-img" alt="Signature" />
@@ -1027,11 +1053,11 @@
 
   <div class="modal-backdrop" id="paymentModal">
     <div class="modal">
-      <h3 style="margin-bottom: 8px;">Continue with QuickReceipt</h3>
-      <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
-        Your free limit has been reached. Confirm payment to continue creating receipts and invoices.
+      <h3 style="margin-bottom: 6px; font-size: 16px;">Continue with QuickReceipt</h3>
+      <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">
+        Free limit reached. Confirm payment to unlock unlimited receipts and invoices.
       </p>
-      <div style="display: flex; gap: 10px;">
+      <div style="display: flex; gap: 8px;">
         <button class="btn btn-pay" style="flex: 1;" onclick="confirmPayment()">Confirm Payment</button>
         <button class="btn btn-secondary" onclick="closePaymentModal()">Close</button>
       </div>
@@ -1060,9 +1086,9 @@
     let drawing = false;
 
     function toggleLogoUrlInput() {
-      const urlInput = document.getElementById('logoUrlInput');
-      urlInput.style.display = urlInput.style.display === 'none' ? 'block' : 'none';
-      if (urlInput.style.display === 'block') urlInput.focus();
+      const el = document.getElementById('logoUrlInput');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+      if (el.style.display === 'block') el.focus();
     }
 
     function applyLogoUrl(url) {
@@ -1076,29 +1102,47 @@
       }
     }
 
+    // Compress uploaded image so account creation & database stay fast
     function handleLogoFile(input) {
       const file = input.files && input.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
-        uploadedLogoData = e.target.result;
-        const thumb = document.getElementById('regLogoPreview');
-        thumb.src = uploadedLogoData;
-        thumb.style.display = 'block';
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 220;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          uploadedLogoData = c.toDataURL('image/jpeg', 0.75);
+          const thumb = document.getElementById('regLogoPreview');
+          thumb.src = uploadedLogoData;
+          thumb.style.display = 'block';
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    // Comma grouping helper for Qty and Unit Price without freezing typing
     function formatCommaInput(raw) {
       const cleaned = String(raw || '').replace(/[^0-9.]/g, '');
       if (!cleaned) return '';
       const parts = cleaned.split('.');
       const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-      if (parts.length > 1) {
-        return intPart + '.' + parts[1].slice(0, 2);
-      }
-      return intPart;
+      return parts.length > 1 ? `${intPart}.${parts[1].slice(0, 2)}` : intPart;
     }
 
     function parseCommaNumber(val) {
@@ -1114,10 +1158,10 @@
       function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
         const saved = canvas.toDataURL();
-        canvas.width = rect.width || 300;
-        canvas.height = rect.height || 105;
+        canvas.width = rect.width || 280;
+        canvas.height = rect.height || 76;
         ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 2;
         ctx.lineCap = 'round';
         if (saved && saved.length > 100) {
           const img = new Image();
@@ -1204,47 +1248,63 @@
       const el = document.getElementById('appToast');
       el.textContent = msg;
       el.className = 'toast ' + (isError ? 'error' : 'success');
-      setTimeout(() => { el.className = 'toast'; }, 4000);
+      setTimeout(() => { el.className = 'toast'; }, 3500);
     }
 
     async function registerUser() {
-      const payload = {
-        full_name: document.getElementById('regFullName').value.trim(),
-        email: document.getElementById('regEmail').value.trim(),
-        password: document.getElementById('regPassword').value,
-        currency: document.getElementById('regCurrency').value,
-        biz_name: document.getElementById('regBizName').value.trim(),
-        biz_contact: document.getElementById('regBizContact').value.trim(),
-        biz_address: document.getElementById('regBizAddress').value.trim(),
-        logo_url: uploadedLogoData
-      };
+      const btn = document.getElementById('registerBtn');
+      btn.disabled = true;
+      btn.textContent = 'Creating...';
+      try {
+        const payload = {
+          full_name: document.getElementById('regFullName').value.trim(),
+          email: document.getElementById('regEmail').value.trim(),
+          password: document.getElementById('regPassword').value,
+          currency: document.getElementById('regCurrency').value,
+          biz_name: document.getElementById('regBizName').value.trim(),
+          biz_contact: document.getElementById('regBizContact').value.trim(),
+          biz_address: document.getElementById('regBizAddress').value.trim(),
+          logo_url: uploadedLogoData
+        };
 
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!res.ok) return showAuthToast(data.error || 'Registration failed.', true);
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) return showAuthToast(data.error || 'Registration failed.', true);
 
-      onAuthenticated(data);
+        onAuthenticated(data);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+      }
     }
 
     async function loginUser() {
-      const payload = {
-        email: document.getElementById('loginEmail').value.trim(),
-        password: document.getElementById('loginPassword').value
-      };
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Logging in...';
+      try {
+        const payload = {
+          email: document.getElementById('loginEmail').value.trim(),
+          password: document.getElementById('loginPassword').value
+        };
 
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!res.ok) return showAuthToast(data.error || 'Login failed.', true);
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) return showAuthToast(data.error || 'Login failed.', true);
 
-      onAuthenticated(data);
+        onAuthenticated(data);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Login';
+      }
     }
 
     function onAuthenticated(data) {
@@ -1286,7 +1346,7 @@
         saveBtn.disabled = false;
       } else {
         const left = Math.max(0, freeLimit - docsUsed);
-        pill.textContent = `Free left: ${left} / ${freeLimit}`;
+        pill.textContent = `Free: ${left}/${freeLimit}`;
         if (left === 0) {
           paywall.style.display = 'block';
           saveBtn.disabled = true;
@@ -1351,18 +1411,18 @@
     }
 
     function renderItems() {
-      const container = document.getElementById('itemsContainer');
-      container.innerHTML = '';
+      const tbody = document.getElementById('itemsCellsBody');
+      tbody.innerHTML = '';
       items.forEach((item, idx) => {
-        const row = document.createElement('div');
-        row.className = 'item-row';
-        row.innerHTML = `
-          <input type="text" placeholder="Item" value="${item.desc}" oninput="setDesc(${idx}, this.value)" />
-          <input type="text" inputmode="decimal" placeholder="Qty" value="${item.qty}" oninput="setNumeric(${idx}, 'qty', this)" />
-          <input type="text" inputmode="decimal" placeholder="Unit price" value="${item.price}" oninput="setNumeric(${idx}, 'price', this)" />
-          <button type="button" class="btn btn-remove" onclick="removeItem(${idx})">✕</button>
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="row-num">${idx + 1}</td>
+          <td><input type="text" placeholder="Item" value="${item.desc}" oninput="setDesc(${idx}, this.value)" /></td>
+          <td><input type="text" inputmode="decimal" placeholder="Qty" value="${item.qty}" oninput="setNumeric(${idx}, 'qty', this)" /></td>
+          <td><input type="text" inputmode="decimal" placeholder="Price" value="${item.price}" oninput="setNumeric(${idx}, 'price', this)" /></td>
+          <td style="text-align:center;"><button type="button" class="btn-remove" onclick="removeItem(${idx})">✕</button></td>
         `;
-        container.appendChild(row);
+        tbody.appendChild(tr);
       });
     }
 
@@ -1444,7 +1504,7 @@
       tbody.innerHTML = '';
       let sum = 0;
 
-      items.forEach(item => {
+      items.forEach((item, idx) => {
         const qtyNum = parseCommaNumber(item.qty);
         const priceNum = parseCommaNumber(item.price);
         const lineTotal = qtyNum * priceNum;
@@ -1455,6 +1515,7 @@
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
+          <td>${idx + 1}</td>
           <td>${item.desc || ''}</td>
           <td class="num">${hasQty ? qtyNum.toLocaleString() : ''}</td>
           <td class="num">${hasPrice ? formatMoney(priceNum) : ''}</td>
@@ -1534,15 +1595,23 @@
     }
 
     async function saveDocument() {
-      const result = await persistDocumentSilently();
-      if (!result.ok) {
-        if (result.error) showAppToast(result.error, true);
-        return;
+      const btn = document.getElementById('saveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        const result = await persistDocumentSilently();
+        if (!result.ok) {
+          if (result.error) showAppToast(result.error, true);
+          return;
+        }
+        showAppToast(result.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save';
+        updateQuotaUI();
       }
-      showAppToast(result.message);
     }
 
-    // Renders actual styled receipt card into an image and shares/downloads it
     async function renderReceiptImageBlob() {
       const bizName = (currentUser && currentUser.biz_name) || 'QuickReceipt';
       const bizAddress = (currentUser && currentUser.biz_address) || '';
@@ -1559,7 +1628,7 @@
       const scale = 2;
       const width = 620;
       const cleanRows = items.filter(it => (it.desc || '').trim() || parseCommaNumber(it.qty) > 0 || parseCommaNumber(it.price) > 0);
-      const height = 560 + Math.max(1, cleanRows.length) * 34;
+      const height = 540 + Math.max(1, cleanRows.length) * 32;
 
       const c = document.createElement('canvas');
       c.width = width * scale;
@@ -1570,18 +1639,16 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, width, height);
 
-      // Top decorative gradient bar
       const grad = ctx.createLinearGradient(0, 0, width, 0);
       grad.addColorStop(0, '#059669');
       grad.addColorStop(0.6, '#10b981');
       grad.addColorStop(1, '#f59e0b');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, 10);
+      ctx.fillRect(0, 0, width, 8);
 
-      // Watermark
       ctx.save();
-      ctx.fillStyle = 'rgba(5, 150, 105, 0.06)';
-      ctx.font = '800 26px Segoe UI, sans-serif';
+      ctx.fillStyle = 'rgba(5, 150, 105, 0.055)';
+      ctx.font = '800 24px Segoe UI, sans-serif';
       ctx.rotate(-0.35);
       for (let y = -100; y < height + 200; y += 130) {
         for (let x = -220; x < width + 220; x += 220) {
@@ -1590,146 +1657,147 @@
       }
       ctx.restore();
 
-      let xStart = 32;
+      let xStart = 30;
       const logoEl = document.getElementById('prevLogo');
       if (logoEl && logoEl.style.display !== 'none' && logoEl.complete && logoEl.naturalWidth > 0) {
         try {
-          ctx.drawImage(logoEl, 32, 28, 56, 56);
-          xStart = 100;
+          ctx.drawImage(logoEl, 30, 24, 52, 52);
+          xStart = 92;
         } catch {}
       }
 
       ctx.fillStyle = '#0f172a';
-      ctx.font = '800 22px Segoe UI, sans-serif';
-      ctx.fillText(bizName, xStart, 48);
+      ctx.font = '800 20px Segoe UI, sans-serif';
+      ctx.fillText(bizName, xStart, 44);
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '500 13px Segoe UI, sans-serif';
-      if (bizAddress) ctx.fillText(bizAddress, xStart, 68);
-      if (bizContact) ctx.fillText(bizContact, xStart, 86);
+      ctx.font = '500 12px Segoe UI, sans-serif';
+      if (bizAddress) ctx.fillText(bizAddress, xStart, 62);
+      if (bizContact) ctx.fillText(bizContact, xStart, 78);
 
       ctx.fillStyle = '#059669';
-      ctx.fillRect(width - 150, 28, 118, 28);
+      ctx.fillRect(width - 146, 24, 116, 26);
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 12px Segoe UI, sans-serif';
+      ctx.font = '800 11px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(docType, width - 91, 46);
+      ctx.fillText(docType, width - 88, 41);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = '#64748b';
       ctx.font = '600 12px Segoe UI, sans-serif';
-      ctx.fillText(`#: ${docNumber}`, width - 32, 74);
-      ctx.fillText(`Date: ${docDate}`, width - 32, 92);
+      ctx.fillText(`#: ${docNumber}`, width - 30, 66);
+      ctx.fillText(`Date: ${docDate}`, width - 30, 82);
 
-      // Amount Hero Box
       ctx.textAlign = 'left';
       ctx.fillStyle = '#f0fdf4';
-      ctx.fillRect(32, 112, width - 64, 74);
+      ctx.fillRect(30, 102, width - 60, 68);
       ctx.strokeStyle = '#bbf7d0';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(32, 112, width - 64, 74);
+      ctx.strokeRect(30, 102, width - 60, 68);
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#065f46';
-      ctx.font = '900 28px Segoe UI, sans-serif';
-      ctx.fillText(formatMoney(currentTotal), width / 2, 146);
+      ctx.font = '900 26px Segoe UI, sans-serif';
+      ctx.fillText(formatMoney(currentTotal), width / 2, 133);
 
       ctx.fillStyle = '#059669';
       ctx.font = '800 11px Segoe UI, sans-serif';
-      ctx.fillText(docType === 'INVOICE' ? 'DUE' : 'PAID', width / 2, 168);
+      ctx.fillText(docType === 'INVOICE' ? 'DUE' : 'PAID', width / 2, 155);
 
-      // Customer & Issued By
       ctx.textAlign = 'left';
       ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(32, 202, width - 64, 68);
+      ctx.fillRect(30, 184, width - 60, 64);
+      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeRect(30, 184, width - 60, 64);
+
       ctx.fillStyle = '#64748b';
       ctx.font = '700 11px Segoe UI, sans-serif';
-      ctx.fillText('Customer', 46, 222);
+      ctx.fillText('Customer', 42, 202);
       ctx.fillStyle = '#0f172a';
-      ctx.font = '800 14px Segoe UI, sans-serif';
-      ctx.fillText(custName, 46, 240);
+      ctx.font = '800 13px Segoe UI, sans-serif';
+      ctx.fillText(custName, 42, 220);
       if (custContact) {
         ctx.fillStyle = '#64748b';
-        ctx.font = '500 12px Segoe UI, sans-serif';
-        ctx.fillText(custContact, 46, 258);
+        ctx.font = '500 11px Segoe UI, sans-serif';
+        ctx.fillText(custContact, 42, 236);
       }
 
       ctx.textAlign = 'right';
       ctx.fillStyle = '#64748b';
       ctx.font = '700 11px Segoe UI, sans-serif';
-      ctx.fillText('Issued By', width - 46, 222);
+      ctx.fillText('Issued By', width - 42, 202);
       ctx.fillStyle = '#0f172a';
-      ctx.font = '800 14px Segoe UI, sans-serif';
-      ctx.fillText(sellerName || '-', width - 46, 240);
+      ctx.font = '800 13px Segoe UI, sans-serif';
+      ctx.fillText(sellerName || '-', width - 42, 220);
       ctx.fillStyle = '#64748b';
-      ctx.font = '500 12px Segoe UI, sans-serif';
-      ctx.fillText(bizName, width - 46, 258);
+      ctx.font = '500 11px Segoe UI, sans-serif';
+      ctx.fillText(bizName, width - 42, 236);
 
-      // Table Header
-      let yPos = 295;
+      // Explicit row & column cells
+      let yPos = 264;
+      const colX = [30, 72, 330, 405, 515, width - 30];
       ctx.textAlign = 'left';
       ctx.fillStyle = '#ecfdf5';
-      ctx.fillRect(32, yPos, width - 64, 30);
-      ctx.fillStyle = '#065f46';
-      ctx.font = '800 12px Segoe UI, sans-serif';
-      ctx.fillText('Item', 44, yPos + 19);
-      ctx.textAlign = 'right';
-      ctx.fillText('Qty', 340, yPos + 19);
-      ctx.fillText('Unit Price', 455, yPos + 19);
-      ctx.fillText('Total', width - 44, yPos + 19);
+      ctx.fillRect(30, yPos, width - 60, 28);
+      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeRect(30, yPos, width - 60, 28);
 
-      yPos += 48;
-      ctx.font = '600 13px Segoe UI, sans-serif';
-      for (const it of cleanRows) {
+      ctx.fillStyle = '#065f46';
+      ctx.font = '800 11px Segoe UI, sans-serif';
+      ctx.fillText('#', 38, yPos + 18);
+      ctx.fillText('Item', 80, yPos + 18);
+      ctx.textAlign = 'right';
+      ctx.fillText('Qty', 398, yPos + 18);
+      ctx.fillText('Unit Price', 508, yPos + 18);
+      ctx.fillText('Total', width - 38, yPos + 18);
+
+      yPos += 28;
+      ctx.font = '600 12px Segoe UI, sans-serif';
+      cleanRows.forEach((it, i) => {
         const q = parseCommaNumber(it.qty);
         const p = parseCommaNumber(it.price);
         const t = q * p;
+
+        ctx.strokeStyle = '#94a3b8';
+        ctx.strokeRect(30, yPos, width - 60, 30);
+
         ctx.textAlign = 'left';
         ctx.fillStyle = '#0f172a';
-        ctx.fillText(it.desc || '-', 44, yPos);
+        ctx.fillText(String(i + 1), 38, yPos + 19);
+        ctx.fillText(it.desc || '-', 80, yPos + 19);
+
         ctx.textAlign = 'right';
-        ctx.fillText(q.toLocaleString(), 340, yPos);
-        ctx.fillText(formatMoney(p), 455, yPos);
-        ctx.fillText(formatMoney(t), width - 44, yPos);
+        ctx.fillText(q.toLocaleString(), 398, yPos + 19);
+        ctx.fillText(formatMoney(p), 508, yPos + 19);
+        ctx.fillText(formatMoney(t), width - 38, yPos + 19);
+        yPos += 30;
+      });
 
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(32, yPos + 10);
-        ctx.lineTo(width - 32, yPos + 10);
-        ctx.stroke();
-        yPos += 32;
-      }
-
-      // Grand Total
-      yPos += 8;
+      yPos += 10;
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(30, yPos, width - 60, 34);
       ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(32, yPos - 10);
-      ctx.lineTo(width - 32, yPos - 10);
-      ctx.stroke();
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(30, yPos, width - 60, 34);
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#065f46';
-      ctx.font = '900 17px Segoe UI, sans-serif';
-      ctx.fillText('TOTAL', 44, yPos + 12);
+      ctx.font = '900 15px Segoe UI, sans-serif';
+      ctx.fillText('TOTAL', 42, yPos + 22);
       ctx.textAlign = 'right';
-      ctx.fillText(formatMoney(currentTotal), width - 44, yPos + 12);
+      ctx.fillText(formatMoney(currentTotal), width - 42, yPos + 22);
 
-      // Notes & Signature
-      yPos += 42;
+      yPos += 50;
       ctx.textAlign = 'left';
       ctx.fillStyle = '#64748b';
-      ctx.font = '600 12px Segoe UI, sans-serif';
-      if (notes) ctx.fillText(notes, 44, yPos);
-      ctx.fillText('QuickReceipt', 44, yPos + 20);
+      ctx.font = '600 11px Segoe UI, sans-serif';
+      if (notes) ctx.fillText(notes, 34, yPos);
+      ctx.fillText('QuickReceipt', 34, yPos + 18);
 
       if (sigData) {
         await new Promise(resolve => {
           const img = new Image();
           img.onload = () => {
-            ctx.drawImage(img, width - 175, yPos - 16, 140, 48);
+            ctx.drawImage(img, width - 165, yPos - 14, 130, 44);
             resolve();
           };
           img.onerror = resolve;
@@ -1741,34 +1809,39 @@
     }
 
     async function shareReceiptCard() {
-      const saved = await persistDocumentSilently();
-      if (!saved.ok) {
-        if (saved.error) showAppToast(saved.error, true);
-        return;
-      }
-
-      const blob = await renderReceiptImageBlob();
-      const fileName = `${document.getElementById('docNumber').value || 'receipt'}.png`;
-      const file = new File([blob], fileName, { type: 'image/png' });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: fileName
-          });
-          showAppToast('Saved to History & shared receipt card.');
+      const btn = document.getElementById('shareBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sharing...';
+      try {
+        const saved = await persistDocumentSilently();
+        if (!saved.ok) {
+          if (saved.error) showAppToast(saved.error, true);
           return;
-        } catch {}
-      }
+        }
 
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showAppToast('Saved to History & downloaded receipt image.');
+        const blob = await renderReceiptImageBlob();
+        const fileName = `${document.getElementById('docNumber').value || 'receipt'}.png`;
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: fileName });
+            showAppToast('Saved & shared.');
+            return;
+          } catch {}
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showAppToast('Saved & downloaded image.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Share';
+      }
     }
 
     async function loadHistory() {
@@ -1795,7 +1868,7 @@
       });
 
       if (!filtered.length) {
-        list.innerHTML = '<p style="font-size: 13px; color: var(--muted);">No records found.</p>';
+        list.innerHTML = '<p style="font-size: 12px; color: var(--muted);">No records found.</p>';
         return;
       }
 
@@ -1805,9 +1878,9 @@
         card.className = 'history-card';
         card.innerHTML = `
           <div><strong>${doc.doc_number}</strong> • <span style="color:var(--primary);font-weight:800;">${doc.doc_type}</span></div>
-          <div style="color:var(--muted);margin:3px 0;">Date: ${doc.doc_date}</div>
+          <div style="color:var(--muted);margin:2px 0;">Date: ${doc.doc_date}</div>
           <div>Customer: ${doc.cust_name || '-'}</div>
-          <div style="margin-top:6px;font-weight:900;">${formatMoney(doc.grand_total, doc.currency)}</div>
+          <div style="margin-top:5px;font-weight:800;">${formatMoney(doc.grand_total, doc.currency)}</div>
         `;
         card.onclick = () => {
           switchView('create');
