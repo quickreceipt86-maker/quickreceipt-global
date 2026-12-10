@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>QuickReceipt</title>
   <style>
     :root {
@@ -35,12 +36,13 @@
       position: static !important;
     }
 
-    /* Hide Google Translate top banner & bar completely */
     .goog-te-banner-frame.skiptranslate,
     iframe.goog-te-banner-frame,
     .skiptranslate > iframe,
     #goog-gt-tt,
-    .goog-te-balloon-frame {
+    .goog-te-balloon-frame,
+    .goog-te-gadget-icon,
+    .goog-te-gadget span {
       display: none !important;
       visibility: hidden !important;
     }
@@ -125,11 +127,6 @@
       width: 100%;
       height: 100%;
       cursor: pointer;
-    }
-
-    .goog-te-gadget-icon,
-    .goog-te-gadget span {
-      display: none !important;
     }
 
     .quota-pill {
@@ -288,13 +285,13 @@
     }
 
     .mic-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      font-size: 14px;
+      background: #f0fdf4;
+      color: #065f46;
+      font-size: 13px;
       cursor: pointer;
       flex-shrink: 0;
       display: inline-flex;
@@ -304,7 +301,7 @@
     }
 
     .mic-btn:hover {
-      background: #ecfdf5;
+      background: #d1fae5;
       border-color: var(--primary);
     }
 
@@ -435,6 +432,32 @@
       background: #fff;
     }
 
+    .row-action-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .row-mic-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .row-mic-btn.listening {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #b91c1c;
+    }
+
     .calc-box {
       border: 1px solid #cbd5e1;
       border-radius: 10px;
@@ -503,9 +526,16 @@
     .btn-remove {
       background: #fee2e2;
       color: #b91c1c;
-      padding: 4px 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid #fca5a5;
       font-size: 11px;
-      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-clear {
@@ -528,6 +558,16 @@
 
     .btn-share {
       background: #0f766e;
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-facebook {
+      background: #1d4ed8;
       color: #fff;
     }
 
@@ -816,9 +856,15 @@
       display: none;
     }
 
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
     .search-bar {
       width: 100%;
-      margin-bottom: 10px;
     }
 
     .history-list {
@@ -849,11 +895,12 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.65);
       align-items: center;
       justify-content: center;
       padding: 14px;
       z-index: 100;
+      overflow-y: auto;
     }
 
     .modal {
@@ -862,6 +909,16 @@
       width: 100%;
       border-radius: 14px;
       padding: 18px;
+    }
+
+    .view-modal-card {
+      background: #fff;
+      max-width: 540px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 14px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     @media print {
@@ -1013,7 +1070,10 @@
           </div>
           <div class="form-group full">
             <label>Customer Phone / Email</label>
-            <input type="text" id="custContact" placeholder="Phone or email" oninput="updatePreview()" />
+            <div class="input-with-mic">
+              <input type="text" id="custContact" placeholder="Phone or email" oninput="updatePreview()" />
+              <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceDictation('custContact', this)">🎤</button>
+            </div>
           </div>
         </div>
 
@@ -1026,7 +1086,7 @@
                 <th>Item</th>
                 <th>Qty</th>
                 <th>Unit Price</th>
-                <th>Del</th>
+                <th class="notranslate">Action</th>
               </tr>
             </thead>
             <tbody id="itemsCellsBody"></tbody>
@@ -1074,9 +1134,9 @@
           <button type="button" class="btn btn-clear" onclick="clearSignature()">Clear</button>
         </div>
 
-        <div class="actions-bar">
-          <button type="button" class="btn btn-save" id="saveBtn" onclick="saveDocument()">Save</button>
-          <button type="button" class="btn btn-share" id="shareBtn" onclick="shareReceiptCard()">Share</button>
+        <div class="actions-bar notranslate">
+          <button type="button" class="btn btn-save" id="saveBtn" onclick="saveAndGoHistory()">Save</button>
+          <button type="button" class="btn btn-share" id="shareBtn" onclick="shareCurrentReceipt()">Share</button>
           <button type="button" class="btn btn-primary" onclick="window.print()">Print / PDF</button>
           <button type="button" class="btn btn-secondary" onclick="resetDocumentForm()">New</button>
         </div>
@@ -1182,10 +1242,27 @@
     </div>
 
     <section class="panel history-section" id="historyView">
-      <input type="text" class="search-bar" id="historySearch" placeholder="Search customer, number, or date..." oninput="renderHistoryList()" />
+      <div class="search-row">
+        <input type="text" class="search-bar" id="historySearch" placeholder="Search customer, phone, number, or date..." oninput="renderHistoryList()" />
+        <button type="button" class="mic-btn" title="Voice search" onclick="startVoiceDictation('historySearch', this, renderHistoryList)">🎤</button>
+      </div>
       <div class="history-list" id="historyList"></div>
     </section>
   </main>
+
+  <!-- Read-Only View & Resend Modal for History (No CRUD/Edit) -->
+  <div class="modal-backdrop" id="historyViewModal">
+    <div class="view-modal-card">
+      <div id="historyModalReceiptContainer"></div>
+      <div class="actions-bar notranslate" style="margin-top: 12px;">
+        <button type="button" class="btn btn-whatsapp" onclick="sendHistoryDocVia('whatsapp')">WhatsApp</button>
+        <button type="button" class="btn btn-facebook" onclick="sendHistoryDocVia('facebook')">Facebook</button>
+        <button type="button" class="btn btn-share" onclick="shareHistoryDocImage()">Share</button>
+        <button type="button" class="btn btn-primary" onclick="printHistoryDoc()">Print / PDF</button>
+        <button type="button" class="btn btn-secondary" onclick="closeHistoryModal()">Close</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="paymentModal">
     <div class="modal">
@@ -1208,17 +1285,15 @@
       );
     }
 
-    function hideTranslateBanner() {
+    function cleanTranslateArtifacts() {
       document.body.style.top = '0px';
       document.documentElement.style.top = '0px';
-      const frames = document.querySelectorAll('.goog-te-banner-frame, iframe.goog-te-banner-frame');
-      frames.forEach(f => {
-        f.style.display = 'none';
-        f.style.visibility = 'hidden';
+      document.querySelectorAll('.goog-te-banner-frame, iframe.goog-te-banner-frame, #goog-gt-tt').forEach(el => {
+        el.style.display = 'none';
+        el.style.visibility = 'hidden';
       });
     }
-
-    setInterval(hideTranslateBanner, 300);
+    setInterval(cleanTranslateArtifacts, 350);
   </script>
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
@@ -1240,13 +1315,14 @@
       balanceDue: 0
     };
     let historyCache = [];
+    let selectedHistoryDoc = null;
     let drawing = false;
     let activeRecognition = null;
 
-    function startVoiceDictation(targetId, btnEl) {
+    function startVoiceDictation(targetId, btnEl, afterCallback) {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
-        showAppToast('Voice dictation is not supported in this browser.', true);
+        showAppToast('Voice input is not supported in this browser.', true);
         return;
       }
 
@@ -1268,14 +1344,52 @@
         const inputEl = document.getElementById(targetId);
         if (inputEl && transcript) {
           inputEl.value = inputEl.value ? `${inputEl.value} ${transcript}` : transcript;
-          updatePreview();
+          if (typeof afterCallback === 'function') afterCallback();
+          else updatePreview();
         }
       };
 
       rec.onerror = () => {
-        showAppToast('Could not capture voice. Check microphone permission.', true);
+        showAppToast('Could not capture voice.', true);
       };
 
+      rec.onend = () => {
+        if (btnEl) btnEl.classList.remove('listening');
+        activeRecognition = null;
+      };
+
+      rec.start();
+    }
+
+    function startRowVoiceDictation(idx, btnEl) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showAppToast('Voice input is not supported in this browser.', true);
+        return;
+      }
+
+      if (activeRecognition) {
+        try { activeRecognition.stop(); } catch {}
+        activeRecognition = null;
+      }
+
+      const rec = new SpeechRec();
+      activeRecognition = rec;
+      rec.lang = navigator.language || 'en-US';
+      rec.interimResults = false;
+
+      if (btnEl) btnEl.classList.add('listening');
+
+      rec.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript || '';
+        if (transcript && items[idx]) {
+          items[idx].desc = items[idx].desc ? `${items[idx].desc} ${transcript}` : transcript;
+          renderItems();
+          updatePreview();
+        }
+      };
+
+      rec.onerror = () => showAppToast('Could not capture voice.', true);
       rec.onend = () => {
         if (btnEl) btnEl.classList.remove('listening');
         activeRecognition = null;
@@ -1308,7 +1422,7 @@
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          const maxDim = 220;
+          const maxDim = 200;
           let w = img.width;
           let h = img.height;
           if (w > maxDim || h > maxDim) {
@@ -1325,7 +1439,7 @@
           c.height = h;
           const ctx = c.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
-          uploadedLogoData = c.toDataURL('image/jpeg', 0.75);
+          uploadedLogoData = c.toDataURL('image/jpeg', 0.72);
           const thumb = document.getElementById('regLogoPreview');
           thumb.src = uploadedLogoData;
           thumb.style.display = 'block';
@@ -1602,7 +1716,7 @@
       document.getElementById('navHistory').classList.toggle('active', view === 'history');
       document.getElementById('createView').style.display = view === 'create' ? 'grid' : 'none';
       document.getElementById('historyView').style.display = view === 'history' ? 'block' : 'none';
-      if (view === 'history') loadHistory();
+      if (view === 'history') renderHistoryList();
     }
 
     function generateDocNumber() {
@@ -1643,7 +1757,12 @@
           <td><input type="text" placeholder="Item" value="${item.desc}" oninput="setDesc(${idx}, this.value)" /></td>
           <td><input type="text" inputmode="decimal" placeholder="Qty" value="${item.qty}" oninput="setNumeric(${idx}, 'qty', this)" /></td>
           <td><input type="text" inputmode="decimal" placeholder="Price" value="${item.price}" oninput="setNumeric(${idx}, 'price', this)" /></td>
-          <td style="text-align:center;"><button type="button" class="btn-remove" onclick="removeItem(${idx})">✕</button></td>
+          <td style="text-align:center;">
+            <div class="row-action-group">
+              <button type="button" class="row-mic-btn" title="Voice item" onclick="startRowVoiceDictation(${idx}, this)">🎤</button>
+              <button type="button" class="btn-remove" title="Remove row" onclick="removeItem(${idx})">✕</button>
+            </div>
+          </td>
         `;
         tbody.appendChild(tr);
       });
@@ -1818,6 +1937,41 @@
       }
     }
 
+    function buildCurrentDocObject() {
+      const cleanItems = items
+        .map(it => ({
+          desc: (it.desc || '').trim(),
+          qty: parseCommaNumber(it.qty),
+          price: parseCommaNumber(it.price)
+        }))
+        .filter(it => it.desc || it.qty > 0 || it.price > 0);
+
+      const metaObj = {
+        note: document.getElementById('notes').value.trim(),
+        subtotal: calcSummary.subtotal,
+        discountPct: calcSummary.discountPct,
+        discountAmt: calcSummary.discountAmt,
+        taxPct: calcSummary.taxPct,
+        taxAmt: calcSummary.taxAmt,
+        paymentMode: document.getElementById('paymentMode').value,
+        amountPaid: calcSummary.amountPaid,
+        balanceDue: calcSummary.balanceDue
+      };
+
+      return {
+        doc_number: document.getElementById('docNumber').value.trim(),
+        doc_type: document.getElementById('docType').value,
+        cust_name: document.getElementById('custName').value.trim(),
+        cust_contact: document.getElementById('custContact').value.trim(),
+        doc_date: document.getElementById('docDate').value,
+        items_json: JSON.stringify(cleanItems),
+        grand_total: calcSummary.grandTotal,
+        currency: (currentUser && currentUser.currency) || '₦',
+        signature_data: getSignatureData(),
+        notes: JSON.stringify(metaObj)
+      };
+    }
+
     async function persistDocumentSilently() {
       const cleanItems = items
         .map(it => ({
@@ -1831,26 +1985,10 @@
         return { ok: false, error: 'Enter at least one item, qty, and unit price.' };
       }
 
+      const docObj = buildCurrentDocObject();
       const payload = {
-        doc_number: document.getElementById('docNumber').value.trim(),
-        doc_type: document.getElementById('docType').value,
-        cust_name: document.getElementById('custName').value.trim(),
-        cust_contact: document.getElementById('custContact').value.trim(),
-        doc_date: document.getElementById('docDate').value,
-        items: cleanItems,
-        grand_total: calcSummary.grandTotal,
-        signature_data: getSignatureData(),
-        notes: JSON.stringify({
-          note: document.getElementById('notes').value.trim(),
-          subtotal: calcSummary.subtotal,
-          discountPct: calcSummary.discountPct,
-          discountAmt: calcSummary.discountAmt,
-          taxPct: calcSummary.taxPct,
-          taxAmt: calcSummary.taxAmt,
-          paymentMode: document.getElementById('paymentMode').value,
-          amountPaid: calcSummary.amountPaid,
-          balanceDue: calcSummary.balanceDue
-        })
+        ...docObj,
+        items: cleanItems
       };
 
       const res = await fetch('/api/documents', {
@@ -1876,11 +2014,12 @@
 
       docsUsed = data.docs_used;
       updateQuotaUI();
-      loadHistory();
-      return { ok: true, message: data.message || 'Saved.' };
+      historyCache.unshift(docObj);
+      renderHistoryList();
+      return { ok: true, message: data.message || 'Saved to History.', doc: docObj };
     }
 
-    async function saveDocument() {
+    async function saveAndGoHistory() {
       const btn = document.getElementById('saveBtn');
       btn.disabled = true;
       btn.textContent = 'Saving...';
@@ -1890,7 +2029,9 @@
           if (result.error) showAppToast(result.error, true);
           return;
         }
-        showAppToast(result.message);
+        prepareNewDocument();
+        switchView('history');
+        loadHistory();
       } finally {
         btn.disabled = false;
         btn.textContent = 'Save';
@@ -1898,23 +2039,21 @@
       }
     }
 
-    async function renderReceiptImageBlob() {
+    async function renderDocImageBlob(docObj) {
       const bizName = (currentUser && currentUser.biz_name) || 'QuickReceipt';
       const bizAddress = (currentUser && currentUser.biz_address) || '';
       const bizContact = (currentUser && currentUser.biz_contact) || '';
       const sellerName = (currentUser && currentUser.full_name) || '';
-      const docType = document.getElementById('docType').value;
-      const docNumber = document.getElementById('docNumber').value;
-      const docDate = document.getElementById('docDate').value;
-      const custName = document.getElementById('custName').value || '-';
-      const custContact = document.getElementById('custContact').value || '';
-      const notes = document.getElementById('notes').value || '';
-      const sigData = getSignatureData();
+      const sym = docObj.currency || (currentUser && currentUser.currency) || '₦';
+      const meta = parseStoredNotes(docObj.notes);
+      const parsedItems = JSON.parse(docObj.items_json || '[]');
+      const sigData = docObj.signature_data || '';
 
-      const scale = 2;
-      const width = 620;
-      const cleanRows = items.filter(it => (it.desc || '').trim() || parseCommaNumber(it.qty) > 0 || parseCommaNumber(it.price) > 0);
-      const height = 670 + Math.max(1, cleanRows.length) * 30;
+      const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const scale = 1.5;
+      const width = 560;
+      const height = 580 + Math.max(1, parsedItems.length) * 26;
 
       const c = document.createElement('canvas');
       c.width = width * scale;
@@ -1925,175 +2064,128 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, width, height);
 
-      const grad = ctx.createLinearGradient(0, 0, width, 0);
-      grad.addColorStop(0, '#059669');
-      grad.addColorStop(0.6, '#10b981');
-      grad.addColorStop(1, '#f59e0b');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, 8);
-
-      ctx.save();
-      ctx.fillStyle = 'rgba(5, 150, 105, 0.055)';
-      ctx.font = '800 24px Segoe UI, sans-serif';
-      ctx.rotate(-0.35);
-      for (let y = -100; y < height + 200; y += 130) {
-        for (let x = -220; x < width + 220; x += 220) {
-          ctx.fillText(bizName, x, y);
-        }
-      }
-      ctx.restore();
-
-      let xStart = 30;
-      const logoEl = document.getElementById('prevLogo');
-      if (logoEl && logoEl.style.display !== 'none' && logoEl.complete && logoEl.naturalWidth > 0) {
-        try {
-          ctx.drawImage(logoEl, 30, 24, 52, 52);
-          xStart = 92;
-        } catch {}
-      }
+      ctx.fillStyle = '#059669';
+      ctx.fillRect(0, 0, width, 6);
 
       ctx.fillStyle = '#0f172a';
-      ctx.font = '800 20px Segoe UI, sans-serif';
-      ctx.fillText(bizName, xStart, 44);
+      ctx.font = '800 18px Segoe UI, sans-serif';
+      ctx.fillText(bizName, 24, 34);
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '500 12px Segoe UI, sans-serif';
-      if (bizAddress) ctx.fillText(bizAddress, xStart, 62);
-      if (bizContact) ctx.fillText(bizContact, xStart, 78);
-
-      ctx.fillStyle = '#059669';
-      ctx.fillRect(width - 146, 24, 116, 26);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 11px Segoe UI, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(docType, width - 88, 41);
+      ctx.font = '500 11px Segoe UI, sans-serif';
+      if (bizAddress) ctx.fillText(bizAddress, 24, 50);
+      if (bizContact) ctx.fillText(bizContact, 24, 64);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#64748b';
-      ctx.font = '600 12px Segoe UI, sans-serif';
-      ctx.fillText(`#: ${docNumber}`, width - 30, 66);
-      ctx.fillText(`Date: ${docDate}`, width - 30, 82);
-
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#f0fdf4';
-      ctx.fillRect(30, 102, width - 60, 68);
-      ctx.strokeStyle = '#bbf7d0';
-      ctx.strokeRect(30, 102, width - 60, 68);
-
-      ctx.textAlign = 'center';
       ctx.fillStyle = '#065f46';
-      ctx.font = '900 26px Segoe UI, sans-serif';
-      ctx.fillText(formatMoney(calcSummary.grandTotal), width / 2, 133);
-
-      ctx.fillStyle = '#059669';
-      ctx.font = '800 11px Segoe UI, sans-serif';
-      ctx.fillText(document.getElementById('prevStatus').textContent, width / 2, 155);
+      ctx.font = '800 12px Segoe UI, sans-serif';
+      ctx.fillText(docObj.doc_type || 'RECEIPT', width - 24, 32);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 11px Segoe UI, sans-serif';
+      ctx.fillText(`#: ${docObj.doc_number || ''}`, width - 24, 48);
+      ctx.fillText(`Date: ${docObj.doc_date || ''}`, width - 24, 62);
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(30, 184, width - 60, 64);
+      ctx.fillRect(24, 78, width - 48, 48);
       ctx.strokeStyle = '#94a3b8';
-      ctx.strokeRect(30, 184, width - 60, 64);
+      ctx.strokeRect(24, 78, width - 48, 48);
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '700 11px Segoe UI, sans-serif';
-      ctx.fillText('Customer', 42, 202);
+      ctx.font = '700 10px Segoe UI, sans-serif';
+      ctx.fillText('Customer', 34, 93);
       ctx.fillStyle = '#0f172a';
-      ctx.font = '800 13px Segoe UI, sans-serif';
-      ctx.fillText(custName, 42, 220);
-      if (custContact) {
-        ctx.fillStyle = '#64748b';
-        ctx.font = '500 11px Segoe UI, sans-serif';
-        ctx.fillText(custContact, 42, 236);
-      }
+      ctx.font = '800 12px Segoe UI, sans-serif';
+      ctx.fillText(docObj.cust_name || '-', 34, 111);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = '#64748b';
-      ctx.font = '700 11px Segoe UI, sans-serif';
-      ctx.fillText('Issued By', width - 42, 202);
+      ctx.font = '700 10px Segoe UI, sans-serif';
+      ctx.fillText('Issued By', width - 34, 93);
       ctx.fillStyle = '#0f172a';
-      ctx.font = '800 13px Segoe UI, sans-serif';
-      ctx.fillText(sellerName || '-', width - 42, 220);
-      ctx.fillStyle = '#64748b';
-      ctx.font = '500 11px Segoe UI, sans-serif';
-      ctx.fillText(bizName, width - 42, 236);
+      ctx.font = '800 12px Segoe UI, sans-serif';
+      ctx.fillText(sellerName || '-', width - 34, 111);
 
-      let yPos = 264;
+      let y = 140;
       ctx.textAlign = 'left';
       ctx.fillStyle = '#ecfdf5';
-      ctx.fillRect(30, yPos, width - 60, 28);
+      ctx.fillRect(24, y, width - 48, 24);
       ctx.strokeStyle = '#94a3b8';
-      ctx.strokeRect(30, yPos, width - 60, 28);
+      ctx.strokeRect(24, y, width - 48, 24);
 
       ctx.fillStyle = '#065f46';
       ctx.font = '800 11px Segoe UI, sans-serif';
-      ctx.fillText('#', 38, yPos + 18);
-      ctx.fillText('Item', 80, yPos + 18);
+      ctx.fillText('#', 32, y + 16);
+      ctx.fillText('Item', 62, y + 16);
       ctx.textAlign = 'right';
-      ctx.fillText('Qty', 398, yPos + 18);
-      ctx.fillText('Unit Price', 508, yPos + 18);
-      ctx.fillText('Total', width - 38, yPos + 18);
+      ctx.fillText('Qty', 350, y + 16);
+      ctx.fillText('Price', 445, y + 16);
+      ctx.fillText('Total', width - 32, y + 16);
 
-      yPos += 28;
-      ctx.font = '600 12px Segoe UI, sans-serif';
-      cleanRows.forEach((it, i) => {
-        const q = parseCommaNumber(it.qty);
-        const p = parseCommaNumber(it.price);
-        const t = q * p;
-
+      y += 24;
+      ctx.font = '600 11px Segoe UI, sans-serif';
+      parsedItems.forEach((it, i) => {
+        const q = Number(it.qty || 0);
+        const p = Number(it.price || 0);
         ctx.strokeStyle = '#94a3b8';
-        ctx.strokeRect(30, yPos, width - 60, 30);
+        ctx.strokeRect(24, y, width - 48, 26);
 
         ctx.textAlign = 'left';
         ctx.fillStyle = '#0f172a';
-        ctx.fillText(String(i + 1), 38, yPos + 19);
-        ctx.fillText(it.desc || '-', 80, yPos + 19);
+        ctx.fillText(String(i + 1), 32, y + 17);
+        ctx.fillText(it.desc || '-', 62, y + 17);
 
         ctx.textAlign = 'right';
-        ctx.fillText(q.toLocaleString(), 398, yPos + 19);
-        ctx.fillText(formatMoney(p), 508, yPos + 19);
-        ctx.fillText(formatMoney(t), width - 38, yPos + 19);
-        yPos += 30;
+        ctx.fillText(q.toLocaleString(), 350, y + 17);
+        ctx.fillText(fmt(p), 445, y + 17);
+        ctx.fillText(fmt(q * p), width - 32, y + 17);
+        y += 26;
       });
 
-      const summaryRows = [
-        { label: 'Subtotal', val: formatMoney(calcSummary.subtotal), bg: '#ffffff', color: '#0f172a', bold: false },
-        { label: `Discount (${calcSummary.discountPct}%)`, val: '- ' + formatMoney(calcSummary.discountAmt), bg: '#ffffff', color: '#0f172a', bold: false },
-        { label: `Tax / VAT (${calcSummary.taxPct}%)`, val: '+ ' + formatMoney(calcSummary.taxAmt), bg: '#ffffff', color: '#0f172a', bold: false },
-        { label: 'Grand Total', val: formatMoney(calcSummary.grandTotal), bg: '#f0fdf4', color: '#065f46', bold: true },
-        { label: 'Amount Paid', val: formatMoney(calcSummary.amountPaid), bg: '#ffffff', color: '#0f172a', bold: true },
-        { label: 'Balance Due', val: formatMoney(calcSummary.balanceDue), bg: '#fffbeb', color: '#b45309', bold: true }
+      const subVal = meta.subtotal ?? docObj.grand_total;
+      const discPct = meta.discountPct ?? 0;
+      const discAmt = meta.discountAmt ?? 0;
+      const taxPct = meta.taxPct ?? 0;
+      const taxAmt = meta.taxAmt ?? 0;
+      const paidVal = meta.amountPaid ?? docObj.grand_total;
+      const dueVal = meta.balanceDue ?? 0;
+
+      const sumRows = [
+        ['Subtotal', fmt(subVal), '#ffffff', '#0f172a', false],
+        [`Discount (${discPct}%)`, '- ' + fmt(discAmt), '#ffffff', '#0f172a', false],
+        [`Tax / VAT (${taxPct}%)`, '+ ' + fmt(taxAmt), '#ffffff', '#0f172a', false],
+        ['Grand Total', fmt(docObj.grand_total), '#f0fdf4', '#065f46', true],
+        ['Amount Paid', fmt(paidVal), '#ffffff', '#0f172a', true],
+        ['Balance Due', fmt(dueVal), '#fffbeb', '#b45309', true]
       ];
 
-      yPos += 8;
-      summaryRows.forEach(r => {
-        ctx.fillStyle = r.bg;
-        ctx.fillRect(30, yPos, width - 60, 28);
+      y += 8;
+      sumRows.forEach(([lbl, val, bg, col, bold]) => {
+        ctx.fillStyle = bg;
+        ctx.fillRect(24, y, width - 48, 25);
         ctx.strokeStyle = '#94a3b8';
-        ctx.strokeRect(30, yPos, width - 60, 28);
+        ctx.strokeRect(24, y, width - 48, 25);
 
         ctx.textAlign = 'left';
-        ctx.fillStyle = r.color;
-        ctx.font = r.bold ? '800 13px Segoe UI, sans-serif' : '600 12px Segoe UI, sans-serif';
-        ctx.fillText(r.label, 42, yPos + 18);
-
+        ctx.fillStyle = col;
+        ctx.font = bold ? '800 12px Segoe UI, sans-serif' : '600 11px Segoe UI, sans-serif';
+        ctx.fillText(lbl, 34, y + 16);
         ctx.textAlign = 'right';
-        ctx.fillText(r.val, width - 42, yPos + 18);
-        yPos += 28;
+        ctx.fillText(val, width - 34, y + 16);
+        y += 25;
       });
 
-      yPos += 16;
+      y += 14;
       ctx.textAlign = 'left';
       ctx.fillStyle = '#64748b';
       ctx.font = '600 11px Segoe UI, sans-serif';
-      if (notes) ctx.fillText(notes, 34, yPos);
-      ctx.fillText('QuickReceipt', 34, yPos + 18);
+      if (meta.note) ctx.fillText(meta.note, 28, y);
 
       if (sigData) {
         await new Promise(resolve => {
           const img = new Image();
           img.onload = () => {
-            ctx.drawImage(img, width - 165, yPos - 14, 130, 44);
+            ctx.drawImage(img, width - 145, y - 10, 115, 38);
             resolve();
           };
           img.onerror = resolve;
@@ -2101,10 +2193,30 @@
         });
       }
 
-      return new Promise(resolve => c.toBlob(resolve, 'image/png'));
+      return new Promise(resolve => c.toBlob(resolve, 'image/png', 0.85));
     }
 
-    async function shareReceiptCard() {
+    async function shareDocBlobOrText(docObj) {
+      const blob = await renderDocImageBlob(docObj);
+      const fileName = `${docObj.doc_number || 'receipt'}.png`;
+      const file = new File([blob], fileName, { type: 'image/png' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: fileName });
+          return;
+        } catch {}
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function shareCurrentReceipt() {
       const btn = document.getElementById('shareBtn');
       btn.disabled = true;
       btn.textContent = 'Sharing...';
@@ -2114,30 +2226,144 @@
           if (saved.error) showAppToast(saved.error, true);
           return;
         }
-
-        const blob = await renderReceiptImageBlob();
-        const fileName = `${document.getElementById('docNumber').value || 'receipt'}.png`;
-        const file = new File([blob], fileName, { type: 'image/png' });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: fileName });
-            showAppToast('Saved & shared.');
-            return;
-          } catch {}
-        }
-
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = fileName;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showAppToast('Saved & downloaded image.');
+        await shareDocBlobOrText(saved.doc);
+        showAppToast('Saved & shared.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Share';
       }
+    }
+
+    function buildDocSummaryText(docObj) {
+      const bizName = (currentUser && currentUser.biz_name) || 'QuickReceipt';
+      const sym = docObj.currency || (currentUser && currentUser.currency) || '₦';
+      const meta = parseStoredNotes(docObj.notes);
+      const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const lines = [
+        `${bizName} - ${docObj.doc_type || 'RECEIPT'} #${docObj.doc_number || ''}`,
+        `Date: ${docObj.doc_date || ''}`,
+        `Customer: ${docObj.cust_name || '-'}`,
+        `Grand Total: ${fmt(docObj.grand_total)}`,
+        `Amount Paid: ${fmt(meta.amountPaid ?? docObj.grand_total)}`,
+        `Balance Due: ${fmt(meta.balanceDue ?? 0)}`
+      ];
+      return lines.join('\n');
+    }
+
+    async function sendHistoryDocVia(channel) {
+      if (!selectedHistoryDoc) return;
+      await shareDocBlobOrText(selectedHistoryDoc);
+      const text = encodeURIComponent(buildDocSummaryText(selectedHistoryDoc));
+      if (channel === 'whatsapp') {
+        window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+      } else if (channel === 'facebook') {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${text}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    async function shareHistoryDocImage() {
+      if (!selectedHistoryDoc) return;
+      await shareDocBlobOrText(selectedHistoryDoc);
+    }
+
+    function printHistoryDoc() {
+      if (!selectedHistoryDoc) return;
+      window.print();
+    }
+
+    function openHistoryReadOnlyModal(doc) {
+      selectedHistoryDoc = doc;
+      const bizName = (currentUser && currentUser.biz_name) || 'QuickReceipt';
+      const bizAddress = (currentUser && currentUser.biz_address) || '';
+      const bizContact = (currentUser && currentUser.biz_contact) || '';
+      const sellerName = (currentUser && currentUser.full_name) || '';
+      const sym = doc.currency || (currentUser && currentUser.currency) || '₦';
+      const meta = parseStoredNotes(doc.notes);
+      const parsedItems = JSON.parse(doc.items_json || '[]');
+      const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const rowsHtml = parsedItems.map((it, i) => {
+        const q = Number(it.qty || 0);
+        const p = Number(it.price || 0);
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${it.desc || '-'}</td>
+            <td class="num">${q.toLocaleString()}</td>
+            <td class="num">${fmt(p)}</td>
+            <td class="num">${fmt(q * p)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('historyModalReceiptContainer').innerHTML = `
+        <div class="receipt-paper">
+          <div class="receipt-top-ribbon"></div>
+          <div class="receipt-content">
+            <div class="receipt-top">
+              <div class="biz-brand">
+                <div>
+                  <h2>${bizName}</h2>
+                  <p>${bizAddress}</p>
+                  <p>${bizContact}</p>
+                </div>
+              </div>
+              <div class="doc-meta-right">
+                <span class="doc-pill">${doc.doc_type || 'RECEIPT'}</span>
+                <p><strong>#:</strong> ${doc.doc_number || ''}</p>
+                <p><strong>Date:</strong> ${doc.doc_date || ''}</p>
+              </div>
+            </div>
+
+            <div class="parties-grid">
+              <div class="party-cell">
+                <div class="lbl">Customer</div>
+                <div class="val">${doc.cust_name || '-'}</div>
+                <div style="color: var(--muted);">${doc.cust_contact || ''}</div>
+              </div>
+              <div class="party-cell" style="text-align: right;">
+                <div class="lbl">Issued By</div>
+                <div class="val">${sellerName || '-'}</div>
+                <div style="color: var(--muted);">${bizName}</div>
+              </div>
+            </div>
+
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Item</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Unit Price</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+
+            <table class="summary-cells">
+              <tbody>
+                <tr><td>Subtotal</td><td class="val-col">${fmt(meta.subtotal ?? doc.grand_total)}</td></tr>
+                <tr><td>Discount (${meta.discountPct ?? 0}%)</td><td class="val-col">- ${fmt(meta.discountAmt ?? 0)}</td></tr>
+                <tr><td>Tax / VAT (${meta.taxPct ?? 0}%)</td><td class="val-col">+ ${fmt(meta.taxAmt ?? 0)}</td></tr>
+                <tr class="grand-row"><td>Grand Total</td><td class="val-col">${fmt(doc.grand_total)}</td></tr>
+                <tr><td>Amount Paid</td><td class="val-col">${fmt(meta.amountPaid ?? doc.grand_total)}</td></tr>
+                <tr class="due-row"><td>Balance Due</td><td class="val-col">${fmt(meta.balanceDue ?? 0)}</td></tr>
+              </tbody>
+            </table>
+
+            ${meta.note ? `<p style="font-size:11px;color:var(--muted);margin-top:6px;">${meta.note}</p>` : ''}
+            ${doc.signature_data ? `<div style="margin-top:8px;text-align:right;"><img src="${doc.signature_data}" class="sig-img" style="display:inline-block;" alt="Signature" /></div>` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('historyViewModal').style.display = 'flex';
+    }
+
+    function closeHistoryModal() {
+      document.getElementById('historyViewModal').style.display = 'none';
+      selectedHistoryDoc = null;
     }
 
     async function loadHistory() {
@@ -2169,6 +2395,7 @@
         return (
           (doc.doc_number || '').toLowerCase().includes(query) ||
           (doc.cust_name || '').toLowerCase().includes(query) ||
+          (doc.cust_contact || '').toLowerCase().includes(query) ||
           (doc.doc_date || '').toLowerCase().includes(query) ||
           (doc.doc_type || '').toLowerCase().includes(query)
         );
@@ -2194,43 +2421,7 @@
           <div style="margin-top:5px;font-weight:800;">Total: ${formatMoney(doc.grand_total, doc.currency)}</div>
           ${dueText}
         `;
-        card.onclick = () => {
-          switchView('create');
-          document.getElementById('docType').value = doc.doc_type;
-          document.getElementById('docNumber').value = doc.doc_number;
-          document.getElementById('docDate').value = doc.doc_date;
-          document.getElementById('custName').value = doc.cust_name || '';
-          document.getElementById('custContact').value = doc.cust_contact || '';
-          document.getElementById('notes').value = meta.note || '';
-          document.getElementById('discountPct').value = meta.discountPct ? formatCommaInput(meta.discountPct) : '';
-          document.getElementById('taxPct').value = meta.taxPct ? formatCommaInput(meta.taxPct) : '';
-          document.getElementById('paymentMode').value = meta.paymentMode || 'FULL';
-          document.getElementById('amountPaidInput').value = meta.amountPaid !== null ? formatCommaInput(Number(meta.amountPaid).toFixed(2)) : '';
-          handlePaymentModeChange();
-
-          const parsed = JSON.parse(doc.items_json || '[]');
-          items = parsed.length
-            ? parsed.map(x => ({
-                desc: x.desc || '',
-                qty: x.qty ? formatCommaInput(x.qty) : '',
-                price: x.price ? formatCommaInput(x.price) : ''
-              }))
-            : [{ desc: '', qty: '', price: '' }];
-
-          clearSignature();
-          if (doc.signature_data) {
-            const canvas = document.getElementById('sigCanvas');
-            const ctx = canvas.getContext('2d');
-            const img = new Image();
-            img.onload = () => {
-              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-              updatePreview();
-            };
-            img.src = doc.signature_data;
-          }
-          renderItems();
-          updatePreview();
-        };
+        card.onclick = () => openHistoryReadOnlyModal(doc);
         list.appendChild(card);
       });
     }
