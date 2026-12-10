@@ -284,7 +284,6 @@
       background: #fff;
     }
 
-    /* Logo Picker with Gemini-style Action Chips */
     .logo-picker-card {
       border: 1px dashed #94a3b8;
       border-radius: 10px;
@@ -333,7 +332,6 @@
       display: none;
     }
 
-    /* Row & Column Cells Grid for Input */
     .cells-table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -379,6 +377,14 @@
       background: #fff;
     }
 
+    .calc-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+      margin-top: 10px;
+    }
+
     .sig-box {
       border: 1px solid #cbd5e1;
       border-radius: 10px;
@@ -398,7 +404,6 @@
       margin-top: 4px;
     }
 
-    /* Gemini-like Pill & Spring Buttons */
     .btn {
       padding: 8px 14px;
       border-radius: 999px;
@@ -517,7 +522,6 @@
       font-size: 12px;
     }
 
-    /* Styled Receipt / Invoice Card with Explicit Row & Column Cells */
     .receipt-paper {
       position: relative;
       overflow: hidden;
@@ -701,17 +705,35 @@
       text-align: right;
     }
 
-    .total-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      font-weight: 900;
-      border: 1.5px solid #0f172a;
-      background: #f8fafc;
-      padding: 7px 9px;
-      border-radius: 7px;
+    .summary-cells {
+      width: 100%;
+      border-collapse: collapse;
       margin-bottom: 10px;
+      font-size: 11px;
+    }
+
+    .summary-cells td {
+      padding: 5px 8px;
+      border: 1px solid var(--cell-border);
+    }
+
+    .summary-cells td.val-col {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .summary-cells tr.grand-row td {
+      background: #f0fdf4;
+      font-weight: 900;
+      font-size: 13px;
       color: var(--primary-dark);
+    }
+
+    .summary-cells tr.due-row td {
+      background: #fffbeb;
+      font-weight: 900;
+      font-size: 13px;
+      color: #b45309;
     }
 
     .sig-display-row {
@@ -951,6 +973,33 @@
         </div>
         <button type="button" class="btn btn-add" onclick="addItem()">+ Row</button>
 
+        <!-- Discount (%), Tax/VAT (%), Payment Mode & Amount Paid -->
+        <div class="calc-box">
+          <div class="form-grid" style="margin-bottom: 0;">
+            <div class="form-group">
+              <label>Discount (%)</label>
+              <input type="text" inputmode="decimal" id="discountPct" placeholder="0" oninput="handlePercentInput(this, 'discountPct')" />
+            </div>
+            <div class="form-group">
+              <label>Tax / VAT (%)</label>
+              <input type="text" inputmode="decimal" id="taxPct" placeholder="0" oninput="handlePercentInput(this, 'taxPct')" />
+            </div>
+            <div class="form-group">
+              <label>Payment Option</label>
+              <select id="paymentMode" onchange="handlePaymentModeChange()">
+                <option value="FULL">Full Payment</option>
+                <option value="HALF">Half Payment (50%)</option>
+                <option value="CREDIT">Credit / Debt (0%)</option>
+                <option value="CUSTOM">Custom Amount</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Amount Paid</label>
+              <input type="text" inputmode="decimal" id="amountPaidInput" placeholder="0.00" oninput="handleAmountPaidInput(this)" />
+            </div>
+          </div>
+        </div>
+
         <div class="form-group full" style="margin-top: 10px;">
           <label>Note</label>
           <input type="text" id="notes" placeholder="Optional note" oninput="updatePreview()" />
@@ -996,7 +1045,7 @@
 
             <div class="amount-hero">
               <div class="big-amt" id="prevHeroTotal">0.00</div>
-              <div class="status-tag" id="prevStatus">PAID</div>
+              <div class="status-tag" id="prevStatus">FULL PAYMENT</div>
             </div>
 
             <div class="parties-grid">
@@ -1025,10 +1074,34 @@
               <tbody id="prevItemsBody"></tbody>
             </table>
 
-            <div class="total-line">
-              <span>TOTAL</span>
-              <span id="prevTotal">0.00</span>
-            </div>
+            <table class="summary-cells">
+              <tbody>
+                <tr>
+                  <td>Subtotal</td>
+                  <td class="val-col" id="prevSubtotal">0.00</td>
+                </tr>
+                <tr>
+                  <td>Discount (<span id="prevDiscountPctLbl">0</span>%)</td>
+                  <td class="val-col" id="prevDiscountAmt">0.00</td>
+                </tr>
+                <tr>
+                  <td>Tax / VAT (<span id="prevTaxPctLbl">0</span>%)</td>
+                  <td class="val-col" id="prevTaxAmt">0.00</td>
+                </tr>
+                <tr class="grand-row">
+                  <td>Grand Total</td>
+                  <td class="val-col" id="prevGrandTotal">0.00</td>
+                </tr>
+                <tr>
+                  <td>Amount Paid</td>
+                  <td class="val-col" id="prevPaidAmt">0.00</td>
+                </tr>
+                <tr class="due-row">
+                  <td>Balance Due</td>
+                  <td class="val-col" id="prevBalanceDue">0.00</td>
+                </tr>
+              </tbody>
+            </table>
 
             <div class="sig-display-row">
               <div>
@@ -1081,7 +1154,16 @@
     let freeLimit = 5;
     let uploadedLogoData = '';
     let items = [{ desc: '', qty: '', price: '' }];
-    let currentTotal = 0;
+    let calcSummary = {
+      subtotal: 0,
+      discountPct: 0,
+      discountAmt: 0,
+      taxPct: 0,
+      taxAmt: 0,
+      grandTotal: 0,
+      amountPaid: 0,
+      balanceDue: 0
+    };
     let historyCache = [];
     let drawing = false;
 
@@ -1102,7 +1184,6 @@
       }
     }
 
-    // Compress uploaded image so account creation & database stay fast
     function handleLogoFile(input) {
       const file = input.files && input.files[0];
       if (!file) return;
@@ -1148,6 +1229,30 @@
     function parseCommaNumber(val) {
       const num = parseFloat(String(val || '').replace(/,/g, ''));
       return Number.isFinite(num) ? num : 0;
+    }
+
+    function handlePercentInput(inputEl, id) {
+      const formatted = formatCommaInput(inputEl.value);
+      inputEl.value = formatted;
+      document.getElementById(id).value = formatted;
+      updatePreview();
+    }
+
+    function handlePaymentModeChange() {
+      const mode = document.getElementById('paymentMode').value;
+      const paidInput = document.getElementById('amountPaidInput');
+      if (mode === 'CUSTOM') {
+        paidInput.readOnly = false;
+      } else {
+        paidInput.readOnly = true;
+      }
+      updatePreview();
+    }
+
+    function handleAmountPaidInput(inputEl) {
+      const formatted = formatCommaInput(inputEl.value);
+      inputEl.value = formatted;
+      updatePreview();
     }
 
     function initSignaturePad() {
@@ -1399,6 +1504,11 @@
       document.getElementById('docDate').value = new Date().toISOString().split('T')[0];
       document.getElementById('custName').value = '';
       document.getElementById('custContact').value = '';
+      document.getElementById('discountPct').value = '';
+      document.getElementById('taxPct').value = '';
+      document.getElementById('paymentMode').value = 'FULL';
+      document.getElementById('amountPaidInput').value = '';
+      document.getElementById('amountPaidInput').readOnly = true;
       document.getElementById('notes').value = '';
       items = [{ desc: '', qty: '', price: '' }];
       clearSignature();
@@ -1498,17 +1608,16 @@
       document.getElementById('prevCustName').textContent = document.getElementById('custName').value || '-';
       document.getElementById('prevCustContact').textContent = document.getElementById('custContact').value || '';
       document.getElementById('prevNotes').textContent = document.getElementById('notes').value || '';
-      document.getElementById('prevStatus').textContent = docType === 'INVOICE' ? 'DUE' : 'PAID';
 
       const tbody = document.getElementById('prevItemsBody');
       tbody.innerHTML = '';
-      let sum = 0;
+      let subtotal = 0;
 
       items.forEach((item, idx) => {
         const qtyNum = parseCommaNumber(item.qty);
         const priceNum = parseCommaNumber(item.price);
         const lineTotal = qtyNum * priceNum;
-        sum += lineTotal;
+        subtotal += lineTotal;
 
         const hasQty = String(item.qty || '').trim() !== '';
         const hasPrice = String(item.price || '').trim() !== '';
@@ -1524,10 +1633,64 @@
         tbody.appendChild(tr);
       });
 
-      currentTotal = sum;
-      const formattedTotal = formatMoney(currentTotal);
-      document.getElementById('prevTotal').textContent = formattedTotal;
-      document.getElementById('prevHeroTotal').textContent = formattedTotal;
+      const discountPct = Math.min(100, Math.max(0, parseCommaNumber(document.getElementById('discountPct').value)));
+      const taxPct = Math.max(0, parseCommaNumber(document.getElementById('taxPct').value));
+      const discountAmt = subtotal * (discountPct / 100);
+      const afterDiscount = Math.max(0, subtotal - discountAmt);
+      const taxAmt = afterDiscount * (taxPct / 100);
+      const grandTotal = afterDiscount + taxAmt;
+
+      const mode = document.getElementById('paymentMode').value;
+      const paidInputEl = document.getElementById('amountPaidInput');
+      let amountPaid = 0;
+
+      if (mode === 'FULL') {
+        amountPaid = grandTotal;
+        paidInputEl.value = amountPaid ? formatCommaInput(amountPaid.toFixed(2)) : '';
+      } else if (mode === 'HALF') {
+        amountPaid = grandTotal * 0.5;
+        paidInputEl.value = amountPaid ? formatCommaInput(amountPaid.toFixed(2)) : '';
+      } else if (mode === 'CREDIT') {
+        amountPaid = 0;
+        paidInputEl.value = '0';
+      } else {
+        amountPaid = parseCommaNumber(paidInputEl.value);
+      }
+
+      const balanceDue = Math.max(0, grandTotal - amountPaid);
+
+      calcSummary = {
+        subtotal,
+        discountPct,
+        discountAmt,
+        taxPct,
+        taxAmt,
+        grandTotal,
+        amountPaid,
+        balanceDue
+      };
+
+      let statusLabel = 'FULL PAYMENT';
+      if (grandTotal <= 0) {
+        statusLabel = docType === 'INVOICE' ? 'INVOICE' : 'RECEIPT';
+      } else if (balanceDue <= 0.009) {
+        statusLabel = 'PAID IN FULL';
+      } else if (amountPaid <= 0.009) {
+        statusLabel = 'CREDIT / UNPAID';
+      } else {
+        statusLabel = 'PARTIAL PAYMENT';
+      }
+
+      document.getElementById('prevStatus').textContent = statusLabel;
+      document.getElementById('prevHeroTotal').textContent = formatMoney(grandTotal);
+      document.getElementById('prevSubtotal').textContent = formatMoney(subtotal);
+      document.getElementById('prevDiscountPctLbl').textContent = discountPct;
+      document.getElementById('prevDiscountAmt').textContent = '- ' + formatMoney(discountAmt);
+      document.getElementById('prevTaxPctLbl').textContent = taxPct;
+      document.getElementById('prevTaxAmt').textContent = '+ ' + formatMoney(taxAmt);
+      document.getElementById('prevGrandTotal').textContent = formatMoney(grandTotal);
+      document.getElementById('prevPaidAmt').textContent = formatMoney(amountPaid);
+      document.getElementById('prevBalanceDue').textContent = formatMoney(balanceDue);
 
       const sigData = getSignatureData();
       const sigImg = document.getElementById('prevSigImg');
@@ -1562,9 +1725,19 @@
         cust_contact: document.getElementById('custContact').value.trim(),
         doc_date: document.getElementById('docDate').value,
         items: cleanItems,
-        grand_total: currentTotal,
+        grand_total: calcSummary.grandTotal,
         signature_data: getSignatureData(),
-        notes: document.getElementById('notes').value.trim()
+        notes: JSON.stringify({
+          note: document.getElementById('notes').value.trim(),
+          subtotal: calcSummary.subtotal,
+          discountPct: calcSummary.discountPct,
+          discountAmt: calcSummary.discountAmt,
+          taxPct: calcSummary.taxPct,
+          taxAmt: calcSummary.taxAmt,
+          paymentMode: document.getElementById('paymentMode').value,
+          amountPaid: calcSummary.amountPaid,
+          balanceDue: calcSummary.balanceDue
+        })
       };
 
       const res = await fetch('/api/documents', {
@@ -1628,7 +1801,7 @@
       const scale = 2;
       const width = 620;
       const cleanRows = items.filter(it => (it.desc || '').trim() || parseCommaNumber(it.qty) > 0 || parseCommaNumber(it.price) > 0);
-      const height = 540 + Math.max(1, cleanRows.length) * 32;
+      const height = 670 + Math.max(1, cleanRows.length) * 30;
 
       const c = document.createElement('canvas');
       c.width = width * scale;
@@ -1697,11 +1870,11 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = '#065f46';
       ctx.font = '900 26px Segoe UI, sans-serif';
-      ctx.fillText(formatMoney(currentTotal), width / 2, 133);
+      ctx.fillText(formatMoney(calcSummary.grandTotal), width / 2, 133);
 
       ctx.fillStyle = '#059669';
       ctx.font = '800 11px Segoe UI, sans-serif';
-      ctx.fillText(docType === 'INVOICE' ? 'DUE' : 'PAID', width / 2, 155);
+      ctx.fillText(document.getElementById('prevStatus').textContent, width / 2, 155);
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#f8fafc';
@@ -1732,9 +1905,7 @@
       ctx.font = '500 11px Segoe UI, sans-serif';
       ctx.fillText(bizName, width - 42, 236);
 
-      // Explicit row & column cells
       let yPos = 264;
-      const colX = [30, 72, 330, 405, 515, width - 30];
       ctx.textAlign = 'left';
       ctx.fillStyle = '#ecfdf5';
       ctx.fillRect(30, yPos, width - 60, 28);
@@ -1772,21 +1943,33 @@
         yPos += 30;
       });
 
-      yPos += 10;
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(30, yPos, width - 60, 34);
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(30, yPos, width - 60, 34);
+      const summaryRows = [
+        { label: 'Subtotal', val: formatMoney(calcSummary.subtotal), bg: '#ffffff', color: '#0f172a', bold: false },
+        { label: `Discount (${calcSummary.discountPct}%)`, val: '- ' + formatMoney(calcSummary.discountAmt), bg: '#ffffff', color: '#0f172a', bold: false },
+        { label: `Tax / VAT (${calcSummary.taxPct}%)`, val: '+ ' + formatMoney(calcSummary.taxAmt), bg: '#ffffff', color: '#0f172a', bold: false },
+        { label: 'Grand Total', val: formatMoney(calcSummary.grandTotal), bg: '#f0fdf4', color: '#065f46', bold: true },
+        { label: 'Amount Paid', val: formatMoney(calcSummary.amountPaid), bg: '#ffffff', color: '#0f172a', bold: true },
+        { label: 'Balance Due', val: formatMoney(calcSummary.balanceDue), bg: '#fffbeb', color: '#b45309', bold: true }
+      ];
 
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#065f46';
-      ctx.font = '900 15px Segoe UI, sans-serif';
-      ctx.fillText('TOTAL', 42, yPos + 22);
-      ctx.textAlign = 'right';
-      ctx.fillText(formatMoney(currentTotal), width - 42, yPos + 22);
+      yPos += 8;
+      summaryRows.forEach(r => {
+        ctx.fillStyle = r.bg;
+        ctx.fillRect(30, yPos, width - 60, 28);
+        ctx.strokeStyle = '#94a3b8';
+        ctx.strokeRect(30, yPos, width - 60, 28);
 
-      yPos += 50;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = r.color;
+        ctx.font = r.bold ? '800 13px Segoe UI, sans-serif' : '600 12px Segoe UI, sans-serif';
+        ctx.fillText(r.label, 42, yPos + 18);
+
+        ctx.textAlign = 'right';
+        ctx.fillText(r.val, width - 42, yPos + 18);
+        yPos += 28;
+      });
+
+      yPos += 16;
       ctx.textAlign = 'left';
       ctx.fillStyle = '#64748b';
       ctx.font = '600 11px Segoe UI, sans-serif';
@@ -1853,6 +2036,17 @@
       renderHistoryList();
     }
 
+    function parseStoredNotes(raw) {
+      if (!raw) return { note: '', discountPct: 0, taxPct: 0, paymentMode: 'FULL', amountPaid: null, balanceDue: null };
+      try {
+        const obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object' && ('amountPaid' in obj || 'balanceDue' in obj || 'note' in obj)) {
+          return obj;
+        }
+      } catch {}
+      return { note: raw, discountPct: 0, taxPct: 0, paymentMode: 'FULL', amountPaid: null, balanceDue: null };
+    }
+
     function renderHistoryList() {
       const list = document.getElementById('historyList');
       const query = (document.getElementById('historySearch').value || '').trim().toLowerCase();
@@ -1874,13 +2068,18 @@
 
       list.innerHTML = '';
       filtered.forEach(doc => {
+        const meta = parseStoredNotes(doc.notes);
+        const dueText = meta.balanceDue !== null && meta.balanceDue > 0
+          ? `<div style="color:#b45309;font-weight:700;">Due: ${formatMoney(meta.balanceDue, doc.currency)}</div>`
+          : '';
         const card = document.createElement('div');
         card.className = 'history-card';
         card.innerHTML = `
           <div><strong>${doc.doc_number}</strong> • <span style="color:var(--primary);font-weight:800;">${doc.doc_type}</span></div>
           <div style="color:var(--muted);margin:2px 0;">Date: ${doc.doc_date}</div>
           <div>Customer: ${doc.cust_name || '-'}</div>
-          <div style="margin-top:5px;font-weight:800;">${formatMoney(doc.grand_total, doc.currency)}</div>
+          <div style="margin-top:5px;font-weight:800;">Total: ${formatMoney(doc.grand_total, doc.currency)}</div>
+          ${dueText}
         `;
         card.onclick = () => {
           switchView('create');
@@ -1889,7 +2088,12 @@
           document.getElementById('docDate').value = doc.doc_date;
           document.getElementById('custName').value = doc.cust_name || '';
           document.getElementById('custContact').value = doc.cust_contact || '';
-          document.getElementById('notes').value = doc.notes || '';
+          document.getElementById('notes').value = meta.note || '';
+          document.getElementById('discountPct').value = meta.discountPct ? formatCommaInput(meta.discountPct) : '';
+          document.getElementById('taxPct').value = meta.taxPct ? formatCommaInput(meta.taxPct) : '';
+          document.getElementById('paymentMode').value = meta.paymentMode || 'FULL';
+          document.getElementById('amountPaidInput').value = meta.amountPaid !== null ? formatCommaInput(Number(meta.amountPaid).toFixed(2)) : '';
+          handlePaymentModeChange();
 
           const parsed = JSON.parse(doc.items_json || '[]');
           items = parsed.length
