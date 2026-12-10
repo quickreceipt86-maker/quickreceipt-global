@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuickReceipt — Receipts & Invoices</title>
+  <title>QuickReceipt</title>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
+      --primary: #0b875b;
+      --primary-dark: #076342;
       --accent: #f59e0b;
-      --bg: #f1f5f9;
+      --bg: #f3f5f7;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -26,19 +26,18 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      gap: 10px;
     }
 
     .brand {
@@ -51,9 +50,9 @@
       background: #fff;
       color: var(--primary);
       font-weight: 800;
-      font-size: 18px;
-      width: 38px;
-      height: 38px;
+      font-size: 17px;
+      width: 36px;
+      height: 36px;
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -61,7 +60,7 @@
     }
 
     .brand h1 {
-      font-size: 20px;
+      font-size: 19px;
     }
 
     .header-controls {
@@ -72,17 +71,17 @@
     }
 
     .lang-box {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
       padding: 5px 10px;
       border-radius: 8px;
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     #google_translate_element select {
-      padding: 4px 8px;
+      padding: 3px 6px;
       border-radius: 5px;
       border: none;
       font-size: 12px;
@@ -101,35 +100,34 @@
     }
 
     .quota-pill {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .btn-logout {
       background: rgba(255, 255, 255, 0.2);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       padding: 6px 12px;
       border-radius: 6px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    /* Auth Card */
     .auth-wrapper {
-      max-width: 520px;
-      margin: 28px auto;
+      max-width: 540px;
+      margin: 26px auto;
       padding: 0 16px;
     }
 
     .panel {
       background: var(--card);
       border-radius: 12px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
       border: 1px solid var(--border);
     }
@@ -137,8 +135,8 @@
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 6px;
+      margin-bottom: 16px;
       background: #f1f5f9;
       padding: 4px;
       border-radius: 8px;
@@ -157,13 +155,11 @@
     .auth-tab.active {
       background: #fff;
       color: var(--primary-dark);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
     }
 
-    /* App Layout */
     .app-container {
-      max-width: 1220px;
-      margin: 20px auto 36px auto;
+      max-width: 1240px;
+      margin: 18px auto 36px auto;
       padding: 0 16px;
       display: none;
     }
@@ -171,7 +167,7 @@
     .top-nav-tabs {
       display: flex;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
@@ -182,7 +178,7 @@
       background: #fff;
       color: var(--text);
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
     }
 
@@ -198,29 +194,17 @@
       gap: 22px;
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 940px) {
       .workspace-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .panel-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--primary-dark);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 11px;
+      margin-bottom: 12px;
     }
 
     @media (max-width: 520px) {
@@ -259,16 +243,54 @@
       border-color: var(--primary);
     }
 
+    .logo-upload-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .logo-preview-thumb {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: none;
+    }
+
     .item-row {
       display: grid;
-      grid-template-columns: 2.4fr 0.8fr 1.2fr auto;
+      grid-template-columns: 2.3fr 0.8fr 1.2fr auto;
       gap: 8px;
       margin-bottom: 8px;
       align-items: center;
     }
 
+    .sig-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      background: #f8fafc;
+      margin-top: 10px;
+    }
+
+    canvas.sig-pad {
+      width: 100%;
+      height: 100px;
+      background: #fff;
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      touch-action: none;
+      display: block;
+    }
+
     .btn {
-      padding: 10px 15px;
+      padding: 9px 14px;
       border-radius: 7px;
       border: none;
       font-weight: 700;
@@ -277,15 +299,23 @@
     }
 
     .btn-add {
-      background: #e6f4f1;
+      background: #e6f4ee;
       color: var(--primary-dark);
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .btn-remove {
       background: #fee2e2;
       color: #b91c1c;
       padding: 8px 10px;
+    }
+
+    .btn-clear {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 5px 10px;
+      font-size: 12px;
+      margin-top: 6px;
     }
 
     .btn-primary {
@@ -296,6 +326,12 @@
 
     .btn-save {
       background: #0284c7;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .btn-share {
+      background: #0f766e;
       color: #fff;
       font-size: 14px;
     }
@@ -315,13 +351,13 @@
     .actions-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 9px;
+      margin-top: 14px;
     }
 
     .toast {
-      margin-top: 12px;
-      padding: 10px 14px;
+      margin-top: 10px;
+      padding: 9px 12px;
       border-radius: 7px;
       font-size: 13px;
       display: none;
@@ -346,69 +382,142 @@
       background: #fef3c7;
       border: 1px solid #f59e0b;
       color: #78350f;
-      padding: 14px;
+      padding: 12px;
       border-radius: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-size: 13px;
     }
 
-    /* Live Receipt Preview */
+    /* OPay-inspired Clean Receipt Card with Watermark & Rich Details */
     .receipt-paper {
+      position: relative;
+      overflow: hidden;
       background: #fff;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 12px;
       padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
 
-    .receipt-header {
+    .receipt-watermark {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: center;
+      justify-items: center;
+      opacity: 0.06;
+      font-size: 20px;
+      font-weight: 800;
+      transform: rotate(-22deg);
+      z-index: 0;
+    }
+
+    .receipt-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .receipt-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       border-bottom: 2px solid var(--primary);
-      padding-bottom: 12px;
+      padding-bottom: 14px;
       margin-bottom: 14px;
       gap: 12px;
     }
 
-    .biz-info h2 {
-      font-size: 19px;
+    .biz-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
     }
 
-    .biz-info p {
+    .receipt-logo {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      display: none;
+    }
+
+    .biz-brand h2 {
+      font-size: 18px;
+    }
+
+    .biz-brand p {
       font-size: 12px;
       color: var(--muted);
     }
 
-    .doc-badge {
+    .doc-meta-right {
       text-align: right;
     }
 
-    .doc-badge span.type {
+    .doc-pill {
       display: inline-block;
       background: var(--primary);
       color: #fff;
       font-weight: 700;
+      font-size: 12px;
       padding: 4px 10px;
-      border-radius: 4px;
-      font-size: 13px;
+      border-radius: 5px;
     }
 
-    .doc-badge p {
+    .doc-meta-right p {
       font-size: 12px;
       color: var(--muted);
       margin-top: 4px;
     }
 
-    .meta-strip {
-      background: #f8fafc;
-      padding: 10px 12px;
-      border-radius: 6px;
+    .amount-hero {
+      text-align: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed #cbd5e1;
       margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 13px;
+    }
+
+    .amount-hero .big-amt {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .amount-hero .status-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #e6f4ee;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .parties-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+
+    .parties-grid .lbl {
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .parties-grid .val {
+      font-weight: 700;
+      color: var(--text);
     }
 
     table.receipt-table {
@@ -421,12 +530,12 @@
     table.receipt-table th {
       background: #f1f5f9;
       text-align: left;
-      padding: 8px;
+      padding: 7px 8px;
       border-bottom: 1px solid #cbd5e1;
     }
 
     table.receipt-table td {
-      padding: 8px;
+      padding: 7px 8px;
       border-bottom: 1px solid #e2e8f0;
     }
 
@@ -435,44 +544,53 @@
       text-align: right;
     }
 
-    .total-box {
-      margin-left: auto;
-      width: 220px;
+    .total-line {
       display: flex;
       justify-content: space-between;
-      border-top: 2px solid var(--text);
-      padding-top: 8px;
       font-size: 16px;
       font-weight: 800;
-      color: var(--primary-dark);
+      border-top: 2px solid var(--text);
+      padding-top: 8px;
+      margin-bottom: 14px;
     }
 
-    .receipt-footer {
-      margin-top: 18px;
+    .sig-display-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
       padding-top: 10px;
       border-top: 1px dashed #cbd5e1;
       font-size: 12px;
       color: var(--muted);
-      display: flex;
-      justify-content: space-between;
     }
 
-    /* History Section */
+    .sig-img {
+      max-height: 52px;
+      max-width: 150px;
+      object-fit: contain;
+      display: none;
+    }
+
     .history-section {
       display: none;
     }
 
+    .search-bar {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
     .history-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 12px;
-      margin-top: 12px;
     }
 
     .history-card {
       border: 1px solid var(--border);
       background: #f8fafc;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 14px;
       font-size: 13px;
       cursor: pointer;
@@ -482,7 +600,6 @@
       border-color: var(--primary);
     }
 
-    /* Payment Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -496,22 +613,10 @@
 
     .modal {
       background: #fff;
-      max-width: 430px;
+      max-width: 420px;
       width: 100%;
       border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
-    }
-
-    .modal h3 {
-      margin-bottom: 8px;
-      color: var(--primary-dark);
-    }
-
-    .modal p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
+      padding: 22px;
     }
 
     @media print {
@@ -537,12 +642,11 @@
         <span>🌐</span>
         <div id="google_translate_element"></div>
       </div>
-      <div class="quota-pill" id="quotaPill" style="display: none;">Free: 0 / 5</div>
+      <div class="quota-pill" id="quotaPill" style="display: none;">Free left: 5 / 5</div>
       <button class="btn-logout" id="logoutBtn" style="display: none;" onclick="logout()">Logout</button>
     </div>
   </header>
 
-  <!-- Step 1: Create Account or Login -->
   <div class="auth-wrapper" id="authWrapper">
     <div class="panel">
       <div class="auth-tabs">
@@ -550,20 +654,19 @@
         <button class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
       </div>
 
-      <!-- Create Account Form (Collects full business details once) -->
       <div id="registerForm">
         <div class="form-grid">
           <div class="form-group">
-            <label>Your Full Name</label>
+            <label>Your Name (Seller / Owner)</label>
             <input type="text" id="regFullName" placeholder="Full name" />
           </div>
           <div class="form-group">
-            <label>Email Address</label>
+            <label>Email</label>
             <input type="email" id="regEmail" placeholder="you@example.com" />
           </div>
           <div class="form-group">
             <label>Password</label>
-            <input type="password" id="regPassword" placeholder="Create password" />
+            <input type="password" id="regPassword" placeholder="Password" />
           </div>
           <div class="form-group">
             <label>Currency</label>
@@ -591,15 +694,21 @@
             <label>Business Address</label>
             <input type="text" id="regBizAddress" placeholder="Street, city, country" />
           </div>
+          <div class="form-group full">
+            <label>Business Logo</label>
+            <div class="logo-upload-box">
+              <img id="regLogoPreview" class="logo-preview-thumb" alt="Logo" />
+              <input type="file" id="regLogoFile" accept="image/*" onchange="handleLogoUpload(this)" />
+            </div>
+          </div>
         </div>
         <button class="btn btn-primary" style="width: 100%;" onclick="registerUser()">Create Account</button>
       </div>
 
-      <!-- Login Form -->
       <div id="loginForm" style="display: none;">
         <div class="form-grid">
           <div class="form-group full">
-            <label>Email Address</label>
+            <label>Email</label>
             <input type="email" id="loginEmail" placeholder="you@example.com" />
           </div>
           <div class="form-group full">
@@ -614,14 +723,12 @@
     </div>
   </div>
 
-  <!-- Step 2: Receipt / Invoice Workspace & History -->
   <main class="app-container" id="appContainer">
     <div class="top-nav-tabs no-print">
-      <button class="nav-tab active" id="navCreate" onclick="switchView('create')">New Receipt / Invoice</button>
+      <button class="nav-tab active" id="navCreate" onclick="switchView('create')">Receipt / Invoice</button>
       <button class="nav-tab" id="navHistory" onclick="switchView('history')">History</button>
     </div>
 
-    <!-- Create View -->
     <div class="workspace-grid" id="createView">
       <section class="panel editor-panel">
         <div class="paywall-banner" id="paywallBanner">
@@ -652,25 +759,33 @@
 
           <div class="form-group">
             <label>Customer Name</label>
-            <input type="text" id="custName" placeholder="Customer name" oninput="updatePreview()" />
+            <input type="text" id="custName" placeholder="Buyer / customer name" oninput="updatePreview()" />
+          </div>
+
+          <div class="form-group full">
+            <label>Customer Phone / Email</label>
+            <input type="text" id="custContact" placeholder="Buyer phone or email" oninput="updatePreview()" />
           </div>
         </div>
 
-        <div class="panel-title">
-          <span>Items</span>
-        </div>
-
-        <!-- Blank item boxes by default (no pre-filled qty or price) -->
-        <div id="itemsContainer"></div>
+        <label>Items</label>
+        <div id="itemsContainer" style="margin-top: 6px;"></div>
         <button type="button" class="btn btn-add" onclick="addItem()">+ Add Item</button>
 
-        <div class="form-group full" style="margin-top: 14px;">
+        <div class="form-group full" style="margin-top: 12px;">
           <label>Note</label>
           <input type="text" id="notes" placeholder="Optional note" oninput="updatePreview()" />
         </div>
 
+        <div class="sig-box">
+          <label>Signature (Optional)</label>
+          <canvas id="sigCanvas" class="sig-pad"></canvas>
+          <button type="button" class="btn btn-clear" onclick="clearSignature()">Clear Signature</button>
+        </div>
+
         <div class="actions-bar">
           <button type="button" class="btn btn-save" id="saveBtn" onclick="saveDocument()">Save</button>
+          <button type="button" class="btn btn-share" onclick="shareDocument()">Share</button>
           <button type="button" class="btn btn-primary" onclick="window.print()">Print / PDF</button>
           <button type="button" class="btn btn-secondary" onclick="resetDocumentForm()">New</button>
         </div>
@@ -679,64 +794,88 @@
       </section>
 
       <section class="panel preview-panel">
-        <div class="receipt-paper">
-          <div class="receipt-header">
-            <div class="biz-info">
-              <h2 id="prevBizName"></h2>
-              <p id="prevBizAddress"></p>
-              <p id="prevBizContact"></p>
+        <div class="receipt-paper" id="receiptPaper">
+          <div class="receipt-watermark" id="receiptWatermark"></div>
+
+          <div class="receipt-content">
+            <div class="receipt-top">
+              <div class="biz-brand">
+                <img id="prevLogo" class="receipt-logo" alt="Logo" />
+                <div>
+                  <h2 id="prevBizName"></h2>
+                  <p id="prevBizAddress"></p>
+                  <p id="prevBizContact"></p>
+                </div>
+              </div>
+              <div class="doc-meta-right">
+                <span class="doc-pill" id="prevDocType">RECEIPT</span>
+                <p><strong>#:</strong> <span id="prevDocNumber"></span></p>
+                <p><strong>Date:</strong> <span id="prevDocDate"></span></p>
+              </div>
             </div>
-            <div class="doc-badge">
-              <span class="type" id="prevDocType">RECEIPT</span>
-              <p><strong>#:</strong> <span id="prevDocNumber"></span></p>
-              <p><strong>Date:</strong> <span id="prevDocDate"></span></p>
+
+            <div class="amount-hero">
+              <div class="big-amt" id="prevHeroTotal">0.00</div>
+              <div class="status-tag" id="prevStatus">PAID</div>
             </div>
-          </div>
 
-          <div class="meta-strip">
-            <div><strong>Customer:</strong> <span id="prevCustName"></span></div>
-          </div>
+            <div class="parties-grid">
+              <div>
+                <div class="lbl">Customer</div>
+                <div class="val" id="prevCustName">-</div>
+                <div id="prevCustContact" style="color: var(--muted);"></div>
+              </div>
+              <div style="text-align: right;">
+                <div class="lbl">Issued By</div>
+                <div class="val" id="prevSellerName">-</div>
+                <div id="prevBizNameSmall" style="color: var(--muted);"></div>
+              </div>
+            </div>
 
-          <table class="receipt-table">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th class="num">Qty</th>
-                <th class="num">Unit Price</th>
-                <th class="num">Total</th>
-              </tr>
-            </thead>
-            <tbody id="prevItemsBody"></tbody>
-          </table>
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Unit Price</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody id="prevItemsBody"></tbody>
+            </table>
 
-          <div class="total-box">
-            <span>TOTAL</span>
-            <span id="prevTotal">0.00</span>
-          </div>
+            <div class="total-line">
+              <span>TOTAL</span>
+              <span id="prevTotal">0.00</span>
+            </div>
 
-          <div class="receipt-footer">
-            <span id="prevNotes"></span>
-            <span class="notranslate">QuickReceipt</span>
+            <div class="sig-display-row">
+              <div>
+                <div id="prevNotes"></div>
+                <div style="margin-top: 4px;" class="notranslate">QuickReceipt</div>
+              </div>
+              <div style="text-align: right;">
+                <img id="prevSigImg" class="sig-img" alt="Signature" />
+                <div id="prevSigCaption"></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- History View -->
     <section class="panel history-section" id="historyView">
-      <div class="panel-title">
-        <span>History</span>
-        <button class="btn btn-add" onclick="loadHistory()">Refresh</button>
-      </div>
+      <input type="text" class="search-bar" id="historySearch" placeholder="Search customer, number, or date..." oninput="renderHistoryList()" />
       <div class="history-list" id="historyList"></div>
     </section>
   </main>
 
-  <!-- Payment Modal -->
   <div class="modal-backdrop" id="paymentModal">
     <div class="modal">
-      <h3>Continue with QuickReceipt</h3>
-      <p>Your free limit has been reached. Confirm payment to unlock unlimited receipts and invoices.</p>
+      <h3 style="margin-bottom: 8px;">Continue with QuickReceipt</h3>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
+        Your free limit has been reached. Confirm payment to continue creating receipts and invoices.
+      </p>
       <div style="display: flex; gap: 10px;">
         <button class="btn btn-pay" style="flex: 1;" onclick="confirmPayment()">Confirm Payment</button>
         <button class="btn btn-secondary" onclick="closePaymentModal()">Close</button>
@@ -759,8 +898,103 @@
     let currentUser = null;
     let docsUsed = 0;
     let freeLimit = 5;
+    let uploadedLogoData = '';
     let items = [{ desc: '', qty: '', price: '' }];
     let currentTotal = 0;
+    let historyCache = [];
+    let drawing = false;
+
+    function handleLogoUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedLogoData = e.target.result;
+        const thumb = document.getElementById('regLogoPreview');
+        thumb.src = uploadedLogoData;
+        thumb.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function initSignaturePad() {
+      const canvas = document.getElementById('sigCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const saved = canvas.toDataURL();
+        canvas.width = rect.width || 300;
+        canvas.height = rect.height || 100;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        if (saved && saved.length > 100) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          img.src = saved;
+        }
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function start(e) {
+        e.preventDefault();
+        drawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+
+      function move(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        updatePreview();
+      }
+
+      function end() {
+        if (!drawing) return;
+        drawing = false;
+        updatePreview();
+      }
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+
+    function clearSignature() {
+      const canvas = document.getElementById('sigCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      updatePreview();
+    }
+
+    function getSignatureData() {
+      const canvas = document.getElementById('sigCanvas');
+      if (!canvas) return '';
+      const ctx = canvas.getContext('2d');
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] > 0) return canvas.toDataURL('image/png');
+      }
+      return '';
+    }
 
     function switchAuthTab(tab) {
       document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
@@ -791,7 +1025,8 @@
         currency: document.getElementById('regCurrency').value,
         biz_name: document.getElementById('regBizName').value.trim(),
         biz_contact: document.getElementById('regBizContact').value.trim(),
-        biz_address: document.getElementById('regBizAddress').value.trim()
+        biz_address: document.getElementById('regBizAddress').value.trim(),
+        logo_url: uploadedLogoData
       };
 
       const res = await fetch('/api/auth/register', {
@@ -834,6 +1069,7 @@
       document.getElementById('logoutBtn').style.display = 'inline-block';
       document.getElementById('quotaPill').style.display = 'inline-block';
 
+      initSignaturePad();
       prepareNewDocument();
       updateQuotaUI();
       loadHistory();
@@ -859,9 +1095,9 @@
         paywall.style.display = 'none';
         saveBtn.disabled = false;
       } else {
-        const remaining = Math.max(0, freeLimit - docsUsed);
-        pill.textContent = `Free left: ${remaining} / ${freeLimit}`;
-        if (remaining === 0) {
+        const left = Math.max(0, freeLimit - docsUsed);
+        pill.textContent = `Free left: ${left} / ${freeLimit}`;
+        if (left === 0) {
           paywall.style.display = 'block';
           saveBtn.disabled = true;
         } else {
@@ -912,8 +1148,10 @@
       document.getElementById('docNumber').value = generateDocNumber();
       document.getElementById('docDate').value = new Date().toISOString().split('T')[0];
       document.getElementById('custName').value = '';
+      document.getElementById('custContact').value = '';
       document.getElementById('notes').value = '';
       items = [{ desc: '', qty: '', price: '' }];
+      clearSignature();
       renderItems();
       updatePreview();
     }
@@ -929,7 +1167,7 @@
         const row = document.createElement('div');
         row.className = 'item-row';
         row.innerHTML = `
-          <input type="text" placeholder="Item name" value="${item.desc}" oninput="setItem(${idx}, 'desc', this.value)" />
+          <input type="text" placeholder="Item" value="${item.desc}" oninput="setItem(${idx}, 'desc', this.value)" />
           <input type="number" min="0" step="any" placeholder="Qty" value="${item.qty}" oninput="setItem(${idx}, 'qty', this.value)" />
           <input type="number" min="0" step="any" placeholder="Unit price" value="${item.price}" oninput="setItem(${idx}, 'price', this.value)" />
           <button type="button" class="btn btn-remove" onclick="removeItem(${idx})">✕</button>
@@ -957,21 +1195,53 @@
       updatePreview();
     }
 
-    function formatMoney(amount) {
-      const sym = (currentUser && currentUser.currency) || '₦';
+    function formatMoney(amount, customCurrency) {
+      const sym = customCurrency || (currentUser && currentUser.currency) || '₦';
       return sym + Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    function updatePreview() {
-      document.getElementById('prevBizName').textContent = (currentUser && currentUser.biz_name) || '';
-      document.getElementById('prevBizAddress').textContent = (currentUser && currentUser.biz_address) || '';
-      document.getElementById('prevBizContact').textContent = (currentUser && currentUser.biz_contact) || '';
+    function renderWatermark(labelText) {
+      const wm = document.getElementById('receiptWatermark');
+      const txt = labelText || 'QuickReceipt';
+      wm.innerHTML = '';
+      for (let i = 0; i < 9; i++) {
+        const span = document.createElement('span');
+        span.textContent = txt;
+        wm.appendChild(span);
+      }
+    }
 
-      document.getElementById('prevDocType').textContent = document.getElementById('docType').value;
+    function updatePreview() {
+      const bizName = (currentUser && currentUser.biz_name) || '';
+      const bizAddress = (currentUser && currentUser.biz_address) || '';
+      const bizContact = (currentUser && currentUser.biz_contact) || '';
+      const sellerName = (currentUser && currentUser.full_name) || '';
+      const logoSrc = (currentUser && currentUser.logo_url) || '';
+
+      document.getElementById('prevBizName').textContent = bizName;
+      document.getElementById('prevBizNameSmall').textContent = bizName;
+      document.getElementById('prevBizAddress').textContent = bizAddress;
+      document.getElementById('prevBizContact').textContent = bizContact;
+      document.getElementById('prevSellerName').textContent = sellerName;
+
+      const logoEl = document.getElementById('prevLogo');
+      if (logoSrc) {
+        logoEl.src = logoSrc;
+        logoEl.style.display = 'block';
+      } else {
+        logoEl.style.display = 'none';
+      }
+
+      renderWatermark(bizName || 'QuickReceipt');
+
+      const docType = document.getElementById('docType').value;
+      document.getElementById('prevDocType').textContent = docType;
       document.getElementById('prevDocNumber').textContent = document.getElementById('docNumber').value;
       document.getElementById('prevDocDate').textContent = document.getElementById('docDate').value;
       document.getElementById('prevCustName').textContent = document.getElementById('custName').value || '-';
-      document.getElementById('prevNotes').textContent = document.getElementById('notes').value;
+      document.getElementById('prevCustContact').textContent = document.getElementById('custContact').value || '';
+      document.getElementById('prevNotes').textContent = document.getElementById('notes').value || '';
+      document.getElementById('prevStatus').textContent = docType === 'INVOICE' ? 'DUE' : 'PAID';
 
       const tbody = document.getElementById('prevItemsBody');
       tbody.innerHTML = '';
@@ -994,7 +1264,21 @@
       });
 
       currentTotal = sum;
-      document.getElementById('prevTotal').textContent = formatMoney(currentTotal);
+      const formattedTotal = formatMoney(currentTotal);
+      document.getElementById('prevTotal').textContent = formattedTotal;
+      document.getElementById('prevHeroTotal').textContent = formattedTotal;
+
+      const sigData = getSignatureData();
+      const sigImg = document.getElementById('prevSigImg');
+      const sigCap = document.getElementById('prevSigCaption');
+      if (sigData) {
+        sigImg.src = sigData;
+        sigImg.style.display = 'inline-block';
+        sigCap.textContent = sellerName ? `Signed: ${sellerName}` : 'Signed';
+      } else {
+        sigImg.style.display = 'none';
+        sigCap.textContent = '';
+      }
     }
 
     async function saveDocument() {
@@ -1014,9 +1298,11 @@
         doc_number: document.getElementById('docNumber').value.trim(),
         doc_type: document.getElementById('docType').value,
         cust_name: document.getElementById('custName').value.trim(),
+        cust_contact: document.getElementById('custContact').value.trim(),
         doc_date: document.getElementById('docDate').value,
         items: cleanItems,
         grand_total: currentTotal,
+        signature_data: getSignatureData(),
         notes: document.getElementById('notes').value.trim()
       };
 
@@ -1043,42 +1329,92 @@
 
       docsUsed = data.docs_used;
       updateQuotaUI();
-      showAppToast(data.message || 'Saved!');
+      showAppToast(data.message || 'Saved.');
       loadHistory();
     }
 
+    async function shareDocument() {
+      const lines = [
+        `${currentUser.biz_name} (${document.getElementById('docType').value})`,
+        `#: ${document.getElementById('docNumber').value}`,
+        `Date: ${document.getElementById('docDate').value}`,
+        `Customer: ${document.getElementById('custName').value || '-'}`,
+        `Total: ${formatMoney(currentTotal)}`
+      ];
+      const text = lines.join('\n');
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.getElementById('docNumber').value, text });
+          return;
+        } catch {}
+      }
+
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        showAppToast('Copied receipt summary to clipboard.');
+      }
+    }
+
     async function loadHistory() {
-      const list = document.getElementById('historyList');
       const res = await fetch('/api/documents', {
         headers: { Authorization: `Bearer ${authToken}` }
       });
       if (!res.ok) return;
-      const rows = await res.json();
+      historyCache = await res.json();
+      renderHistoryList();
+    }
 
-      if (!rows.length) {
-        list.innerHTML = '<p style="font-size: 13px; color: #64748b;">No records yet.</p>';
+    function renderHistoryList() {
+      const list = document.getElementById('historyList');
+      const query = (document.getElementById('historySearch').value || '').trim().toLowerCase();
+
+      const filtered = historyCache.filter(doc => {
+        if (!query) return true;
+        return (
+          (doc.doc_number || '').toLowerCase().includes(query) ||
+          (doc.cust_name || '').toLowerCase().includes(query) ||
+          (doc.doc_date || '').toLowerCase().includes(query) ||
+          (doc.doc_type || '').toLowerCase().includes(query)
+        );
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = '<p style="font-size: 13px; color: var(--muted);">No records found.</p>';
         return;
       }
 
       list.innerHTML = '';
-      rows.forEach(doc => {
+      filtered.forEach(doc => {
         const card = document.createElement('div');
         card.className = 'history-card';
         card.innerHTML = `
-          <div><strong>${doc.doc_number}</strong> • <span style="color:#0f766e;font-weight:700;">${doc.doc_type}</span></div>
-          <div style="color:#64748b;margin:3px 0;">Date: ${doc.doc_date}</div>
+          <div><strong>${doc.doc_number}</strong> • <span style="color:var(--primary);font-weight:700;">${doc.doc_type}</span></div>
+          <div style="color:var(--muted);margin:3px 0;">Date: ${doc.doc_date}</div>
           <div>Customer: ${doc.cust_name || '-'}</div>
-          <div style="margin-top:6px;font-weight:800;">${doc.currency || '₦'}${Number(doc.grand_total).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+          <div style="margin-top:6px;font-weight:800;">${formatMoney(doc.grand_total, doc.currency)}</div>
         `;
         card.onclick = () => {
           switchView('create');
           document.getElementById('docType').value = doc.doc_type;
           document.getElementById('docNumber').value = doc.doc_number;
           document.getElementById('docDate').value = doc.doc_date;
-          document.getElementById('custName').value = doc.cust_name === 'Customer' ? '' : doc.cust_name;
+          document.getElementById('custName').value = doc.cust_name || '';
+          document.getElementById('custContact').value = doc.cust_contact || '';
           document.getElementById('notes').value = doc.notes || '';
           items = JSON.parse(doc.items_json || '[]');
           if (!items.length) items = [{ desc: '', qty: '', price: '' }];
+          clearSignature();
+          if (doc.signature_data) {
+            const canvas = document.getElementById('sigCanvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            img.onload = () => {
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              updatePreview();
+            };
+            img.src = doc.signature_data;
+          }
           renderItems();
           updatePreview();
         };
