@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickReceipt — Global Cash Receipt & Invoice Platform</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand h1 {
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      font-size: 12px;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-box {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    #google_translate_element select {
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: none;
+      font-size: 13px;
+      color: #0f172a;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .goog-te-gadget {
+      color: transparent !important;
+      font-size: 0 !important;
+    }
+
+    .goog-te-gadget .goog-te-combo {
+      margin: 0 !important;
+    }
+
+    .ad-banner-top {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px dashed rgba(255, 255, 255, 0.5);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ad-badge {
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .btn-header {
+      background: #fff;
+      color: var(--primary-dark);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 940px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 2.5fr 0.8fr 1.2fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      border-radius: 7px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-add {
+      background: #e6f4f1;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .btn-remove {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 8px 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .btn-save {
+      background: #0284c7;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .status-toast {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .status-toast.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-toast.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .receipt-paper {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .biz-info h2 {
+      font-size: 20px;
+      color: var(--text);
+    }
+
+    .biz-info p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .doc-badge {
+      text-align: right;
+    }
+
+    .doc-badge span.type {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .doc-badge p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .customer-box {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    table.receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    table.receipt-table th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid #cbd5e1;
+      color: #334155;
+    }
+
+    table.receipt-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    table.receipt-table th.num,
+    table.receipt-table td.num {
+      text-align: right;
+    }
+
+    .totals-box {
+      margin-left: auto;
+      width: 240px;
+      font-size: 13px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .total-row.grand {
+      border-top: 2px solid var(--text);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .receipt-footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .powered-by {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .bottom-section {
+      max-width: 1260px;
+      margin: 0 auto 32px auto;
+      padding: 0 16px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .ad-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .history-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .history-item {
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .history-item:hover {
+      border-color: var(--primary);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal {
+      background: #fff;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .modal h3 {
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .modal p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    @media print {
+      body { background: #fff; }
+      header, .editor-panel, .bottom-section, .no-print { display: none !important; }
+      .container { display: block; margin: 0; padding: 0; }
+      .preview-panel, .receipt-paper { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">QR</div>
+      <div>
+        <h1 class="notranslate">QuickReceipt</h1>
+        <span>Global Cash Receipts & Invoices in Every Language</span>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="lang-box">
+        <span>🌐 Language:</span>
+        <div id="google_translate_element"></div>
+      </div>
+
+      <div class="ad-banner-top">
+        <span class="ad-badge">Global Ad</span>
+        <span id="dynamicAdText">Advertise your business to users worldwide!</span>
+        <button class="btn-header" onclick="openAdModal()">Promote Here</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel editor-panel">
+      <div class="panel-title">
+        <span>1. Document & Business Details</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Document Type</label>
+          <select id="docType" onchange="updatePreview()">
+            <option value="CASH RECEIPT">Cash Receipt (Paid)</option>
+            <option value="INVOICE">Invoice (Payment Due)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Currency (Worldwide)</label>
+          <select id="currency" onchange="updatePreview()">
+            <option value="₦">NGN (₦) — Nigerian Naira</option>
+            <option value="$">USD ($) — US Dollar</option>
+            <option value="£">GBP (£) — British Pound</option>
+            <option value="€">EUR (€) — Euro</option>
+            <option value="₵">GHS (₵) — Ghanaian Cedi</option>
+            <option value="KSh">KES (KSh) — Kenyan Shilling</option>
+            <option value="R">ZAR (R) — South African Rand</option>
+            <option value="SAR">SAR — Saudi Riyal</option>
+            <option value="AED">AED — UAE Dirham</option>
+            <option value="₹">INR (₹) — Indian Rupee</option>
+            <option value="¥">JPY/CNY (¥) — Yen / Yuan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Business / Shop Name</label>
+          <input type="text" id="bizName" placeholder="e.g. Global Trade Ltd" oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label>Business Phone / Email</label>
+          <input type="text" id="bizContact" placeholder="e.g. +234 800 000 0000" oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group full">
+          <label>Business Address</label>
+          <input type="text" id="bizAddress" placeholder="Street, City, Country" oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label>Customer Name</label>
+          <input type="text" id="custName" placeholder="Customer Full Name" oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label>Customer Phone / Email</label>
+          <input type="text" id="custContact" placeholder="Optional" oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label>Receipt / Invoice #</label>
+          <input type="text" id="docNumber" oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="docDate" oninput="updatePreview()" />
+        </div>
+      </div>
+
+      <div class="panel-title">
+        <span>2. Items / Services</span>
+      </div>
+
+      <div id="itemsContainer"></div>
+      <button type="button" class="btn btn-add" onclick="addItem()">+ Add Item</button>
+
+      <div class="form-grid" style="margin-top: 16px;">
+        <div class="form-group">
+          <label>Discount Amount</label>
+          <input type="number" id="discount" value="0" min="0" oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group">
+          <label>Tax / VAT (%)</label>
+          <input type="number" id="taxRate" value="0" min="0" step="0.1" oninput="updatePreview()" />
+        </div>
+
+        <div class="form-group full">
+          <label>Payment Method / Note</label>
+          <input type="text" id="notes" placeholder="e.g. Paid via Bank Transfer / Thank you!" oninput="updatePreview()" />
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button type="button" class="btn btn-save" onclick="saveToDatabase()">Save to Database</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+        <button type="button" class="btn btn-secondary" onclick="resetForm()">New Document</button>
+      </div>
+
+      <div id="statusToast" class="status-toast"></div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="panel-title no-print">
+        <span>Live Preview</span>
+      </div>
+
+      <div class="receipt-paper" id="receiptPaper">
+        <div class="receipt-header">
+          <div class="biz-info">
+            <h2 id="prevBizName">Your Business Name</h2>
+            <p id="prevBizAddress">Business Address</p>
+            <p id="prevBizContact">Phone / Email</p>
+          </div>
+          <div class="doc-badge">
+            <span class="type" id="prevDocType">CASH RECEIPT</span>
+            <p><strong>No:</strong> <span id="prevDocNumber">QR-1001</span></p>
+            <p><strong>Date:</strong> <span id="prevDocDate"></span></p>
+          </div>
+        </div>
+
+        <div class="customer-box">
+          <div>
+            <strong>Issued To:</strong><br />
+            <span id="prevCustName">Walk-in Customer</span><br />
+            <span id="prevCustContact" style="color: #64748b;"></span>
+          </div>
+          <div style="text-align: right;">
+            <strong>Status:</strong><br />
+            <span id="prevStatus" style="color: #0f766e; font-weight: 700;">PAID IN FULL</span>
+          </div>
+        </div>
+
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th class="num">Qty</th>
+              <th class="num">Unit Price</th>
+              <th class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody id="prevItemsBody"></tbody>
+        </table>
+
+        <div class="totals-box">
+          <div class="total-row">
+            <span>Subtotal:</span>
+            <span id="prevSubtotal">₦0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Discount:</span>
+            <span id="prevDiscount">- ₦0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Tax / VAT:</span>
+            <span id="prevTax">₦0.00</span>
+          </div>
+          <div class="total-row grand">
+            <span>TOTAL:</span>
+            <span id="prevGrandTotal">₦0.00</span>
+          </div>
+        </div>
+
+        <div class="receipt-footer">
+          <div>
+            <strong>Note:</strong> <span id="prevNotes">Thank you for your business!</span>
+          </div>
+          <div class="powered-by notranslate">
+            Powered by QuickReceipt
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="bottom-section">
+    <div class="ad-card">
+      <div>
+        <span class="ad-badge">Sponsored</span>
+        <strong style="margin-left: 6px;">Reach Customers Across Every Country!</strong>
+        <span style="color: #475569; margin-left: 4px;">Submit your ad campaign directly to QuickReceipt and promote your brand globally.</span>
+      </div>
+      <button class="btn btn-primary" onclick="openAdModal()">Submit Ad Campaign</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Saved Receipts & Invoices (From Database)</span>
+        <button class="btn btn-add" onclick="loadSavedDocuments()">Refresh List</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <p style="font-size: 13px; color: #64748b;">Loading saved records...</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="adModal" onclick="closeAdModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3>Advertise on QuickReceipt Global</h3>
+      <p>Submit your advertisement details below. Our team will review and publish your campaign across selected countries.</p>
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label>Company / Sponsor Name</label>
+        <input type="text" id="adSponsor" placeholder="e.g. Acme Logistics" />
+      </div>
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label>Ad Headline / Message</label>
+        <input type="text" id="adHeadline" placeholder="e.g. Fast worldwide shipping for online sellers!" />
+      </div>
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label>Website or Contact Link</label>
+        <input type="text" id="adUrl" placeholder="https://example.com" />
+      </div>
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label>Target Region / Country</label>
+        <input type="text" id="adCountry" value="GLOBAL" placeholder="e.g. GLOBAL, Nigeria, UK, USA" />
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-primary" style="flex: 1;" onclick="submitAdCampaign()">Submit Ad</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('adModal').style.display='none'">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        { pageLanguage: 'en', autoDisplay: false },
+        'google_translate_element'
+      );
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script>
+    let items = [{ desc: "Standard Item / Service", qty: 1, price: 5000 }];
+    let currentGrandTotal = 0;
+
+    function init() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('docDate').value = today;
+      document.getElementById('docNumber').value = 'QR-' + Math.floor(1000 + Math.random() * 9000);
+      renderItemInputs();
+      updatePreview();
+      loadSavedDocuments();
+      loadActiveAd();
+    }
+
+    function renderItemInputs() {
+      const container = document.getElementById('itemsContainer');
+      container.innerHTML = '';
+      items.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML = `
+          <input type="text" placeholder="Item description" value="${item.desc}" oninput="updateItem(${index}, 'desc', this.value)" />
+          <input type="number" min="1" placeholder="Qty" value="${item.qty}" oninput="updateItem(${index}, 'qty', this.value)" />
+          <input type="number" min="0" step="0.01" placeholder="Price" value="${item.price}" oninput="updateItem(${index}, 'price', this.value)" />
+          <button type="button" class="btn btn-remove" onclick="removeItem(${index})" title="Remove">✕</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function addItem() {
+      items.push({ desc: "", qty: 1, price: 0 });
+      renderItemInputs();
+      updatePreview();
+    }
+
+    function removeItem(index) {
+      if (items.length > 1) {
+        items.splice(index, 1);
+        renderItemInputs();
+        updatePreview();
+      }
+    }
+
+    function updateItem(index, field, value) {
+      if (field === 'desc') {
+        items[index].desc = value;
+      } else {
+        items[index][field] = parseFloat(value) || 0;
+      }
+      updatePreview();
+    }
+
+    function formatMoney(symbol, amount) {
+      return symbol + amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function updatePreview() {
+      const docType = document.getElementById('docType').value;
+      const currency = document.getElementById('currency').value;
+      const bizName = document.getElementById('bizName').value.trim() || "Your Business Name";
+      const bizAddress = document.getElementById('bizAddress').value.trim() || "Business Address";
+      const bizContact = document.getElementById('bizContact').value.trim() || "Phone / Email";
+      const custName = document.getElementById('custName').value.trim() || "Walk-in Customer";
+      const custContact = document.getElementById('custContact').value.trim();
+      const docNumber = document.getElementById('docNumber').value.trim() || "QR-1001";
+      const docDate = document.getElementById('docDate').value;
+      const notes = document.getElementById('notes').value.trim() || "Thank you for your business!";
+      const discount = parseFloat(document.getElementById('discount').value) || 0;
+      const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
+
+      document.getElementById('prevDocType').textContent = docType;
+      document.getElementById('prevBizName').textContent = bizName;
+      document.getElementById('prevBizAddress').textContent = bizAddress;
+      document.getElementById('prevBizContact').textContent = bizContact;
+      document.getElementById('prevCustName').textContent = custName;
+      document.getElementById('prevCustContact').textContent = custContact;
+      document.getElementById('prevDocNumber').textContent = docNumber;
+      document.getElementById('prevDocDate').textContent = docDate;
+      document.getElementById('prevNotes').textContent = notes;
+
+      const statusEl = document.getElementById('prevStatus');
+      if (docType === 'CASH RECEIPT') {
+        statusEl.textContent = 'PAID IN FULL';
+        statusEl.style.color = '#0f766e';
+      } else {
+        statusEl.textContent = 'PAYMENT DUE';
+        statusEl.style.color = '#b45309';
+      }
+
+      const tbody = document.getElementById('prevItemsBody');
+      tbody.innerHTML = '';
+      let subtotal = 0;
+
+      items.forEach(item => {
+        const lineTotal = item.qty * item.price;
+        subtotal += lineTotal;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${item.desc || 'Item'}</td>
+          <td class="num">${item.qty}</td>
+          <td class="num">${formatMoney(currency, item.price)}</td>
+          <td class="num">${formatMoney(currency, lineTotal)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const taxAmount = afterDiscount * (taxRate / 100);
+      currentGrandTotal = afterDiscount + taxAmount;
+
+      document.getElementById('prevSubtotal').textContent = formatMoney(currency, subtotal);
+      document.getElementById('prevDiscount').textContent = '- ' + formatMoney(currency, discount);
+      document.getElementById('prevTax').textContent = formatMoney(currency, taxAmount);
+      document.getElementById('prevGrandTotal').textContent = formatMoney(currency, currentGrandTotal);
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('statusToast');
+      toast.textContent = message;
+      toast.className = 'status-toast ' + (isError ? 'error' : 'success');
+      setTimeout(() => { toast.style.display = 'none'; }, 4000);
+    }
+
+    async function saveToDatabase() {
+      const payload = {
+        doc_number: document.getElementById('docNumber').value.trim(),
+        doc_type: document.getElementById('docType').value,
+        currency: document.getElementById('currency').value,
+        biz_name: document.getElementById('bizName').value.trim() || "Your Business Name",
+        biz_contact: document.getElementById('bizContact').value.trim(),
+        biz_address: document.getElementById('bizAddress').value.trim(),
+        cust_name: document.getElementById('custName').value.trim() || "Walk-in Customer",
+        cust_contact: document.getElementById('custContact').value.trim(),
+        doc_date: document.getElementById('docDate').value,
+        items: items,
+        discount: parseFloat(document.getElementById('discount').value) || 0,
+        tax_rate: parseFloat(document.getElementById('taxRate').value) || 0,
+        grand_total: currentGrandTotal,
+        notes: document.getElementById('notes').value.trim()
+      };
+
+      try {
+        const response = await fetch('/api/documents', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (response.ok) {
+          showToast('Saved to database successfully!');
+          loadSavedDocuments();
+        } else {
+          showToast(data.error || 'Failed to save document.', true);
+        }
+      } catch (err) {
+        showToast('Backend server offline. Start server.js to save to database.', true);
+      }
+    }
+
+    async function loadSavedDocuments() {
+      const listEl = document.getElementById('historyList');
+      try {
+        const res = await fetch('/api/documents');
+        const docs = await res.json();
+        if (!docs.length) {
+          listEl.innerHTML = '<p style="font-size: 13px; color: #64748b;">No saved documents yet. Click "Save to Database" to store one.</p>';
+          return;
+        }
+        listEl.innerHTML = '';
+        docs.forEach(doc => {
+          const card = document.createElement('div');
+          card.className = 'history-item';
+          card.innerHTML = `
+            <strong>${doc.doc_number}</strong> — <span style="color:#0f766e;font-weight:600;">${doc.doc_type}</span><br/>
+            <span>Client: ${doc.cust_name}</span><br/>
+            <strong>Total: ${formatMoney(doc.currency, doc.grand_total)}</strong> <small style="color:#64748b;">(${doc.doc_date})</small>
+          `;
+          card.onclick = () => loadDocumentIntoEditor(doc);
+          listEl.appendChild(card);
+        });
+      } catch (err) {
+        listEl.innerHTML = '<p style="font-size: 13px; color: #b91c1c;">Connect backend server (node server.js) to view database records.</p>';
+      }
+    }
+
+    function loadDocumentIntoEditor(doc) {
+      document.getElementById('docType').value = doc.doc_type;
+      document.getElementById('currency').value = doc.currency;
+      document.getElementById('bizName').value = doc.biz_name;
+      document.getElementById('bizContact').value = doc.biz_contact;
+      document.getElementById('bizAddress').value = doc.biz_address;
+      document.getElementById('custName').value = doc.cust_name;
+      document.getElementById('custContact').value = doc.cust_contact;
+      document.getElementById('docNumber').value = doc.doc_number;
+      document.getElementById('docDate').value = doc.doc_date;
+      document.getElementById('discount').value = doc.discount;
+      document.getElementById('taxRate').value = doc.tax_rate;
+      document.getElementById('notes').value = doc.notes;
+      items = JSON.parse(doc.items_json);
+      renderItemInputs();
+      updatePreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function loadActiveAd() {
+      try {
+        const res = await fetch('/api/ads/active');
+        const ad = await res.json();
+        if (ad && ad.headline) {
+          document.getElementById('dynamicAdText').textContent = ad.headline;
+        }
+      } catch (err) {
+        // Keep fallback ad text if offline
+      }
+    }
+
+    async function submitAdCampaign() {
+      const sponsor_name = document.getElementById('adSponsor').value.trim();
+      const headline = document.getElementById('adHeadline').value.trim();
+      const target_url = document.getElementById('adUrl').value.trim();
+      const country_target = document.getElementById('adCountry').value.trim();
+
+      if (!sponsor_name || !headline || !target_url) {
+        alert('Please fill in all advertisement fields.');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/ads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sponsor_name, headline, target_url, country_target })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert(data.message);
+          document.getElementById('adModal').style.display = 'none';
+        } else {
+          alert(data.error || 'Error submitting ad.');
+        }
+      } catch (err) {
+        alert('Backend server offline. Start server.js first.');
+      }
+    }
+
+    function resetForm() {
+      items = [{ desc: "", qty: 1, price: 0 }];
+      document.getElementById('custName').value = '';
+      document.getElementById('custContact').value = '';
+      document.getElementById('discount').value = 0;
+      document.getElementById('taxRate').value = 0;
+      document.getElementById('docNumber').value = 'QR-' + Math.floor(1000 + Math.random() * 9000);
+      renderItemInputs();
+      updatePreview();
+    }
+
+    function openAdModal() {
+      document.getElementById('adModal').style.display = 'flex';
+    }
+
+    function closeAdModal(e) {
+      if (e.target.id === 'adModal') {
+        document.getElementById('adModal').style.display = 'none';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
