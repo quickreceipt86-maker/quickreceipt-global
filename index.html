@@ -32,6 +32,17 @@
       font-size: 14px;
       line-height: 1.4;
       top: 0 !important;
+      position: static !important;
+    }
+
+    /* Hide Google Translate top banner & bar completely */
+    .goog-te-banner-frame.skiptranslate,
+    iframe.goog-te-banner-frame,
+    .skiptranslate > iframe,
+    #goog-gt-tt,
+    .goog-te-balloon-frame {
+      display: none !important;
+      visibility: hidden !important;
     }
 
     header {
@@ -109,13 +120,13 @@
       cursor: pointer;
     }
 
-    #google_translate_element select {
+    #google_translate_element select,
+    .goog-te-combo {
       width: 100%;
       height: 100%;
       cursor: pointer;
     }
 
-    .goog-te-banner-frame.skiptranslate,
     .goog-te-gadget-icon,
     .goog-te-gadget span {
       display: none !important;
@@ -264,6 +275,53 @@
       font-size: 11px;
       font-weight: 700;
       color: #334155;
+    }
+
+    .input-with-mic {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .input-with-mic input {
+      flex: 1;
+    }
+
+    .mic-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mic-btn:hover {
+      background: #ecfdf5;
+      border-color: var(--primary);
+    }
+
+    .mic-btn:active {
+      transform: scale(0.92);
+    }
+
+    .mic-btn.listening {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #b91c1c;
+      animation: pulseMic 1s infinite;
+    }
+
+    @keyframes pulseMic {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
     }
 
     input, select {
@@ -816,10 +874,10 @@
 </head>
 <body>
 
-  <header>
+  <header class="notranslate">
     <div class="brand">
       <div class="brand-icon">QR</div>
-      <h1 class="notranslate">QuickReceipt</h1>
+      <h1>QuickReceipt</h1>
     </div>
 
     <div class="header-controls">
@@ -916,7 +974,7 @@
   </div>
 
   <main class="app-container" id="appContainer">
-    <div class="top-nav-tabs no-print">
+    <div class="top-nav-tabs no-print notranslate">
       <button class="nav-tab active" id="navCreate" onclick="switchView('create')">Receipt / Invoice</button>
       <button class="nav-tab" id="navHistory" onclick="switchView('history')">History</button>
     </div>
@@ -948,7 +1006,10 @@
           </div>
           <div class="form-group">
             <label>Customer Name</label>
-            <input type="text" id="custName" placeholder="Customer name" oninput="updatePreview()" />
+            <div class="input-with-mic">
+              <input type="text" id="custName" placeholder="Customer name" oninput="updatePreview()" />
+              <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceDictation('custName', this)">🎤</button>
+            </div>
           </div>
           <div class="form-group full">
             <label>Customer Phone / Email</label>
@@ -973,7 +1034,6 @@
         </div>
         <button type="button" class="btn btn-add" onclick="addItem()">+ Row</button>
 
-        <!-- Discount (%), Tax/VAT (%), Payment Mode & Amount Paid -->
         <div class="calc-box">
           <div class="form-grid" style="margin-bottom: 0;">
             <div class="form-group">
@@ -1002,7 +1062,10 @@
 
         <div class="form-group full" style="margin-top: 10px;">
           <label>Note</label>
-          <input type="text" id="notes" placeholder="Optional note" oninput="updatePreview()" />
+          <div class="input-with-mic">
+            <input type="text" id="notes" placeholder="Optional note" oninput="updatePreview()" />
+            <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceDictation('notes', this)">🎤</button>
+          </div>
         </div>
 
         <div class="sig-box">
@@ -1144,6 +1207,18 @@
         'google_translate_element'
       );
     }
+
+    function hideTranslateBanner() {
+      document.body.style.top = '0px';
+      document.documentElement.style.top = '0px';
+      const frames = document.querySelectorAll('.goog-te-banner-frame, iframe.goog-te-banner-frame');
+      frames.forEach(f => {
+        f.style.display = 'none';
+        f.style.visibility = 'hidden';
+      });
+    }
+
+    setInterval(hideTranslateBanner, 300);
   </script>
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
@@ -1166,6 +1241,48 @@
     };
     let historyCache = [];
     let drawing = false;
+    let activeRecognition = null;
+
+    function startVoiceDictation(targetId, btnEl) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showAppToast('Voice dictation is not supported in this browser.', true);
+        return;
+      }
+
+      if (activeRecognition) {
+        try { activeRecognition.stop(); } catch {}
+        activeRecognition = null;
+      }
+
+      const rec = new SpeechRec();
+      activeRecognition = rec;
+      rec.lang = navigator.language || 'en-US';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      if (btnEl) btnEl.classList.add('listening');
+
+      rec.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript || '';
+        const inputEl = document.getElementById(targetId);
+        if (inputEl && transcript) {
+          inputEl.value = inputEl.value ? `${inputEl.value} ${transcript}` : transcript;
+          updatePreview();
+        }
+      };
+
+      rec.onerror = () => {
+        showAppToast('Could not capture voice. Check microphone permission.', true);
+      };
+
+      rec.onend = () => {
+        if (btnEl) btnEl.classList.remove('listening');
+        activeRecognition = null;
+      };
+
+      rec.start();
+    }
 
     function toggleLogoUrlInput() {
       const el = document.getElementById('logoUrlInput');
@@ -1241,11 +1358,7 @@
     function handlePaymentModeChange() {
       const mode = document.getElementById('paymentMode').value;
       const paidInput = document.getElementById('amountPaidInput');
-      if (mode === 'CUSTOM') {
-        paidInput.readOnly = false;
-      } else {
-        paidInput.readOnly = true;
-      }
+      paidInput.readOnly = mode !== 'CUSTOM';
       updatePreview();
     }
 
