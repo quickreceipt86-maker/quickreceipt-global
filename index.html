@@ -10,6 +10,7 @@
       --primary: #059669;
       --primary-dark: #065f46;
       --accent: #10b981;
+      --gold: #d97706;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -42,9 +43,13 @@
     #goog-gt-tt,
     .goog-te-balloon-frame,
     .goog-te-gadget-icon,
-    .goog-te-gadget span {
+    .goog-te-gadget span,
+    [class*="goog-te"],
+    [id*="goog-gt"] {
       display: none !important;
       visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
 
     header {
@@ -58,7 +63,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 3px 12px rgba(6, 78, 59, 0.2);
+      box-shadow: 0 3px 12px rgba(6, 78, 59, 0.22);
     }
 
     .brand {
@@ -73,19 +78,21 @@
       color: var(--primary-dark);
       font-weight: 900;
       font-size: 14px;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
     }
 
     .brand h1 {
       font-size: 16px;
       font-weight: 800;
       white-space: nowrap;
+      letter-spacing: 0.2px;
     }
 
     .header-controls {
@@ -97,11 +104,11 @@
 
     .globe-only-wrap {
       position: relative;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.48);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -120,6 +127,7 @@
       inset: 0;
       opacity: 0;
       cursor: pointer;
+      z-index: 2;
     }
 
     #google_translate_element select,
@@ -131,7 +139,7 @@
 
     .quota-pill {
       background: rgba(255, 255, 255, 0.2);
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
@@ -274,53 +282,6 @@
       color: #334155;
     }
 
-    .input-with-mic {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .input-with-mic input {
-      flex: 1;
-    }
-
-    .mic-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid #cbd5e1;
-      background: #f0fdf4;
-      color: #065f46;
-      font-size: 13px;
-      cursor: pointer;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .mic-btn:hover {
-      background: #d1fae5;
-      border-color: var(--primary);
-    }
-
-    .mic-btn:active {
-      transform: scale(0.92);
-    }
-
-    .mic-btn.listening {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #b91c1c;
-      animation: pulseMic 1s infinite;
-    }
-
-    @keyframes pulseMic {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
-    }
-
     input, select {
       width: 100%;
       min-width: 0;
@@ -430,32 +391,6 @@
       font-size: 12px;
       border-radius: 5px;
       background: #fff;
-    }
-
-    .row-action-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .row-mic-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1px solid #a7f3d0;
-      background: #ecfdf5;
-      color: #065f46;
-      font-size: 11px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .row-mic-btn.listening {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #b91c1c;
     }
 
     .calc-box {
@@ -571,6 +506,11 @@
       color: #fff;
     }
 
+    .btn-copy {
+      background: #475569;
+      color: #fff;
+    }
+
     .btn-secondary {
       background: #334155;
       color: #fff;
@@ -627,7 +567,7 @@
       border: 1.5px solid #a7f3d0;
       border-radius: 14px;
       padding: 14px;
-      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.07);
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.08);
     }
 
     .receipt-top-ribbon {
@@ -639,20 +579,31 @@
       background: linear-gradient(90deg, #059669, #10b981, #f59e0b);
     }
 
+    .receipt-corner-accent {
+      position: absolute;
+      top: 5px;
+      right: 0;
+      width: 64px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, rgba(217, 119, 6, 0.45));
+    }
+
     .receipt-watermark {
       position: absolute;
       inset: 0;
       pointer-events: none;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 20px;
       align-items: center;
       justify-items: center;
-      opacity: 0.06;
+      opacity: 0.085;
       font-size: 14px;
       font-weight: 900;
-      transform: rotate(-22deg);
+      color: #065f46;
+      transform: rotate(-24deg);
       z-index: 0;
+      user-select: none;
     }
 
     .receipt-content {
@@ -723,10 +674,10 @@
 
     .amount-hero {
       text-align: center;
-      padding: 9px;
+      padding: 10px;
       margin-bottom: 10px;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 1px solid #86efac;
       border-radius: 10px;
     }
 
@@ -739,13 +690,15 @@
 
     .amount-hero .status-tag {
       display: inline-block;
-      margin-top: 3px;
+      margin-top: 4px;
       font-size: 10px;
       font-weight: 800;
       color: #065f46;
-      background: #d1fae5;
-      padding: 2px 9px;
+      background: #ffffff;
+      border: 1px solid #6ee7b7;
+      padding: 2px 10px;
       border-radius: 999px;
+      letter-spacing: 0.4px;
     }
 
     .parties-grid {
@@ -760,7 +713,7 @@
 
     .party-cell {
       padding: 7px 9px;
-      background: #f8fafc;
+      background: rgba(248, 250, 252, 0.9);
       min-width: 0;
     }
 
@@ -807,6 +760,7 @@
       padding: 5px 5px;
       border: 1px solid var(--cell-border);
       word-break: break-word;
+      background: rgba(255, 255, 255, 0.88);
     }
 
     table.receipt-table th.num,
@@ -825,6 +779,7 @@
       padding: 5px 8px;
       border: 1px solid var(--cell-border);
       word-break: break-word;
+      background: rgba(255, 255, 255, 0.9);
     }
 
     .summary-cells td.val-col {
@@ -869,9 +824,6 @@
     }
 
     .search-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
       margin-bottom: 10px;
     }
 
@@ -945,13 +897,13 @@
 
   <header class="notranslate">
     <div class="brand">
-      <div class="brand-icon">QR</div>
+      <div class="brand-icon" id="headerBrandLogo">QR</div>
       <h1>QuickReceipt</h1>
     </div>
 
     <div class="header-controls">
-      <div class="globe-only-wrap" title="Language">
-        <span>🌐</span>
+      <div class="globe-only-wrap" title="Language" onclick="focusLanguageSelector()">
+        <span id="headerGlobeIcon">🌐</span>
         <div id="google_translate_element"></div>
       </div>
       <div class="quota-pill" id="quotaPill" style="display: none;">Free: 5/5</div>
@@ -1075,17 +1027,11 @@
           </div>
           <div class="form-group">
             <label>Customer Name</label>
-            <div class="input-with-mic">
-              <input type="text" id="custName" placeholder="Customer name" oninput="updatePreview()" />
-              <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceAction('custName', this)">🎤</button>
-            </div>
+            <input type="text" id="custName" placeholder="Customer name" oninput="updatePreview()" />
           </div>
           <div class="form-group full">
             <label>Customer Phone / Email</label>
-            <div class="input-with-mic">
-              <input type="text" id="custContact" placeholder="Phone or email" oninput="updatePreview()" />
-              <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceAction('custContact', this)">🎤</button>
-            </div>
+            <input type="text" id="custContact" placeholder="Phone or email" oninput="updatePreview()" />
           </div>
         </div>
 
@@ -1134,10 +1080,7 @@
 
         <div class="form-group full" style="margin-top: 10px;">
           <label>Note</label>
-          <div class="input-with-mic">
-            <input type="text" id="notes" placeholder="Optional note" oninput="updatePreview()" />
-            <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceAction('notes', this)">🎤</button>
-          </div>
+          <input type="text" id="notes" placeholder="Optional note" oninput="updatePreview()" />
         </div>
 
         <div class="sig-box">
@@ -1159,6 +1102,7 @@
       <section class="panel preview-panel">
         <div class="receipt-paper" id="receiptPaper">
           <div class="receipt-top-ribbon"></div>
+          <div class="receipt-corner-accent"></div>
           <div class="receipt-watermark" id="receiptWatermark"></div>
 
           <div class="receipt-content">
@@ -1258,7 +1202,6 @@
     <section class="panel history-section" id="historyView">
       <div class="search-row">
         <input type="text" class="search-bar" id="historySearch" placeholder="Search customer, phone, number, or date..." oninput="renderHistoryList()" />
-        <button type="button" class="mic-btn" title="Voice search" onclick="startVoiceAction('historySearch', this, renderHistoryList)">🎤</button>
       </div>
       <div class="history-list" id="historyList"></div>
     </section>
@@ -1271,6 +1214,7 @@
         <button type="button" class="btn btn-whatsapp" onclick="sendHistoryDocVia('whatsapp')">WhatsApp</button>
         <button type="button" class="btn btn-facebook" onclick="sendHistoryDocVia('facebook')">Facebook</button>
         <button type="button" class="btn btn-share" onclick="shareHistoryDocImage()">Share</button>
+        <button type="button" class="btn btn-copy" onclick="copyHistoryDocSummary()">Copy</button>
         <button type="button" class="btn btn-primary" onclick="printHistoryDoc()">Print / PDF</button>
         <button type="button" class="btn btn-secondary" onclick="closeHistoryModal()">Close</button>
       </div>
@@ -1298,15 +1242,22 @@
       );
     }
 
+    function focusLanguageSelector() {
+      const sel = document.querySelector('#google_translate_element select, .goog-te-combo');
+      if (sel) {
+        sel.focus();
+      }
+    }
+
     function cleanTranslateArtifacts() {
       document.body.style.top = '0px';
       document.documentElement.style.top = '0px';
-      document.querySelectorAll('.goog-te-banner-frame, iframe.goog-te-banner-frame, #goog-gt-tt').forEach(el => {
+      document.querySelectorAll('.goog-te-banner-frame, iframe.goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame').forEach(el => {
         el.style.display = 'none';
         el.style.visibility = 'hidden';
       });
     }
-    setInterval(cleanTranslateArtifacts, 350);
+    setInterval(cleanTranslateArtifacts, 300);
   </script>
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
@@ -1330,120 +1281,6 @@
     let historyCache = [];
     let selectedHistoryDoc = null;
     let drawing = false;
-    let activeRecognition = null;
-
-    function detectActiveLanguage() {
-      const match = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]+\/([^;]+)/);
-      if (match && match[1]) return match[1];
-      const combo = document.querySelector('.goog-te-combo');
-      if (combo && combo.value) return combo.value;
-      return navigator.language || 'en-US';
-    }
-
-    function executeVoiceCommandIfMatched(spokenText) {
-      const lower = spokenText.toLowerCase().trim();
-      if (lower === 'add row' || lower === 'saka row' || lower === 'kara row') {
-        addItemAndFocus();
-        showAppToast(`Voice: "${spokenText}" -> + Row`);
-        return true;
-      }
-      if (lower === 'save' || lower === 'adana') {
-        saveAndGoHistory();
-        return true;
-      }
-      if (lower === 'share' || lower === 'tura') {
-        shareCurrentReceipt();
-        return true;
-      }
-      return false;
-    }
-
-    function startVoiceAction(targetId, btnEl, afterCallback) {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        showAppToast('Voice input is not supported in this browser.', true);
-        return;
-      }
-
-      if (activeRecognition) {
-        try { activeRecognition.stop(); } catch {}
-        activeRecognition = null;
-      }
-
-      const rec = new SpeechRec();
-      activeRecognition = rec;
-      rec.lang = detectActiveLanguage();
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-
-      if (btnEl) btnEl.classList.add('listening');
-
-      rec.onresult = (event) => {
-        const transcript = (event.results?.[0]?.[0]?.transcript || '').trim();
-        if (!transcript) return;
-        if (executeVoiceCommandIfMatched(transcript)) return;
-
-        const inputEl = document.getElementById(targetId);
-        if (inputEl) {
-          inputEl.value = inputEl.value ? `${inputEl.value} ${transcript}` : transcript;
-          showAppToast(`Voice (${rec.lang}): "${transcript}"`);
-          if (typeof afterCallback === 'function') afterCallback();
-          else updatePreview();
-        }
-      };
-
-      rec.onerror = () => {
-        showAppToast('Could not capture voice. Check microphone permission.', true);
-      };
-
-      rec.onend = () => {
-        if (btnEl) btnEl.classList.remove('listening');
-        activeRecognition = null;
-      };
-
-      rec.start();
-    }
-
-    function startRowVoiceDictation(idx, btnEl) {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        showAppToast('Voice input is not supported in this browser.', true);
-        return;
-      }
-
-      if (activeRecognition) {
-        try { activeRecognition.stop(); } catch {}
-        activeRecognition = null;
-      }
-
-      const rec = new SpeechRec();
-      activeRecognition = rec;
-      rec.lang = detectActiveLanguage();
-      rec.interimResults = false;
-
-      if (btnEl) btnEl.classList.add('listening');
-
-      rec.onresult = (event) => {
-        const transcript = (event.results?.[0]?.[0]?.transcript || '').trim();
-        if (!transcript) return;
-        if (executeVoiceCommandIfMatched(transcript)) return;
-
-        if (items[idx]) {
-          items[idx].desc = items[idx].desc ? `${items[idx].desc} ${transcript}` : transcript;
-          showAppToast(`Row ${idx + 1} voice: "${transcript}"`);
-          renderItems(idx, 'desc');
-          updatePreview();
-        }
-      };
-
-      rec.onerror = () => showAppToast('Could not capture voice.', true);
-      rec.onend = () => {
-        if (btnEl) btnEl.classList.remove('listening');
-        activeRecognition = null;
-      };
-
-      rec.start();
-    }
 
     function toggleLogoUrlInput() {
       const el = document.getElementById('logoUrlInput');
@@ -1805,10 +1642,7 @@
           <td><input type="text" data-row="${idx}" data-col="qty" inputmode="decimal" placeholder="Qty" value="${item.qty}" oninput="setNumeric(${idx}, 'qty', this)" /></td>
           <td><input type="text" data-row="${idx}" data-col="price" inputmode="decimal" placeholder="Price" value="${item.price}" oninput="setNumeric(${idx}, 'price', this)" /></td>
           <td style="text-align:center;">
-            <div class="row-action-group">
-              <button type="button" class="row-mic-btn" title="Voice item" onclick="startRowVoiceDictation(${idx}, this)">🎤</button>
-              <button type="button" class="btn-remove" title="Remove row" onclick="removeItem(${idx})">✕</button>
-            </div>
+            <button type="button" class="btn-remove" title="Remove row" onclick="removeItem(${idx})">✕</button>
           </td>
         `;
         tbody.appendChild(tr);
@@ -1856,14 +1690,23 @@
       return sym + Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    function renderWatermark(labelText) {
-      const wm = document.getElementById('receiptWatermark');
+    function getStatusBadgeLabel(docType, grandTotal, amountPaid, balanceDue) {
+      if (grandTotal <= 0) {
+        return docType === 'INVOICE' ? 'INVOICE' : 'RECEIPT';
+      }
+      if (balanceDue <= 0.009) return 'PAID IN FULL';
+      if (amountPaid <= 0.009) return 'CREDIT / UNPAID';
+      return 'PARTIAL PAYMENT';
+    }
+
+    function renderWatermarkInto(containerEl, labelText) {
+      if (!containerEl) return;
       const txt = labelText || 'QuickReceipt';
-      wm.innerHTML = '';
-      for (let i = 0; i < 9; i++) {
+      containerEl.innerHTML = '';
+      for (let i = 0; i < 12; i++) {
         const span = document.createElement('span');
         span.textContent = txt;
-        wm.appendChild(span);
+        containerEl.appendChild(span);
       }
     }
 
@@ -1888,7 +1731,7 @@
         logoEl.style.display = 'none';
       }
 
-      renderWatermark(bizName || 'QuickReceipt');
+      renderWatermarkInto(document.getElementById('receiptWatermark'), bizName || 'QuickReceipt');
 
       const docType = document.getElementById('docType').value;
       document.getElementById('prevDocType').textContent = docType;
@@ -1959,17 +1802,7 @@
         balanceDue
       };
 
-      let statusLabel = 'FULL PAYMENT';
-      if (grandTotal <= 0) {
-        statusLabel = docType === 'INVOICE' ? 'INVOICE' : 'RECEIPT';
-      } else if (balanceDue <= 0.009) {
-        statusLabel = 'PAID IN FULL';
-      } else if (amountPaid <= 0.009) {
-        statusLabel = 'CREDIT / UNPAID';
-      } else {
-        statusLabel = 'PARTIAL PAYMENT';
-      }
-
+      const statusLabel = getStatusBadgeLabel(docType, grandTotal, amountPaid, balanceDue);
       document.getElementById('prevStatus').textContent = statusLabel;
       document.getElementById('prevHeroTotal').textContent = formatMoney(grandTotal);
       document.getElementById('prevSubtotal').textContent = formatMoney(subtotal);
@@ -2114,6 +1947,24 @@
       ctx.restore();
     }
 
+    function drawCanvasWatermark(ctx, width, height, labelText) {
+      const wmText = labelText || 'QuickReceipt';
+      ctx.save();
+      ctx.fillStyle = 'rgba(6, 95, 70, 0.065)';
+      ctx.font = '900 15px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      for (let y = 70; y < height - 40; y += 115) {
+        for (let x = 110; x < width - 60; x += 200) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(-0.4);
+          ctx.fillText(wmText, 0, 0);
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
     async function renderDocImageBlob(docObj) {
       const bizName = (currentUser && currentUser.biz_name) || 'QuickReceipt';
       const bizAddress = (currentUser && currentUser.biz_address) || '';
@@ -2128,7 +1979,7 @@
 
       const scale = 1.5;
       const width = 620;
-      const height = 560 + Math.max(1, parsedItems.length) * 28;
+      const height = 580 + Math.max(1, parsedItems.length) * 28;
 
       const c = document.createElement('canvas');
       c.width = width * scale;
@@ -2139,11 +1990,17 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, width, height);
 
-      ctx.fillStyle = '#059669';
-      ctx.fillRect(0, 0, width, 6);
+      drawCanvasWatermark(ctx, width, height, bizName || 'QuickReceipt');
+
+      // Decorative top gradient bar + gold accent
+      const grad = ctx.createLinearGradient(0, 0, width, 0);
+      grad.addColorStop(0, '#064e3b');
+      grad.addColorStop(0.65, '#059669');
+      grad.addColorStop(1, '#d97706');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, 7);
 
       ctx.fillStyle = '#0f172a';
-      ctx.font = '800 18px Segoe UI, sans-serif';
       drawFittedText(ctx, bizName, 24, 34, 340, 'left', 18);
 
       ctx.fillStyle = '#64748b';
@@ -2159,30 +2016,40 @@
       ctx.fillText(`#: ${docObj.doc_number || ''}`, width - 24, 48);
       ctx.fillText(`Date: ${docObj.doc_date || ''}`, width - 24, 62);
 
+      // Status ribbon badge
+      const paidVal = meta.amountPaid ?? docObj.grand_total;
+      const dueVal = meta.balanceDue ?? 0;
+      const statusTxt = getStatusBadgeLabel(docObj.doc_type || 'RECEIPT', Number(docObj.grand_total || 0), Number(paidVal), Number(dueVal));
+      ctx.fillStyle = '#f0fdf4';
+      ctx.fillRect(24, 74, width - 48, 22);
+      ctx.strokeStyle = '#86efac';
+      ctx.strokeRect(24, 74, width - 48, 22);
+      ctx.fillStyle = '#065f46';
+      ctx.font = '800 10px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`STATUS: ${statusTxt}`, width / 2, 88);
+
       ctx.textAlign = 'left';
       ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(24, 78, width - 48, 46);
+      ctx.fillRect(24, 104, width - 48, 46);
       ctx.strokeStyle = '#94a3b8';
       ctx.lineWidth = 1;
-      ctx.strokeRect(24, 78, width - 48, 46);
+      ctx.strokeRect(24, 104, width - 48, 46);
 
       ctx.fillStyle = '#64748b';
       ctx.font = '700 10px Segoe UI, sans-serif';
-      ctx.fillText('Customer', 34, 93);
+      ctx.fillText('Customer', 34, 119);
       ctx.fillStyle = '#0f172a';
-      drawFittedText(ctx, docObj.cust_name || '-', 34, 112, 240, 'left', 12);
+      drawFittedText(ctx, docObj.cust_name || '-', 34, 138, 240, 'left', 12);
 
       ctx.fillStyle = '#64748b';
       ctx.font = '700 10px Segoe UI, sans-serif';
       ctx.textAlign = 'right';
-      ctx.fillText('Issued By', width - 34, 93);
+      ctx.fillText('Issued By', width - 34, 119);
       ctx.fillStyle = '#0f172a';
-      drawFittedText(ctx, sellerName || '-', width - 34, 112, 240, 'right', 12);
+      drawFittedText(ctx, sellerName || '-', width - 34, 138, 240, 'right', 12);
 
-      // Column boundaries with guaranteed separation and no overlap
-      // Table width = 572 (from x=24 to x=596)
-      // # (24..54), Item (54..174), Qty (174..264), Price (264..424), Total (424..596)
-      let y = 138;
+      let y = 164;
       const cols = [24, 54, 174, 264, 424, 596];
 
       ctx.fillStyle = '#ecfdf5';
@@ -2236,8 +2103,6 @@
       const discAmt = meta.discountAmt ?? 0;
       const taxPct = meta.taxPct ?? 0;
       const taxAmt = meta.taxAmt ?? 0;
-      const paidVal = meta.amountPaid ?? docObj.grand_total;
-      const dueVal = meta.balanceDue ?? 0;
 
       const sumRows = [
         ['Subtotal', fmt(subVal), '#ffffff', '#0f172a', false],
@@ -2264,8 +2129,9 @@
       y += 16;
       ctx.fillStyle = '#64748b';
       if (meta.note) drawFittedText(ctx, meta.note, 28, y, 360, 'left', 11);
-      ctx.font = '700 11px Segoe UI, sans-serif';
+      ctx.font = '800 11px Segoe UI, sans-serif';
       ctx.textAlign = 'left';
+      ctx.fillStyle = '#065f46';
       ctx.fillText('QuickReceipt', 28, y + 18);
 
       if (sigData) {
@@ -2351,6 +2217,17 @@
       }
     }
 
+    async function copyHistoryDocSummary() {
+      if (!selectedHistoryDoc) return;
+      const summary = buildDocSummaryText(selectedHistoryDoc);
+      try {
+        await navigator.clipboard.writeText(summary);
+        showAppToast('Copied summary.');
+      } catch {
+        showAppToast('Could not copy summary.', true);
+      }
+    }
+
     async function shareHistoryDocImage() {
       if (!selectedHistoryDoc) return;
       await shareDocBlobOrText(selectedHistoryDoc);
@@ -2372,6 +2249,10 @@
       const parsedItems = JSON.parse(doc.items_json || '[]');
       const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+      const paidVal = meta.amountPaid ?? doc.grand_total;
+      const dueVal = meta.balanceDue ?? 0;
+      const statusBadge = getStatusBadgeLabel(doc.doc_type || 'RECEIPT', Number(doc.grand_total || 0), Number(paidVal), Number(dueVal));
+
       const rowsHtml = parsedItems.map((it, i) => {
         const q = Number(it.qty || 0);
         const p = Number(it.price || 0);
@@ -2389,6 +2270,8 @@
       document.getElementById('historyModalReceiptContainer').innerHTML = `
         <div class="receipt-paper">
           <div class="receipt-top-ribbon"></div>
+          <div class="receipt-corner-accent"></div>
+          <div class="receipt-watermark" id="modalWatermark"></div>
           <div class="receipt-content">
             <div class="receipt-top">
               <div class="biz-brand">
@@ -2403,6 +2286,11 @@
                 <p><strong>#:</strong> ${doc.doc_number || ''}</p>
                 <p><strong>Date:</strong> ${doc.doc_date || ''}</p>
               </div>
+            </div>
+
+            <div class="amount-hero">
+              <div class="big-amt">${fmt(doc.grand_total)}</div>
+              <div class="status-tag">${statusBadge}</div>
             </div>
 
             <div class="parties-grid">
@@ -2439,8 +2327,8 @@
                 <tr><td>Discount (${meta.discountPct ?? 0}%)</td><td class="val-col">- ${fmt(meta.discountAmt ?? 0)}</td></tr>
                 <tr><td>Tax / VAT (${meta.taxPct ?? 0}%)</td><td class="val-col">+ ${fmt(meta.taxAmt ?? 0)}</td></tr>
                 <tr class="grand-row"><td>Grand Total</td><td class="val-col">${fmt(doc.grand_total)}</td></tr>
-                <tr><td>Amount Paid</td><td class="val-col">${fmt(meta.amountPaid ?? doc.grand_total)}</td></tr>
-                <tr class="due-row"><td>Balance Due</td><td class="val-col">${fmt(meta.balanceDue ?? 0)}</td></tr>
+                <tr><td>Amount Paid</td><td class="val-col">${fmt(paidVal)}</td></tr>
+                <tr class="due-row"><td>Balance Due</td><td class="val-col">${fmt(dueVal)}</td></tr>
               </tbody>
             </table>
 
@@ -2458,6 +2346,7 @@
         </div>
       `;
 
+      renderWatermarkInto(document.getElementById('modalWatermark'), bizName || 'QuickReceipt');
       document.getElementById('historyViewModal').style.display = 'flex';
     }
 
