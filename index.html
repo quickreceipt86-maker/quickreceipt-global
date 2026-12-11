@@ -626,7 +626,7 @@
       background: #fff;
       border: 1.5px solid #a7f3d0;
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       box-shadow: 0 8px 20px rgba(6, 78, 59, 0.07);
     }
 
@@ -649,7 +649,7 @@
       align-items: center;
       justify-items: center;
       opacity: 0.06;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
       transform: rotate(-22deg);
       z-index: 0;
@@ -731,9 +731,10 @@
     }
 
     .amount-hero .big-amt {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 900;
       color: var(--primary-dark);
+      word-break: break-word;
     }
 
     .amount-hero .status-tag {
@@ -760,6 +761,7 @@
     .party-cell {
       padding: 7px 9px;
       background: #f8fafc;
+      min-width: 0;
     }
 
     .party-cell:first-child {
@@ -775,27 +777,36 @@
     .party-cell .val {
       font-weight: 800;
       font-size: 12px;
+      word-break: break-word;
+    }
+
+    .receipt-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 10px;
     }
 
     table.receipt-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 10px;
-      font-size: 11px;
+      font-size: 10.5px;
+      table-layout: fixed;
     }
 
     table.receipt-table th {
       background: #ecfdf5;
       color: #065f46;
       text-align: left;
-      padding: 6px 7px;
+      padding: 5px 5px;
       border: 1px solid var(--cell-border);
       font-weight: 800;
+      word-break: break-word;
     }
 
     table.receipt-table td {
-      padding: 6px 7px;
+      padding: 5px 5px;
       border: 1px solid var(--cell-border);
+      word-break: break-word;
     }
 
     table.receipt-table th.num,
@@ -813,6 +824,7 @@
     .summary-cells td {
       padding: 5px 8px;
       border: 1px solid var(--cell-border);
+      word-break: break-word;
     }
 
     .summary-cells td.val-col {
@@ -823,14 +835,14 @@
     .summary-cells tr.grand-row td {
       background: #f0fdf4;
       font-weight: 900;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--primary-dark);
     }
 
     .summary-cells tr.due-row td {
       background: #fffbeb;
       font-weight: 900;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #b45309;
     }
 
@@ -846,8 +858,8 @@
     }
 
     .sig-img {
-      max-height: 42px;
-      max-width: 120px;
+      max-height: 40px;
+      max-width: 115px;
       object-fit: contain;
       display: none;
     }
@@ -913,11 +925,11 @@
 
     .view-modal-card {
       background: #fff;
-      max-width: 540px;
+      max-width: 560px;
       width: 100%;
       border-radius: 14px;
       padding: 14px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
     }
 
@@ -1065,14 +1077,14 @@
             <label>Customer Name</label>
             <div class="input-with-mic">
               <input type="text" id="custName" placeholder="Customer name" oninput="updatePreview()" />
-              <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceDictation('custName', this)">🎤</button>
+              <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceAction('custName', this)">🎤</button>
             </div>
           </div>
           <div class="form-group full">
             <label>Customer Phone / Email</label>
             <div class="input-with-mic">
               <input type="text" id="custContact" placeholder="Phone or email" oninput="updatePreview()" />
-              <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceDictation('custContact', this)">🎤</button>
+              <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceAction('custContact', this)">🎤</button>
             </div>
           </div>
         </div>
@@ -1092,7 +1104,7 @@
             <tbody id="itemsCellsBody"></tbody>
           </table>
         </div>
-        <button type="button" class="btn btn-add" onclick="addItem()">+ Row</button>
+        <button type="button" class="btn btn-add" id="addRowBtn" onclick="addItemAndFocus()">+ Row</button>
 
         <div class="calc-box">
           <div class="form-grid" style="margin-bottom: 0;">
@@ -1124,7 +1136,7 @@
           <label>Note</label>
           <div class="input-with-mic">
             <input type="text" id="notes" placeholder="Optional note" oninput="updatePreview()" />
-            <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceDictation('notes', this)">🎤</button>
+            <button type="button" class="mic-btn" title="Voice input" onclick="startVoiceAction('notes', this)">🎤</button>
           </div>
         </div>
 
@@ -1184,18 +1196,20 @@
               </div>
             </div>
 
-            <table class="receipt-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Item</th>
-                  <th class="num">Qty</th>
-                  <th class="num">Unit Price</th>
-                  <th class="num">Total</th>
-                </tr>
-              </thead>
-              <tbody id="prevItemsBody"></tbody>
-            </table>
+            <div class="receipt-table-wrap">
+              <table class="receipt-table">
+                <thead>
+                  <tr>
+                    <th style="width: 8%;">#</th>
+                    <th style="width: 28%;">Item</th>
+                    <th class="num" style="width: 17%;">Qty</th>
+                    <th class="num" style="width: 22%;">Unit Price</th>
+                    <th class="num" style="width: 25%;">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="prevItemsBody"></tbody>
+              </table>
+            </div>
 
             <table class="summary-cells">
               <tbody>
@@ -1244,13 +1258,12 @@
     <section class="panel history-section" id="historyView">
       <div class="search-row">
         <input type="text" class="search-bar" id="historySearch" placeholder="Search customer, phone, number, or date..." oninput="renderHistoryList()" />
-        <button type="button" class="mic-btn" title="Voice search" onclick="startVoiceDictation('historySearch', this, renderHistoryList)">🎤</button>
+        <button type="button" class="mic-btn" title="Voice search" onclick="startVoiceAction('historySearch', this, renderHistoryList)">🎤</button>
       </div>
       <div class="history-list" id="historyList"></div>
     </section>
   </main>
 
-  <!-- Read-Only View & Resend Modal for History (No CRUD/Edit) -->
   <div class="modal-backdrop" id="historyViewModal">
     <div class="view-modal-card">
       <div id="historyModalReceiptContainer"></div>
@@ -1319,7 +1332,33 @@
     let drawing = false;
     let activeRecognition = null;
 
-    function startVoiceDictation(targetId, btnEl, afterCallback) {
+    function detectActiveLanguage() {
+      const match = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]+\/([^;]+)/);
+      if (match && match[1]) return match[1];
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo && combo.value) return combo.value;
+      return navigator.language || 'en-US';
+    }
+
+    function executeVoiceCommandIfMatched(spokenText) {
+      const lower = spokenText.toLowerCase().trim();
+      if (lower === 'add row' || lower === 'saka row' || lower === 'kara row') {
+        addItemAndFocus();
+        showAppToast(`Voice: "${spokenText}" -> + Row`);
+        return true;
+      }
+      if (lower === 'save' || lower === 'adana') {
+        saveAndGoHistory();
+        return true;
+      }
+      if (lower === 'share' || lower === 'tura') {
+        shareCurrentReceipt();
+        return true;
+      }
+      return false;
+    }
+
+    function startVoiceAction(targetId, btnEl, afterCallback) {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
         showAppToast('Voice input is not supported in this browser.', true);
@@ -1333,24 +1372,28 @@
 
       const rec = new SpeechRec();
       activeRecognition = rec;
-      rec.lang = navigator.language || 'en-US';
+      rec.lang = detectActiveLanguage();
       rec.interimResults = false;
       rec.maxAlternatives = 1;
 
       if (btnEl) btnEl.classList.add('listening');
 
       rec.onresult = (event) => {
-        const transcript = event.results?.[0]?.[0]?.transcript || '';
+        const transcript = (event.results?.[0]?.[0]?.transcript || '').trim();
+        if (!transcript) return;
+        if (executeVoiceCommandIfMatched(transcript)) return;
+
         const inputEl = document.getElementById(targetId);
-        if (inputEl && transcript) {
+        if (inputEl) {
           inputEl.value = inputEl.value ? `${inputEl.value} ${transcript}` : transcript;
+          showAppToast(`Voice (${rec.lang}): "${transcript}"`);
           if (typeof afterCallback === 'function') afterCallback();
           else updatePreview();
         }
       };
 
       rec.onerror = () => {
-        showAppToast('Could not capture voice.', true);
+        showAppToast('Could not capture voice. Check microphone permission.', true);
       };
 
       rec.onend = () => {
@@ -1375,16 +1418,20 @@
 
       const rec = new SpeechRec();
       activeRecognition = rec;
-      rec.lang = navigator.language || 'en-US';
+      rec.lang = detectActiveLanguage();
       rec.interimResults = false;
 
       if (btnEl) btnEl.classList.add('listening');
 
       rec.onresult = (event) => {
-        const transcript = event.results?.[0]?.[0]?.transcript || '';
-        if (transcript && items[idx]) {
+        const transcript = (event.results?.[0]?.[0]?.transcript || '').trim();
+        if (!transcript) return;
+        if (executeVoiceCommandIfMatched(transcript)) return;
+
+        if (items[idx]) {
           items[idx].desc = items[idx].desc ? `${items[idx].desc} ${transcript}` : transcript;
-          renderItems();
+          showAppToast(`Row ${idx + 1} voice: "${transcript}"`);
+          renderItems(idx, 'desc');
           updatePreview();
         }
       };
@@ -1747,16 +1794,16 @@
       prepareNewDocument();
     }
 
-    function renderItems() {
+    function renderItems(focusRowIdx = null, focusField = 'desc') {
       const tbody = document.getElementById('itemsCellsBody');
       tbody.innerHTML = '';
       items.forEach((item, idx) => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td class="row-num">${idx + 1}</td>
-          <td><input type="text" placeholder="Item" value="${item.desc}" oninput="setDesc(${idx}, this.value)" /></td>
-          <td><input type="text" inputmode="decimal" placeholder="Qty" value="${item.qty}" oninput="setNumeric(${idx}, 'qty', this)" /></td>
-          <td><input type="text" inputmode="decimal" placeholder="Price" value="${item.price}" oninput="setNumeric(${idx}, 'price', this)" /></td>
+          <td><input type="text" data-row="${idx}" data-col="desc" placeholder="Item" value="${item.desc}" oninput="setDesc(${idx}, this.value)" /></td>
+          <td><input type="text" data-row="${idx}" data-col="qty" inputmode="decimal" placeholder="Qty" value="${item.qty}" oninput="setNumeric(${idx}, 'qty', this)" /></td>
+          <td><input type="text" data-row="${idx}" data-col="price" inputmode="decimal" placeholder="Price" value="${item.price}" oninput="setNumeric(${idx}, 'price', this)" /></td>
           <td style="text-align:center;">
             <div class="row-action-group">
               <button type="button" class="row-mic-btn" title="Voice item" onclick="startRowVoiceDictation(${idx}, this)">🎤</button>
@@ -1766,18 +1813,28 @@
         `;
         tbody.appendChild(tr);
       });
+
+      if (focusRowIdx !== null) {
+        const target = tbody.querySelector(`input[data-row="${focusRowIdx}"][data-col="${focusField}"]`);
+        if (target) {
+          target.focus();
+          target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
     }
 
-    function addItem() {
+    function addItemAndFocus() {
       items.push({ desc: '', qty: '', price: '' });
-      renderItems();
+      const newIdx = items.length - 1;
+      renderItems(newIdx, 'desc');
       updatePreview();
     }
 
     function removeItem(idx) {
       if (items.length > 1) {
         items.splice(idx, 1);
-        renderItems();
+        const nextIdx = Math.max(0, Math.min(idx, items.length - 1));
+        renderItems(nextIdx, 'desc');
         updatePreview();
       }
     }
@@ -2039,6 +2096,24 @@
       }
     }
 
+    function drawFittedText(ctx, text, x, y, maxWidth, align = 'left', baseSize = 10.5) {
+      const str = String(text || '');
+      let size = baseSize;
+      ctx.font = `700 ${size}px Segoe UI, sans-serif`;
+      while (size > 7.5 && ctx.measureText(str).width > maxWidth) {
+        size -= 0.5;
+        ctx.font = `700 ${size}px Segoe UI, sans-serif`;
+      }
+      ctx.save();
+      ctx.textAlign = align;
+      ctx.beginPath();
+      const clipX = align === 'right' ? x - maxWidth : x;
+      ctx.rect(clipX, y - 14, maxWidth, 20);
+      ctx.clip();
+      ctx.fillText(str, x, y);
+      ctx.restore();
+    }
+
     async function renderDocImageBlob(docObj) {
       const bizName = (currentUser && currentUser.biz_name) || 'QuickReceipt';
       const bizAddress = (currentUser && currentUser.biz_address) || '';
@@ -2052,8 +2127,8 @@
       const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       const scale = 1.5;
-      const width = 560;
-      const height = 580 + Math.max(1, parsedItems.length) * 26;
+      const width = 620;
+      const height = 560 + Math.max(1, parsedItems.length) * 28;
 
       const c = document.createElement('canvas');
       c.width = width * scale;
@@ -2069,12 +2144,11 @@
 
       ctx.fillStyle = '#0f172a';
       ctx.font = '800 18px Segoe UI, sans-serif';
-      ctx.fillText(bizName, 24, 34);
+      drawFittedText(ctx, bizName, 24, 34, 340, 'left', 18);
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '500 11px Segoe UI, sans-serif';
-      if (bizAddress) ctx.fillText(bizAddress, 24, 50);
-      if (bizContact) ctx.fillText(bizContact, 24, 64);
+      if (bizAddress) drawFittedText(ctx, bizAddress, 24, 50, 340, 'left', 11);
+      if (bizContact) drawFittedText(ctx, bizContact, 24, 64, 340, 'left', 11);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = '#065f46';
@@ -2087,59 +2161,74 @@
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(24, 78, width - 48, 48);
+      ctx.fillRect(24, 78, width - 48, 46);
       ctx.strokeStyle = '#94a3b8';
-      ctx.strokeRect(24, 78, width - 48, 48);
+      ctx.lineWidth = 1;
+      ctx.strokeRect(24, 78, width - 48, 46);
 
       ctx.fillStyle = '#64748b';
       ctx.font = '700 10px Segoe UI, sans-serif';
       ctx.fillText('Customer', 34, 93);
       ctx.fillStyle = '#0f172a';
-      ctx.font = '800 12px Segoe UI, sans-serif';
-      ctx.fillText(docObj.cust_name || '-', 34, 111);
+      drawFittedText(ctx, docObj.cust_name || '-', 34, 112, 240, 'left', 12);
 
-      ctx.textAlign = 'right';
       ctx.fillStyle = '#64748b';
       ctx.font = '700 10px Segoe UI, sans-serif';
+      ctx.textAlign = 'right';
       ctx.fillText('Issued By', width - 34, 93);
       ctx.fillStyle = '#0f172a';
-      ctx.font = '800 12px Segoe UI, sans-serif';
-      ctx.fillText(sellerName || '-', width - 34, 111);
+      drawFittedText(ctx, sellerName || '-', width - 34, 112, 240, 'right', 12);
 
-      let y = 140;
-      ctx.textAlign = 'left';
+      // Column boundaries with guaranteed separation and no overlap
+      // Table width = 572 (from x=24 to x=596)
+      // # (24..54), Item (54..174), Qty (174..264), Price (264..424), Total (424..596)
+      let y = 138;
+      const cols = [24, 54, 174, 264, 424, 596];
+
       ctx.fillStyle = '#ecfdf5';
-      ctx.fillRect(24, y, width - 48, 24);
+      ctx.fillRect(24, y, 572, 26);
       ctx.strokeStyle = '#94a3b8';
-      ctx.strokeRect(24, y, width - 48, 24);
+      ctx.strokeRect(24, y, 572, 26);
+
+      cols.forEach(xLine => {
+        ctx.beginPath();
+        ctx.moveTo(xLine, y);
+        ctx.lineTo(xLine, y + 26);
+        ctx.stroke();
+      });
 
       ctx.fillStyle = '#065f46';
-      ctx.font = '800 11px Segoe UI, sans-serif';
-      ctx.fillText('#', 32, y + 16);
-      ctx.fillText('Item', 62, y + 16);
+      ctx.font = '800 10.5px Segoe UI, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('#', 32, y + 17);
+      ctx.fillText('Item', 60, y + 17);
       ctx.textAlign = 'right';
-      ctx.fillText('Qty', 350, y + 16);
-      ctx.fillText('Price', 445, y + 16);
-      ctx.fillText('Total', width - 32, y + 16);
+      ctx.fillText('Qty', 258, y + 17);
+      ctx.fillText('Unit Price', 418, y + 17);
+      ctx.fillText('Total', 590, y + 17);
 
-      y += 24;
-      ctx.font = '600 11px Segoe UI, sans-serif';
+      y += 26;
       parsedItems.forEach((it, i) => {
         const q = Number(it.qty || 0);
         const p = Number(it.price || 0);
+        const rowH = 26;
+
         ctx.strokeStyle = '#94a3b8';
-        ctx.strokeRect(24, y, width - 48, 26);
+        ctx.strokeRect(24, y, 572, rowH);
+        cols.forEach(xLine => {
+          ctx.beginPath();
+          ctx.moveTo(xLine, y);
+          ctx.lineTo(xLine, y + rowH);
+          ctx.stroke();
+        });
 
-        ctx.textAlign = 'left';
         ctx.fillStyle = '#0f172a';
-        ctx.fillText(String(i + 1), 32, y + 17);
-        ctx.fillText(it.desc || '-', 62, y + 17);
-
-        ctx.textAlign = 'right';
-        ctx.fillText(q.toLocaleString(), 350, y + 17);
-        ctx.fillText(fmt(p), 445, y + 17);
-        ctx.fillText(fmt(q * p), width - 32, y + 17);
-        y += 26;
+        drawFittedText(ctx, String(i + 1), 32, y + 17, 18, 'left', 10);
+        drawFittedText(ctx, it.desc || '-', 60, y + 17, 108, 'left', 10);
+        drawFittedText(ctx, q.toLocaleString(), 258, y + 17, 82, 'right', 10);
+        drawFittedText(ctx, fmt(p), 418, y + 17, 150, 'right', 10);
+        drawFittedText(ctx, fmt(q * p), 590, y + 17, 162, 'right', 10);
+        y += rowH;
       });
 
       const subVal = meta.subtotal ?? docObj.grand_total;
@@ -2159,33 +2248,35 @@
         ['Balance Due', fmt(dueVal), '#fffbeb', '#b45309', true]
       ];
 
-      y += 8;
+      y += 10;
       sumRows.forEach(([lbl, val, bg, col, bold]) => {
         ctx.fillStyle = bg;
-        ctx.fillRect(24, y, width - 48, 25);
+        ctx.fillRect(24, y, 572, 26);
         ctx.strokeStyle = '#94a3b8';
-        ctx.strokeRect(24, y, width - 48, 25);
+        ctx.strokeRect(24, y, 572, 26);
 
-        ctx.textAlign = 'left';
         ctx.fillStyle = col;
-        ctx.font = bold ? '800 12px Segoe UI, sans-serif' : '600 11px Segoe UI, sans-serif';
-        ctx.fillText(lbl, 34, y + 16);
-        ctx.textAlign = 'right';
-        ctx.fillText(val, width - 34, y + 16);
-        y += 25;
+        drawFittedText(ctx, lbl, 34, y + 17, 210, 'left', bold ? 12 : 11);
+        drawFittedText(ctx, val, 586, y + 17, 330, 'right', bold ? 12 : 11);
+        y += 26;
       });
 
-      y += 14;
-      ctx.textAlign = 'left';
+      y += 16;
       ctx.fillStyle = '#64748b';
-      ctx.font = '600 11px Segoe UI, sans-serif';
-      if (meta.note) ctx.fillText(meta.note, 28, y);
+      if (meta.note) drawFittedText(ctx, meta.note, 28, y, 360, 'left', 11);
+      ctx.font = '700 11px Segoe UI, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('QuickReceipt', 28, y + 18);
 
       if (sigData) {
         await new Promise(resolve => {
           const img = new Image();
           img.onload = () => {
-            ctx.drawImage(img, width - 145, y - 10, 115, 38);
+            ctx.drawImage(img, width - 165, y - 14, 130, 38);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#475569';
+            ctx.font = '700 10.5px Segoe UI, sans-serif';
+            ctx.fillText(sellerName ? `Signed: ${sellerName}` : 'Signed', width - 28, y + 36);
             resolve();
           };
           img.onerror = resolve;
@@ -2239,15 +2330,14 @@
       const sym = docObj.currency || (currentUser && currentUser.currency) || '₦';
       const meta = parseStoredNotes(docObj.notes);
       const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const lines = [
+      return [
         `${bizName} - ${docObj.doc_type || 'RECEIPT'} #${docObj.doc_number || ''}`,
         `Date: ${docObj.doc_date || ''}`,
         `Customer: ${docObj.cust_name || '-'}`,
         `Grand Total: ${fmt(docObj.grand_total)}`,
         `Amount Paid: ${fmt(meta.amountPaid ?? docObj.grand_total)}`,
         `Balance Due: ${fmt(meta.balanceDue ?? 0)}`
-      ];
-      return lines.join('\n');
+      ].join('\n');
     }
 
     async function sendHistoryDocVia(channel) {
@@ -2328,18 +2418,20 @@
               </div>
             </div>
 
-            <table class="receipt-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Item</th>
-                  <th class="num">Qty</th>
-                  <th class="num">Unit Price</th>
-                  <th class="num">Total</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
+            <div class="receipt-table-wrap">
+              <table class="receipt-table">
+                <thead>
+                  <tr>
+                    <th style="width: 8%;">#</th>
+                    <th style="width: 28%;">Item</th>
+                    <th class="num" style="width: 17%;">Qty</th>
+                    <th class="num" style="width: 22%;">Unit Price</th>
+                    <th class="num" style="width: 25%;">Total</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
 
             <table class="summary-cells">
               <tbody>
@@ -2352,8 +2444,16 @@
               </tbody>
             </table>
 
-            ${meta.note ? `<p style="font-size:11px;color:var(--muted);margin-top:6px;">${meta.note}</p>` : ''}
-            ${doc.signature_data ? `<div style="margin-top:8px;text-align:right;"><img src="${doc.signature_data}" class="sig-img" style="display:inline-block;" alt="Signature" /></div>` : ''}
+            <div class="sig-display-row">
+              <div>
+                ${meta.note ? `<div>${meta.note}</div>` : ''}
+                <div style="margin-top: 3px; font-weight: 700;" class="notranslate">QuickReceipt</div>
+              </div>
+              <div style="text-align: right;">
+                ${doc.signature_data ? `<img src="${doc.signature_data}" class="sig-img" style="display:inline-block;" alt="Signature" />` : ''}
+                <div>${sellerName ? `Signed: ${sellerName}` : ''}</div>
+              </div>
+            </div>
           </div>
         </div>
       `;
