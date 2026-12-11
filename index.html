@@ -43,13 +43,9 @@
     #goog-gt-tt,
     .goog-te-balloon-frame,
     .goog-te-gadget-icon,
-    .goog-te-gadget span,
-    [class*="goog-te"],
-    [id*="goog-gt"] {
+    .goog-te-gadget span {
       display: none !important;
       visibility: hidden !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
     }
 
     header {
@@ -104,15 +100,15 @@
 
     .globe-only-wrap {
       position: relative;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.48);
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.52);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 16px;
       cursor: pointer;
       overflow: hidden;
       transition: transform 0.18s ease;
@@ -125,16 +121,27 @@
     #google_translate_element {
       position: absolute;
       inset: 0;
-      opacity: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.01;
       cursor: pointer;
-      z-index: 2;
+      z-index: 3;
+      display: block !important;
+    }
+
+    #google_translate_element .goog-te-gadget {
+      width: 100%;
+      height: 100%;
+      display: block !important;
     }
 
     #google_translate_element select,
     .goog-te-combo {
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
+      width: 100% !important;
+      height: 100% !important;
+      opacity: 0.01 !important;
+      cursor: pointer !important;
+      display: block !important;
     }
 
     .quota-pill {
@@ -902,7 +909,7 @@
     </div>
 
     <div class="header-controls">
-      <div class="globe-only-wrap" title="Language" onclick="focusLanguageSelector()">
+      <div class="globe-only-wrap" title="Language">
         <span id="headerGlobeIcon">🌐</span>
         <div id="google_translate_element"></div>
       </div>
@@ -1242,13 +1249,6 @@
       );
     }
 
-    function focusLanguageSelector() {
-      const sel = document.querySelector('#google_translate_element select, .goog-te-combo');
-      if (sel) {
-        sel.focus();
-      }
-    }
-
     function cleanTranslateArtifacts() {
       document.body.style.top = '0px';
       document.documentElement.style.top = '0px';
@@ -1257,7 +1257,7 @@
         el.style.visibility = 'hidden';
       });
     }
-    setInterval(cleanTranslateArtifacts, 300);
+    setInterval(cleanTranslateArtifacts, 350);
   </script>
   <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
@@ -1992,7 +1992,6 @@
 
       drawCanvasWatermark(ctx, width, height, bizName || 'QuickReceipt');
 
-      // Decorative top gradient bar + gold accent
       const grad = ctx.createLinearGradient(0, 0, width, 0);
       grad.addColorStop(0, '#064e3b');
       grad.addColorStop(0.65, '#059669');
@@ -2016,7 +2015,6 @@
       ctx.fillText(`#: ${docObj.doc_number || ''}`, width - 24, 48);
       ctx.fillText(`Date: ${docObj.doc_date || ''}`, width - 24, 62);
 
-      // Status ribbon badge
       const paidVal = meta.amountPaid ?? docObj.grand_total;
       const dueVal = meta.balanceDue ?? 0;
       const statusTxt = getStatusBadgeLabel(docObj.doc_type || 'RECEIPT', Number(docObj.grand_total || 0), Number(paidVal), Number(dueVal));
