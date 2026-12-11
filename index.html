@@ -876,10 +876,19 @@
 
     .modal {
       background: #fff;
-      max-width: 380px;
+      max-width: 400px;
       width: 100%;
       border-radius: 14px;
       padding: 18px;
+    }
+
+    .plan-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
     }
 
     .view-modal-card {
@@ -1010,9 +1019,9 @@
     <div class="workspace-grid" id="createView">
       <section class="panel editor-panel">
         <div class="paywall-banner" id="paywallBanner">
-          <strong>Free limit reached.</strong> Pay to continue.
+          <strong>Free limit reached.</strong> Upgrade to continue creating receipts & invoices.
           <div style="margin-top: 6px;">
-            <button class="btn btn-pay" onclick="openPaymentModal()">Pay to Continue</button>
+            <button class="btn btn-pay" onclick="openPaymentModal()">Upgrade to Unlimited</button>
           </div>
         </div>
 
@@ -1230,10 +1239,14 @@
 
   <div class="modal-backdrop" id="paymentModal">
     <div class="modal">
-      <h3 style="margin-bottom: 6px; font-size: 16px;">Continue with QuickReceipt</h3>
-      <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">
-        Free limit reached. Confirm payment to unlock unlimited receipts and invoices.
+      <h3 style="margin-bottom: 6px; font-size: 16px;">Unlock QuickReceipt Unlimited</h3>
+      <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
+        Create unlimited branded receipts & invoices with watermark, payment status, and instant sharing.
       </p>
+      <div class="plan-box">
+        <div><strong>Business Unlimited Pass</strong></div>
+        <div style="color: var(--primary-dark); font-weight: 800; margin-top: 2px;">Unlimited Receipts & Invoices • Full History</div>
+      </div>
       <div style="display: flex; gap: 8px;">
         <button class="btn btn-pay" style="flex: 1;" onclick="confirmPayment()">Confirm Payment</button>
         <button class="btn btn-secondary" onclick="closePaymentModal()">Close</button>
