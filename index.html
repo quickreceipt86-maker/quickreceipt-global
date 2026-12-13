@@ -94,21 +94,21 @@
     .header-controls {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .globe-only-wrap {
       position: relative;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.24);
       border: 1px solid rgba(255, 255, 255, 0.52);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
       overflow: hidden;
       transition: transform 0.18s ease;
@@ -146,23 +146,40 @@
 
     .quota-pill {
       background: rgba(255, 255, 255, 0.2);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
     }
 
+    .btn-upgrade-top {
+      background: #f59e0b;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-upgrade-top:active {
+      transform: scale(0.93);
+    }
+
     .btn-logout {
       background: rgba(15, 23, 42, 0.28);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.4);
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .btn-logout:active {
@@ -203,7 +220,6 @@
       cursor: pointer;
       background: transparent;
       color: var(--muted);
-      transition: all 0.16s ease;
     }
 
     .auth-tab.active {
@@ -254,11 +270,6 @@
       font-weight: 700;
       font-size: 12px;
       cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .nav-tab:active {
-      transform: scale(0.95);
     }
 
     .nav-tab.active {
@@ -320,7 +331,6 @@
       color: var(--text);
       background: #f8fafc;
       outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -347,17 +357,34 @@
     .color-row {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .color-swatch {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
       border: 2px solid #fff;
       box-shadow: 0 0 0 1px #94a3b8;
       cursor: pointer;
+    }
+
+    .deed-form-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fffbeb;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .deed-form-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 7px;
     }
 
     .logo-picker-card {
@@ -492,7 +519,6 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: transform 0.16s ease, box-shadow 0.18s ease, opacity 0.15s ease;
     }
 
     .btn:active {
@@ -535,45 +561,14 @@
       margin-top: 5px;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-save {
-      background: #0284c7;
-      color: #fff;
-    }
-
-    .btn-share {
-      background: #0f766e;
-      color: #fff;
-    }
-
-    .btn-whatsapp {
-      background: #16a34a;
-      color: #fff;
-    }
-
-    .btn-facebook {
-      background: #1d4ed8;
-      color: #fff;
-    }
-
-    .btn-copy {
-      background: #475569;
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: #334155;
-      color: #fff;
-    }
-
-    .btn-pay {
-      background: #d97706;
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-save { background: #0284c7; color: #fff; }
+    .btn-share { background: #0f766e; color: #fff; }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-facebook { background: #1d4ed8; color: #fff; }
+    .btn-copy { background: #475569; color: #fff; }
+    .btn-secondary { background: #334155; color: #fff; }
+    .btn-pay { background: #d97706; color: #fff; }
 
     .actions-bar {
       display: flex;
@@ -671,6 +666,92 @@
       font-size: 11px;
     }
 
+    .deed-center-header {
+      text-align: center;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+
+    .deed-crest-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      margin: 0 auto 4px auto;
+      display: none;
+    }
+
+    .deed-authority-title {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .deed-sub-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .deed-heading-bar {
+      text-align: center;
+      font-weight: 900;
+      font-size: 12px;
+      text-decoration: underline;
+      margin: 8px 0;
+      text-transform: uppercase;
+    }
+
+    .deed-lines-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
+
+    .deed-lines-table td {
+      padding: 5px 6px;
+      border-bottom: 1px dotted #94a3b8;
+      vertical-align: bottom;
+    }
+
+    .deed-witness-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 10.5px;
+    }
+
+    @media (max-width: 520px) {
+      .deed-witness-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .deed-witness-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+      background: rgba(248, 250, 252, 0.92);
+    }
+
+    .deed-footer-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1.5px solid #94a3b8;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
     .receipt-top {
       display: flex;
       justify-content: space-between;
@@ -758,7 +839,6 @@
       border: 1px solid #6ee7b7;
       padding: 2px 10px;
       border-radius: 999px;
-      letter-spacing: 0.4px;
     }
 
     .parties-grid {
@@ -920,7 +1000,7 @@
 
     .modal {
       background: #fff;
-      max-width: 420px;
+      max-width: 430px;
       width: 100%;
       border-radius: 14px;
       padding: 18px;
@@ -996,6 +1076,7 @@
         <div id="google_translate_element"></div>
       </div>
       <div class="quota-pill" id="quotaPill" style="display: none;">Free: 5/5</div>
+      <button class="btn-upgrade-top" id="upgradeTopBtn" style="display: none;" onclick="openPaymentModal()">Upgrade</button>
       <button class="btn-logout" id="logoutBtn" style="display: none;" onclick="logout()">Logout</button>
     </div>
   </header>
@@ -1036,19 +1117,19 @@
             </select>
           </div>
           <div class="form-group full">
-            <label>Business / Property / School Name</label>
-            <input type="text" id="regBizName" placeholder="Shop, real estate, farm, or school name" />
+            <label>Business / Authority / School Name</label>
+            <input type="text" id="regBizName" placeholder="e.g. Jama'are Local Government / Shop / Farm" />
           </div>
           <div class="form-group">
-            <label>Phone / Email</label>
-            <input type="text" id="regBizContact" placeholder="Phone or email" />
+            <label>Phone / Email / Ref</label>
+            <input type="text" id="regBizContact" placeholder="Phone, email, or file ref" />
           </div>
           <div class="form-group">
-            <label>Address</label>
-            <input type="text" id="regBizAddress" placeholder="Street, city, country" />
+            <label>Address / District Office</label>
+            <input type="text" id="regBizAddress" placeholder="e.g. District Head Office, LGA, State" />
           </div>
           <div class="form-group full">
-            <label>Logo / Stamp</label>
+            <label>Logo / Crest / Stamp</label>
             <div class="logo-picker-card">
               <div class="logo-actions-row">
                 <button type="button" class="logo-chip-btn" onclick="document.getElementById('logoFileInput').click()">📁 Files</button>
@@ -1129,11 +1210,11 @@
         <div class="form-grid">
           <div class="form-group">
             <label>Document Type</label>
-            <select id="docType" onchange="updatePreview()">
+            <select id="docType" onchange="handleDocTypeChange()">
               <option value="RECEIPT">Receipt</option>
               <option value="INVOICE">Invoice</option>
+              <option value="PROPERTY / LAND">Property / Land / Farm Deed</option>
               <option value="LETTERHEAD">Official Letterhead</option>
-              <option value="PROPERTY / LAND">Property / Land / Farm</option>
               <option value="SCHOOL SLIP">School / Admission Slip</option>
             </select>
           </div>
@@ -1152,7 +1233,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Customer / Buyer / Student</label>
+            <label>Buyer / Customer / Student (Mai Saye)</label>
             <input type="text" id="custName" placeholder="Name" oninput="updatePreview()" />
           </div>
           <div class="form-group">
@@ -1160,41 +1241,87 @@
             <input type="text" id="custContact" placeholder="Phone, email, or plot/student ID" oninput="updatePreview()" />
           </div>
           <div class="form-group full" id="letterheadSubjectGroup">
-            <label>Letterhead Title / Plot / Property / Farm / Subject</label>
-            <input type="text" id="letterheadTitle" placeholder="e.g. Plot 14 Layout / Farmland Allocation / Termly Receipt" oninput="updatePreview()" />
+            <label>Document Title / Heading (Takardar Sayar Da Gida, Gona, Fili...)</label>
+            <input type="text" id="letterheadTitle" placeholder="e.g. TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI" oninput="updatePreview()" />
+          </div>
+        </div>
+
+        <div class="deed-form-box" id="deedFieldsBox">
+          <div class="deed-form-title">Property / Land / Farm Deed Details (Gida, Fili, Gona)</div>
+          <div class="form-grid" style="margin-bottom: 0;">
+            <div class="form-group">
+              <label>Seller (Na Sayarwa)</label>
+              <input type="text" id="deedSeller" placeholder="Seller full name" oninput="updatePreview()" />
+            </div>
+            <div class="form-group">
+              <label>Property / Plot / Farm Desc (Da Ke)</label>
+              <input type="text" id="deedPropertyDesc" placeholder="Plot / house / farm details" oninput="updatePreview()" />
+            </div>
+            <div class="form-group full">
+              <label>Location / Ward / Layout (Wuri / Unguwa)</label>
+              <input type="text" id="deedLocation" placeholder="Ward, layout, or village" oninput="updatePreview()" />
+            </div>
+            <div class="form-group">
+              <label>Buyer Witnesses (Shaidun Mai Saye)</label>
+              <input type="text" id="deedBuyerWitnesses" placeholder="1. Name, 2. Name, 3. Name" oninput="updatePreview()" />
+            </div>
+            <div class="form-group">
+              <label>Seller Witnesses (Shaidun Mai Sayarwa)</label>
+              <input type="text" id="deedSellerWitnesses" placeholder="1. Name, 2. Name, 3. Name" oninput="updatePreview()" />
+            </div>
+            <div class="form-group">
+              <label>Chairman / Secretary Note</label>
+              <input type="text" id="deedOfficials" placeholder="Chairman / Secretary sign ref" oninput="updatePreview()" />
+            </div>
+            <div class="form-group">
+              <label>Mai Unguwa / Jauro / Dagaci / Hakimi</label>
+              <input type="text" id="deedTraditionalHead" placeholder="Ward/District head name" oninput="updatePreview()" />
+            </div>
           </div>
         </div>
 
         <div class="studio-box">
-          <div class="studio-title">Text & Design Studio (Font, Size, Color)</div>
+          <div class="studio-title">Font, Size & Color (Kamar Word)</div>
           <div class="form-grid" style="margin-bottom: 6px;">
             <div class="form-group">
-              <label>Font Family</label>
+              <label>Font Name</label>
               <select id="fontFamilySelect" onchange="applyStyleChanges()">
-                <option value="'Segoe UI', Roboto, Arial, sans-serif">Modern Sans (Segoe / Word)</option>
+                <option value="Arial, Helvetica, sans-serif">Arial</option>
                 <option value="'Times New Roman', Times, serif">Times New Roman</option>
-                <option value="Georgia, serif">Georgia Classic</option>
-                <option value="'Trebuchet MS', sans-serif">Trebuchet (Corel Style)</option>
-                <option value="'Courier New', monospace">Courier Mono</option>
+                <option value="Cambria, Georgia, serif">Cambria</option>
+                <option value="Calibri, 'Segoe UI', sans-serif">Calibri</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="'Arial Black', Arial, sans-serif">Arial Black</option>
+                <option value="'Algerian', 'Times New Roman', serif">Algerian</option>
+                <option value="Corbel, 'Segoe UI', sans-serif">Corbel</option>
+                <option value="Tahoma, Geneva, sans-serif">Tahoma</option>
+                <option value="'Courier New', monospace">Courier New</option>
               </select>
             </div>
             <div class="form-group">
               <label>Font Size</label>
               <select id="fontSizeSelect" onchange="applyStyleChanges()">
-                <option value="12px">Compact (12px)</option>
-                <option value="13px" selected>Standard (13px)</option>
-                <option value="15px">Large (15px)</option>
+                <option value="10px">8 / Small</option>
+                <option value="11px">9</option>
+                <option value="12px">10</option>
+                <option value="12.5px">11</option>
+                <option value="13px">12</option>
+                <option value="14px" selected>14 (Standard)</option>
+                <option value="15px">16</option>
+                <option value="16px">18</option>
+                <option value="18px">20 / Large</option>
               </select>
             </div>
           </div>
           <div class="color-row">
-            <label style="margin-right: 4px;">Text Color:</label>
-            <span class="color-swatch" style="background:#0f172a;" onclick="setTextColor('#0f172a')"></span>
-            <span class="color-swatch" style="background:#065f46;" onclick="setTextColor('#065f46')"></span>
-            <span class="color-swatch" style="background:#1e3a8a;" onclick="setTextColor('#1e3a8a')"></span>
-            <span class="color-swatch" style="background:#7c2d12;" onclick="setTextColor('#7c2d12')"></span>
-            <span class="color-swatch" style="background:#581c87;" onclick="setTextColor('#581c87')"></span>
-            <input type="color" id="textColorPicker" value="#0f172a" style="width: 38px; height: 24px; padding: 1px;" onchange="applyStyleChanges()" />
+            <label style="margin-right: 4px;">Color:</label>
+            <span class="color-swatch" style="background:#0f172a;" title="Black / Automatic" onclick="setTextColor('#0f172a')"></span>
+            <span class="color-swatch" style="background:#065f46;" title="Green" onclick="setTextColor('#065f46')"></span>
+            <span class="color-swatch" style="background:#1e3a8a;" title="Blue" onclick="setTextColor('#1e3a8a')"></span>
+            <span class="color-swatch" style="background:#b91c1c;" title="Red" onclick="setTextColor('#b91c1c')"></span>
+            <span class="color-swatch" style="background:#92400e;" title="Brown" onclick="setTextColor('#92400e')"></span>
+            <span class="color-swatch" style="background:#581c87;" title="Purple" onclick="setTextColor('#581c87')"></span>
+            <input type="color" id="textColorPicker" value="#0f172a" style="width: 36px; height: 24px; padding: 1px;" onchange="applyStyleChanges()" />
           </div>
         </div>
 
@@ -1242,8 +1369,8 @@
         </div>
 
         <div class="form-group full" style="margin-top: 10px;">
-          <label>Terms / Agreement / Note</label>
-          <input type="text" id="notes" placeholder="Terms, plot boundaries, remarks, or note" oninput="updatePreview()" />
+          <label>Terms / Agreement / Footer Note</label>
+          <input type="text" id="notes" placeholder="e.g. District Head Office / Terms / Remarks" oninput="updatePreview()" />
         </div>
 
         <div class="sig-grid">
@@ -1263,6 +1390,7 @@
           <button type="button" class="btn btn-save" id="saveBtn" onclick="saveAndGoHistory()">Save</button>
           <button type="button" class="btn btn-share" id="shareBtn" onclick="shareCurrentReceipt()">Share</button>
           <button type="button" class="btn btn-primary" onclick="window.print()">Print / PDF</button>
+          <button type="button" class="btn btn-pay" onclick="openPaymentModal()">Upgrade Plan</button>
           <button type="button" class="btn btn-secondary" onclick="resetDocumentForm()">New</button>
         </div>
 
@@ -1275,87 +1403,131 @@
           <div class="receipt-watermark" id="receiptWatermark"></div>
 
           <div class="receipt-content" id="receiptStyledArea">
-            <div class="letterhead-banner" id="prevLetterheadBanner" style="display: none;">
-              <strong>Subject / Ref:</strong> <span id="prevLetterheadTitle"></span>
-            </div>
+            <div id="standardDocPreview">
+              <div class="letterhead-banner" id="prevLetterheadBanner" style="display: none;">
+                <strong>Subject / Ref:</strong> <span id="prevLetterheadTitle"></span>
+              </div>
 
-            <div class="receipt-top">
-              <div class="biz-brand">
-                <img id="prevLogo" class="receipt-logo" alt="Logo" crossorigin="anonymous" />
-                <div>
-                  <h2 id="prevBizName"></h2>
-                  <p id="prevBizAddress"></p>
-                  <p id="prevBizContact"></p>
+              <div class="receipt-top">
+                <div class="biz-brand">
+                  <img id="prevLogo" class="receipt-logo" alt="Logo" crossorigin="anonymous" />
+                  <div>
+                    <h2 id="prevBizName"></h2>
+                    <p id="prevBizAddress"></p>
+                    <p id="prevBizContact"></p>
+                  </div>
+                </div>
+                <div class="doc-meta-right">
+                  <span class="doc-pill" id="prevDocType">RECEIPT</span>
+                  <p><strong>#:</strong> <span id="prevDocNumber"></span></p>
+                  <p><strong>Date:</strong> <span id="prevDocDate"></span></p>
                 </div>
               </div>
-              <div class="doc-meta-right">
-                <span class="doc-pill" id="prevDocType">RECEIPT</span>
-                <p><strong>#:</strong> <span id="prevDocNumber"></span></p>
-                <p><strong>Date:</strong> <span id="prevDocDate"></span></p>
-              </div>
-            </div>
 
-            <div class="amount-hero">
-              <div class="big-amt" id="prevHeroTotal">0.00</div>
-              <div class="status-tag" id="prevStatus">FULL PAYMENT</div>
-            </div>
-
-            <div class="parties-grid">
-              <div class="party-cell">
-                <div class="lbl">Customer / Second Party</div>
-                <div class="val" id="prevCustName">-</div>
-                <div id="prevCustContact" style="color: var(--muted);"></div>
+              <div class="amount-hero">
+                <div class="big-amt" id="prevHeroTotal">0.00</div>
+                <div class="status-tag" id="prevStatus">FULL PAYMENT</div>
               </div>
-              <div class="party-cell" style="text-align: right;">
-                <div class="lbl">Issued By</div>
-                <div class="val" id="prevSellerName">-</div>
-                <div id="prevBizNameSmall" style="color: var(--muted);"></div>
-              </div>
-            </div>
 
-            <div class="receipt-table-wrap">
-              <table class="receipt-table">
-                <thead>
+              <div class="parties-grid">
+                <div class="party-cell">
+                  <div class="lbl">Customer / Second Party</div>
+                  <div class="val" id="prevCustName">-</div>
+                  <div id="prevCustContact" style="color: var(--muted);"></div>
+                </div>
+                <div class="party-cell" style="text-align: right;">
+                  <div class="lbl">Issued By</div>
+                  <div class="val" id="prevSellerName">-</div>
+                  <div id="prevBizNameSmall" style="color: var(--muted);"></div>
+                </div>
+              </div>
+
+              <div class="receipt-table-wrap">
+                <table class="receipt-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 8%;">#</th>
+                      <th style="width: 28%;">Item</th>
+                      <th class="num" style="width: 17%;">Qty</th>
+                      <th class="num" style="width: 22%;">Unit Price</th>
+                      <th class="num" style="width: 25%;">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prevItemsBody"></tbody>
+                </table>
+              </div>
+
+              <table class="summary-cells">
+                <tbody>
                   <tr>
-                    <th style="width: 8%;">#</th>
-                    <th style="width: 28%;">Item</th>
-                    <th class="num" style="width: 17%;">Qty</th>
-                    <th class="num" style="width: 22%;">Unit Price</th>
-                    <th class="num" style="width: 25%;">Total</th>
+                    <td>Subtotal</td>
+                    <td class="val-col" id="prevSubtotal">0.00</td>
                   </tr>
-                </thead>
-                <tbody id="prevItemsBody"></tbody>
+                  <tr>
+                    <td>Discount (<span id="prevDiscountPctLbl">0</span>%)</td>
+                    <td class="val-col" id="prevDiscountAmt">0.00</td>
+                  </tr>
+                  <tr>
+                    <td>Tax / VAT (<span id="prevTaxPctLbl">0</span>%)</td>
+                    <td class="val-col" id="prevTaxAmt">0.00</td>
+                  </tr>
+                  <tr class="grand-row">
+                    <td>Grand Total</td>
+                    <td class="val-col" id="prevGrandTotal">0.00</td>
+                  </tr>
+                  <tr>
+                    <td>Amount Paid</td>
+                    <td class="val-col" id="prevPaidAmt">0.00</td>
+                  </tr>
+                  <tr class="due-row">
+                    <td>Balance Due</td>
+                    <td class="val-col" id="prevBalanceDue">0.00</td>
+                  </tr>
+                </tbody>
               </table>
             </div>
 
-            <table class="summary-cells">
-              <tbody>
-                <tr>
-                  <td>Subtotal</td>
-                  <td class="val-col" id="prevSubtotal">0.00</td>
-                </tr>
-                <tr>
-                  <td>Discount (<span id="prevDiscountPctLbl">0</span>%)</td>
-                  <td class="val-col" id="prevDiscountAmt">0.00</td>
-                </tr>
-                <tr>
-                  <td>Tax / VAT (<span id="prevTaxPctLbl">0</span>%)</td>
-                  <td class="val-col" id="prevTaxAmt">0.00</td>
-                </tr>
-                <tr class="grand-row">
-                  <td>Grand Total</td>
-                  <td class="val-col" id="prevGrandTotal">0.00</td>
-                </tr>
-                <tr>
-                  <td>Amount Paid</td>
-                  <td class="val-col" id="prevPaidAmt">0.00</td>
-                </tr>
-                <tr class="due-row">
-                  <td>Balance Due</td>
-                  <td class="val-col" id="prevBalanceDue">0.00</td>
-                </tr>
-              </tbody>
-            </table>
+            <div id="deedDocPreview" style="display: none;">
+              <div class="deed-center-header">
+                <img id="deedCrestImg" class="deed-crest-img" alt="Crest" crossorigin="anonymous" />
+                <div class="deed-authority-title" id="deedBizTitle"></div>
+                <div style="font-size: 11px; color: var(--muted);" id="deedBizSub"></div>
+                <div class="deed-sub-meta">
+                  <span><strong>Receipt NO:</strong> <span id="deedDocNo"></span></span>
+                  <span><strong>Date:</strong> <span id="deedDocDate"></span></span>
+                </div>
+              </div>
+
+              <div class="deed-heading-bar" id="deedHeadingText">TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI</div>
+
+              <table class="deed-lines-table">
+                <tbody>
+                  <tr><td style="width:36%;"><strong>NI ALH/MAL (Mai Saye):</strong></td><td id="deedValBuyer"></td></tr>
+                  <tr><td><strong>NA SAYARWA:</strong></td><td id="deedValSeller"></td></tr>
+                  <tr><td><strong>DA KE:</strong></td><td id="deedValDesc"></td></tr>
+                  <tr><td><strong>WURI / UNGUWA:</strong></td><td id="deedValLocation"></td></tr>
+                  <tr><td><strong>A KAN KUDI:</strong></td><td id="deedValAmount" style="font-weight:900;"></td></tr>
+                </tbody>
+              </table>
+
+              <div class="deed-witness-grid">
+                <div class="deed-witness-card">
+                  <div style="font-weight:800;margin-bottom:4px;">SHAIDUN MAI SAYE</div>
+                  <div id="deedValBuyerWit">-</div>
+                </div>
+                <div class="deed-witness-card">
+                  <div style="font-weight:800;margin-bottom:4px;">SHAIDUN MAI SAYARWA</div>
+                  <div id="deedValSellerWit">-</div>
+                </div>
+              </div>
+
+              <div style="margin-top:8px;font-size:11px;">
+                <strong>MAI UNGUWA / JAURO / DAGACI / HAKIMI:</strong> <span id="deedValTradHead"></span>
+              </div>
+              <div id="deedValOfficials" style="margin-top:3px;font-size:10.5px;color:var(--muted);"></div>
+
+              <div class="deed-footer-note" id="deedFooterOffice"></div>
+            </div>
 
             <div class="sig-display-row">
               <div>
@@ -1430,18 +1602,20 @@
       <div class="plan-options">
         <div class="plan-card selected" id="planCardMonthly" onclick="selectPlan('monthly')">
           <div class="p-title">Monthly</div>
-          <div class="p-price">₦2,500</div>
+          <div class="p-price" id="monthlyPriceText">₦2,500</div>
           <div class="p-sub">30 days • Unlimited</div>
         </div>
         <div class="plan-card" id="planCardYearly" onclick="selectPlan('yearly')">
           <div class="p-title">Yearly</div>
-          <div class="p-price">₦25,000</div>
+          <div class="p-price" id="yearlyPriceText">₦25,000</div>
           <div class="p-sub">365 days • Best value</div>
         </div>
       </div>
 
+      <div id="flwStatusHint" style="font-size: 11px; color: var(--muted); margin-bottom: 10px;"></div>
+
       <div style="display: flex; gap: 8px;">
-        <button class="btn btn-pay" id="payNowBtn" style="flex: 1;" onclick="startFlutterwavePayment()">Pay with Flutterwave</button>
+        <button class="btn btn-pay" id="payNowBtn" style="flex: 1;" onclick="startFlutterwavePayment()">Pay Monthly Plan</button>
         <button class="btn btn-secondary" onclick="closePaymentModal()">Close</button>
       </div>
       <div id="paymentToast" class="toast"></div>
@@ -1500,6 +1674,19 @@
     let selectedHistoryDoc = null;
     let activePad = null;
 
+    function handleDocTypeChange() {
+      const type = document.getElementById('docType').value;
+      const isDeed = type === 'PROPERTY / LAND';
+      document.getElementById('deedFieldsBox').style.display = isDeed ? 'block' : 'none';
+      document.getElementById('standardDocPreview').style.display = isDeed ? 'none' : 'block';
+      document.getElementById('deedDocPreview').style.display = isDeed ? 'block' : 'none';
+
+      if (isDeed && !document.getElementById('letterheadTitle').value.trim()) {
+        document.getElementById('letterheadTitle').value = 'TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI';
+      }
+      updatePreview();
+    }
+
     function toggleResetPanel() {
       const box = document.getElementById('resetPasswordBox');
       box.style.display = box.style.display === 'none' || !box.style.display ? 'block' : 'none';
@@ -1546,11 +1733,21 @@
         if (res.ok) {
           const data = await res.json();
           billingConfig = data;
-          if (data.plans && data.plans.monthly) {
-            document.querySelector('#planCardMonthly .p-price').textContent = '₦' + Number(data.plans.monthly.amount).toLocaleString();
+          const mPlan = data.plans && data.plans.monthly;
+          const yPlan = data.plans && data.plans.yearly;
+          if (mPlan) {
+            const sym = mPlan.currency === 'NGN' ? '₦' : (mPlan.currency + ' ');
+            document.getElementById('monthlyPriceText').textContent = sym + Number(mPlan.amount).toLocaleString();
           }
-          if (data.plans && data.plans.yearly) {
-            document.querySelector('#planCardYearly .p-price').textContent = '₦' + Number(data.plans.yearly.amount).toLocaleString();
+          if (yPlan) {
+            const sym = yPlan.currency === 'NGN' ? '₦' : (yPlan.currency + ' ');
+            document.getElementById('yearlyPriceText').textContent = sym + Number(yPlan.amount).toLocaleString();
+          }
+          const hint = document.getElementById('flwStatusHint');
+          if (hint) {
+            hint.textContent = data.public_key
+              ? 'Flutterwave checkout ready.'
+              : 'Set FLW_PUBLIC_KEY and FLW_SECRET_KEY in Render Environment to accept payments.';
           }
         }
       } catch {}
@@ -1560,6 +1757,7 @@
       selectedPlan = planKey;
       document.getElementById('planCardMonthly').classList.toggle('selected', planKey === 'monthly');
       document.getElementById('planCardYearly').classList.toggle('selected', planKey === 'yearly');
+      document.getElementById('payNowBtn').textContent = planKey === 'yearly' ? 'Pay Yearly Plan' : 'Pay Monthly Plan';
     }
 
     function showPaymentToast(msg, isError = false) {
@@ -1880,6 +2078,7 @@
       document.getElementById('appContainer').style.display = 'block';
       document.getElementById('logoutBtn').style.display = 'inline-block';
       document.getElementById('quotaPill').style.display = 'inline-block';
+      document.getElementById('upgradeTopBtn').style.display = 'inline-block';
 
       loadBillingConfig();
       initSignaturePad();
@@ -1897,6 +2096,7 @@
       document.getElementById('appContainer').style.display = 'none';
       document.getElementById('logoutBtn').style.display = 'none';
       document.getElementById('quotaPill').style.display = 'none';
+      document.getElementById('upgradeTopBtn').style.display = 'none';
       document.getElementById('authWrapper').style.display = 'block';
     }
 
@@ -1904,17 +2104,20 @@
       const pill = document.getElementById('quotaPill');
       const paywall = document.getElementById('paywallBanner');
       const saveBtn = document.getElementById('saveBtn');
+      const topUpBtn = document.getElementById('upgradeTopBtn');
 
-      const hasSub = Boolean(currentUser && (currentUser.has_active_sub || currentUser.is_paid === 1));
+      const hasSub = Boolean(currentUser && (currentUser.has_active_sub || Number(currentUser.is_paid) === 1));
 
       if (hasSub) {
         const planLbl = currentUser.plan_type === 'yearly' ? 'Yearly Pro' : 'Monthly Pro';
         pill.textContent = planLbl;
         paywall.style.display = 'none';
         saveBtn.disabled = false;
+        if (topUpBtn) topUpBtn.textContent = 'Renew';
       } else {
         const left = Math.max(0, freeLimit - docsUsed);
         pill.textContent = `Free: ${left}/${freeLimit}`;
+        if (topUpBtn) topUpBtn.textContent = 'Upgrade';
         if (left === 0) {
           paywall.style.display = 'block';
           saveBtn.disabled = true;
@@ -1925,9 +2128,10 @@
       }
     }
 
-    function openPaymentModal() {
+    async function openPaymentModal() {
       document.getElementById('paymentToast').className = 'toast';
       document.getElementById('paymentModal').style.display = 'flex';
+      await loadBillingConfig();
     }
 
     function closePaymentModal() {
@@ -1935,13 +2139,15 @@
     }
 
     function startFlutterwavePayment() {
-      if (!currentUser) return;
-      const publicKey = billingConfig.public_key;
+      if (!currentUser) {
+        return showPaymentToast('Please login again first.', true);
+      }
+      const publicKey = (billingConfig.public_key || '').trim();
       if (!publicKey) {
-        return showPaymentToast('Flutterwave public key is missing in Render environment.', true);
+        return showPaymentToast('FLW_PUBLIC_KEY is not set in Render Environment Variables yet.', true);
       }
       if (typeof FlutterwaveCheckout !== 'function') {
-        return showPaymentToast('Flutterwave checkout script failed to load.', true);
+        return showPaymentToast('Flutterwave checkout script did not load. Check internet/ad-blocker.', true);
       }
 
       const plan = (billingConfig.plans && billingConfig.plans[selectedPlan]) || {
@@ -1953,57 +2159,61 @@
 
       const txRef = `QR-${currentUser.id}-${selectedPlan.toUpperCase()}-${Date.now()}`;
 
-      FlutterwaveCheckout({
-        public_key: publicKey,
-        tx_ref: txRef,
-        amount: plan.amount,
-        currency: plan.currency || 'NGN',
-        payment_options: 'card,banktransfer,ussd,mobilemoneyghana,mobilemoneyuganda,mobilemoneyrwanda,mobilemoneyzambia,mpesa,account',
-        customer: {
-          email: currentUser.email,
-          name: currentUser.full_name || currentUser.biz_name || 'QuickReceipt User',
-          phonenumber: currentUser.biz_contact || ''
-        },
-        meta: {
-          user_id: currentUser.id,
-          plan_type: plan.id
-        },
-        customizations: {
-          title: 'QuickReceipt Global',
-          description: plan.label,
-          logo: currentUser.logo_url || ''
-        },
-        callback: async function(paymentData) {
-          showPaymentToast('Verifying payment with server...');
-          try {
-            const res = await fetch('/api/billing/verify', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${authToken}`
-              },
-              body: JSON.stringify({
-                transaction_id: paymentData.transaction_id,
-                tx_ref: paymentData.tx_ref || txRef,
-                plan_type: plan.id
-              })
-            });
-            const data = await res.json();
-            if (!res.ok) {
-              return showPaymentToast(data.error || 'Could not verify payment.', true);
+      try {
+        FlutterwaveCheckout({
+          public_key: publicKey,
+          tx_ref: txRef,
+          amount: Number(plan.amount),
+          currency: plan.currency || 'NGN',
+          payment_options: 'card,banktransfer,ussd,mobilemoneyghana,mobilemoneyuganda,mobilemoneyrwanda,mobilemoneyzambia,mpesa,account',
+          customer: {
+            email: currentUser.email,
+            name: currentUser.full_name || currentUser.biz_name || 'QuickReceipt User',
+            phonenumber: currentUser.biz_contact || ''
+          },
+          meta: {
+            user_id: currentUser.id,
+            plan_type: plan.id
+          },
+          customizations: {
+            title: 'QuickReceipt Global',
+            description: plan.label,
+            logo: currentUser.logo_url && currentUser.logo_url.startsWith('http') ? currentUser.logo_url : ''
+          },
+          callback: async function(paymentData) {
+            showPaymentToast('Verifying payment with server...');
+            try {
+              const res = await fetch('/api/billing/verify', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Authorization: `Bearer ${authToken}`
+                },
+                body: JSON.stringify({
+                  transaction_id: paymentData.transaction_id,
+                  tx_ref: paymentData.tx_ref || txRef,
+                  plan_type: plan.id
+                })
+              });
+              const data = await res.json();
+              if (!res.ok) {
+                return showPaymentToast(data.error || 'Could not verify payment.', true);
+              }
+              if (data.user) currentUser = data.user;
+              closePaymentModal();
+              updateQuotaUI();
+              showAppToast(data.message || 'Plan activated!');
+            } catch {
+              showPaymentToast('Network error while verifying payment.', true);
             }
-            if (data.user) currentUser = data.user;
-            closePaymentModal();
-            updateQuotaUI();
-            showAppToast(data.message || 'Plan activated!');
-          } catch {
-            showPaymentToast('Network error while verifying payment.', true);
+          },
+          onclose: function() {
+            showPaymentToast('Payment window closed.', true);
           }
-        },
-        onclose: function() {
-          showPaymentToast('Payment window closed.', true);
-        }
-      });
+        });
+      } catch (err) {
+        showPaymentToast('Checkout error: ' + (err.message || 'Check Flutterwave keys.'), true);
+      }
     }
 
     function switchView(view) {
@@ -2048,8 +2258,8 @@
       if (!c) return;
       document.getElementById('custName').value = c.name || '';
       document.getElementById('custContact').value = c.contact || '';
-      if (c.address && !document.getElementById('letterheadTitle').value) {
-        document.getElementById('letterheadTitle').value = c.address;
+      if (c.address && !document.getElementById('deedLocation').value) {
+        document.getElementById('deedLocation').value = c.address;
       }
       updatePreview();
     }
@@ -2102,7 +2312,7 @@
       if (!c) return;
       document.getElementById('custName').value = c.name || '';
       document.getElementById('custContact').value = c.contact || '';
-      if (c.address) document.getElementById('letterheadTitle').value = c.address;
+      if (c.address) document.getElementById('deedLocation').value = c.address;
       switchView('create');
       updatePreview();
     }
@@ -2128,6 +2338,13 @@
       document.getElementById('custName').value = '';
       document.getElementById('custContact').value = '';
       document.getElementById('letterheadTitle').value = '';
+      document.getElementById('deedSeller').value = '';
+      document.getElementById('deedPropertyDesc').value = '';
+      document.getElementById('deedLocation').value = '';
+      document.getElementById('deedBuyerWitnesses').value = '';
+      document.getElementById('deedSellerWitnesses').value = '';
+      document.getElementById('deedOfficials').value = '';
+      document.getElementById('deedTraditionalHead').value = '';
       document.getElementById('discountPct').value = '';
       document.getElementById('taxPct').value = '';
       document.getElementById('paymentMode').value = 'FULL';
@@ -2137,6 +2354,7 @@
       items = [{ desc: '', qty: '', price: '' }];
       clearSignature();
       clearBuyerSignature();
+      handleDocTypeChange();
       renderItems();
       updatePreview();
     }
@@ -2339,6 +2557,29 @@
       document.getElementById('prevPaidAmt').textContent = formatMoney(amountPaid);
       document.getElementById('prevBalanceDue').textContent = formatMoney(balanceDue);
 
+      const crestImg = document.getElementById('deedCrestImg');
+      if (logoSrc) {
+        crestImg.src = logoSrc;
+        crestImg.style.display = 'block';
+      } else {
+        crestImg.style.display = 'none';
+      }
+      document.getElementById('deedBizTitle').textContent = bizName || 'OFFICIAL AUTHORITY / PROPERTY OFFICE';
+      document.getElementById('deedBizSub').textContent = [bizContact, bizAddress].filter(Boolean).join(' • ');
+      document.getElementById('deedDocNo').textContent = document.getElementById('docNumber').value;
+      document.getElementById('deedDocDate').textContent = document.getElementById('docDate').value;
+      document.getElementById('deedHeadingText').textContent = lhTitle || 'TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI';
+      document.getElementById('deedValBuyer').textContent = document.getElementById('custName').value || '............................';
+      document.getElementById('deedValSeller').textContent = document.getElementById('deedSeller').value || sellerName || '............................';
+      document.getElementById('deedValDesc').textContent = document.getElementById('deedPropertyDesc').value || '............................';
+      document.getElementById('deedValLocation').textContent = document.getElementById('deedLocation').value || '............................';
+      document.getElementById('deedValAmount').textContent = formatMoney(grandTotal);
+      document.getElementById('deedValBuyerWit').textContent = document.getElementById('deedBuyerWitnesses').value || '1. Suna: ............... Sahannu: ........';
+      document.getElementById('deedValSellerWit').textContent = document.getElementById('deedSellerWitnesses').value || '1. Suna: ............... Sahannu: ........';
+      document.getElementById('deedValTradHead').textContent = document.getElementById('deedTraditionalHead').value || '............................';
+      document.getElementById('deedValOfficials').textContent = document.getElementById('deedOfficials').value || '';
+      document.getElementById('deedFooterOffice').textContent = document.getElementById('notes').value || bizAddress || 'DISTRICT / LOCAL AUTHORITY OFFICE';
+
       const sigData = getSignatureData();
       const sigImg = document.getElementById('prevSigImg');
       const sigCap = document.getElementById('prevSigCaption');
@@ -2376,6 +2617,13 @@
       const metaObj = {
         note: document.getElementById('notes').value.trim(),
         letterheadTitle: document.getElementById('letterheadTitle').value.trim(),
+        deedSeller: document.getElementById('deedSeller').value.trim(),
+        deedPropertyDesc: document.getElementById('deedPropertyDesc').value.trim(),
+        deedLocation: document.getElementById('deedLocation').value.trim(),
+        deedBuyerWitnesses: document.getElementById('deedBuyerWitnesses').value.trim(),
+        deedSellerWitnesses: document.getElementById('deedSellerWitnesses').value.trim(),
+        deedOfficials: document.getElementById('deedOfficials').value.trim(),
+        deedTraditionalHead: document.getElementById('deedTraditionalHead').value.trim(),
         fontFamily: document.getElementById('fontFamilySelect').value,
         fontSize: document.getElementById('fontSizeSelect').value,
         textColor: document.getElementById('textColorPicker').value,
@@ -2413,8 +2661,15 @@
         }))
         .filter(it => it.desc || it.qty > 0 || it.price > 0);
 
-      if (cleanItems.length === 0) {
-        return { ok: false, error: 'Enter at least one item, qty, and unit price.' };
+      const docType = document.getElementById('docType').value;
+      const hasDeedInfo = Boolean(
+        document.getElementById('deedPropertyDesc').value.trim() ||
+        document.getElementById('deedLocation').value.trim() ||
+        document.getElementById('custName').value.trim()
+      );
+
+      if (cleanItems.length === 0 && !(docType === 'PROPERTY / LAND' && hasDeedInfo)) {
+        return { ok: false, error: 'Enter item/qty/price or property details first.' };
       }
 
       const docObj = buildCurrentDocObject();
@@ -2468,7 +2723,7 @@
       }
     }
 
-    function drawFittedText(ctx, text, x, y, maxWidth, align = 'left', baseSize = 10.5, fontFamily = 'Segoe UI, sans-serif') {
+    function drawFittedText(ctx, text, x, y, maxWidth, align = 'left', baseSize = 10.5, fontFamily = 'Arial, sans-serif') {
       const str = String(text || '');
       let size = baseSize;
       ctx.font = `700 ${size}px ${fontFamily}`;
@@ -2490,7 +2745,7 @@
       const wmText = labelText || 'QuickReceipt';
       ctx.save();
       ctx.fillStyle = 'rgba(6, 95, 70, 0.065)';
-      ctx.font = '900 15px Segoe UI, sans-serif';
+      ctx.font = '900 15px Arial, sans-serif';
       ctx.textAlign = 'center';
       for (let y = 70; y < height - 40; y += 115) {
         for (let x = 110; x < width - 60; x += 200) {
@@ -2514,14 +2769,14 @@
       const parsedItems = JSON.parse(docObj.items_json || '[]');
       const sigData = docObj.signature_data || '';
       const buyerSig = meta.buyerSig || '';
-      const fontFamily = meta.fontFamily || (currentUser && currentUser.font_family) || 'Segoe UI, sans-serif';
+      const fontFamily = meta.fontFamily || (currentUser && currentUser.font_family) || 'Arial, sans-serif';
       const inkColor = meta.textColor || (currentUser && currentUser.text_color) || '#0f172a';
 
       const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       const scale = 1.5;
       const width = 620;
-      const height = 600 + Math.max(1, parsedItems.length) * 28;
+      const height = 620 + Math.max(1, parsedItems.length) * 28;
 
       const c = document.createElement('canvas');
       c.width = width * scale;
@@ -2542,7 +2797,7 @@
       ctx.fillRect(0, 0, width, 7);
 
       ctx.fillStyle = inkColor;
-      drawFittedText(ctx, bizName, 24, 34, 340, 'left', 18, fontFamily);
+      drawFittedText(ctx, bizName, 24, 34, 340, 'left', 17, fontFamily);
 
       ctx.fillStyle = '#64748b';
       if (bizAddress) drawFittedText(ctx, bizAddress, 24, 50, 340, 'left', 11, fontFamily);
@@ -2564,8 +2819,73 @@
         ctx.strokeStyle = '#cbd5e1';
         ctx.strokeRect(24, topOffset, width - 48, 22);
         ctx.fillStyle = inkColor;
-        drawFittedText(ctx, `Ref / Subject: ${meta.letterheadTitle}`, 32, topOffset + 14, width - 64, 'left', 10.5, fontFamily);
+        drawFittedText(ctx, meta.letterheadTitle, 32, topOffset + 14, width - 64, 'left', 10.5, fontFamily);
         topOffset += 28;
+      }
+
+      if (docObj.doc_type === 'PROPERTY / LAND') {
+        const deedLines = [
+          ['Buyer / Mai Saye:', docObj.cust_name || '-'],
+          ['Seller / Na Sayarwa:', meta.deedSeller || sellerName || '-'],
+          ['Property / Da Ke:', meta.deedPropertyDesc || '-'],
+          ['Location / Wuri:', meta.deedLocation || '-'],
+          ['Amount / Kudi:', fmt(docObj.grand_total)],
+          ['Buyer Witnesses:', meta.deedBuyerWitnesses || '-'],
+          ['Seller Witnesses:', meta.deedSellerWitnesses || '-'],
+          ['District / Ward Head:', meta.deedTraditionalHead || '-']
+        ];
+
+        let dy = topOffset;
+        deedLines.forEach(([k, v]) => {
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.strokeRect(24, dy, width - 48, 26);
+          ctx.fillStyle = '#475569';
+          drawFittedText(ctx, k, 32, dy + 17, 175, 'left', 10.5, fontFamily);
+          ctx.fillStyle = inkColor;
+          drawFittedText(ctx, v, 215, dy + 17, 370, 'left', 10.5, fontFamily);
+          dy += 26;
+        });
+
+        dy += 18;
+        ctx.fillStyle = '#64748b';
+        if (meta.note) drawFittedText(ctx, meta.note, 28, dy, 340, 'left', 11, fontFamily);
+        ctx.fillStyle = '#065f46';
+        ctx.font = `800 11px ${fontFamily}`;
+        ctx.fillText('QuickReceipt', 28, dy + 18);
+
+        if (buyerSig) {
+          await new Promise(resolve => {
+            const img = new Image();
+            img.onload = () => {
+              ctx.drawImage(img, width - 305, dy - 14, 115, 34);
+              ctx.textAlign = 'center';
+              ctx.fillStyle = '#475569';
+              ctx.font = `700 10px ${fontFamily}`;
+              ctx.fillText('Client Signed', width - 247, dy + 34);
+              resolve();
+            };
+            img.onerror = resolve;
+            img.src = buyerSig;
+          });
+        }
+
+        if (sigData) {
+          await new Promise(resolve => {
+            const img = new Image();
+            img.onload = () => {
+              ctx.drawImage(img, width - 155, dy - 14, 120, 34);
+              ctx.textAlign = 'right';
+              ctx.fillStyle = '#475569';
+              ctx.font = `700 10px ${fontFamily}`;
+              ctx.fillText(sellerName ? `Signed: ${sellerName}` : 'Signed', width - 28, dy + 34);
+              resolve();
+            };
+            img.onerror = resolve;
+            img.src = sigData;
+          });
+        }
+
+        return new Promise(resolve => c.toBlob(resolve, 'image/png', 0.85));
       }
 
       const paidVal = meta.amountPaid ?? docObj.grand_total;
@@ -2768,13 +3088,17 @@
         `${bizName} - ${docObj.doc_type || 'RECEIPT'} #${docObj.doc_number || ''}`,
         `Date: ${docObj.doc_date || ''}`
       ];
-      if (meta.letterheadTitle) lines.push(`Ref/Subject: ${meta.letterheadTitle}`);
+      if (meta.letterheadTitle) lines.push(`Title: ${meta.letterheadTitle}`);
       lines.push(
-        `Customer: ${docObj.cust_name || '-'}`,
-        `Grand Total: ${fmt(docObj.grand_total)}`,
-        `Amount Paid: ${fmt(meta.amountPaid ?? docObj.grand_total)}`,
-        `Balance Due: ${fmt(meta.balanceDue ?? 0)}`
+        `Buyer / Customer: ${docObj.cust_name || '-'}`,
+        `Total / Amount: ${fmt(docObj.grand_total)}`
       );
+      if (docObj.doc_type !== 'PROPERTY / LAND') {
+        lines.push(
+          `Amount Paid: ${fmt(meta.amountPaid ?? docObj.grand_total)}`,
+          `Balance Due: ${fmt(meta.balanceDue ?? 0)}`
+        );
+      }
       return lines.join('\n');
     }
 
@@ -2815,94 +3139,126 @@
       const meta = parseStoredNotes(doc.notes);
       const parsedItems = JSON.parse(doc.items_json || '[]');
       const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fontStyle = `font-family:${meta.fontFamily || 'inherit'};font-size:${meta.fontSize || '14px'};color:${meta.textColor || '#0f172a'};`;
 
-      const paidVal = meta.amountPaid ?? doc.grand_total;
-      const dueVal = meta.balanceDue ?? 0;
-      const statusBadge = getStatusBadgeLabel(doc.doc_type || 'RECEIPT', Number(doc.grand_total || 0), Number(paidVal), Number(dueVal));
-      const fontStyle = `font-family:${meta.fontFamily || 'inherit'};font-size:${meta.fontSize || '13px'};color:${meta.textColor || '#0f172a'};`;
-
-      const rowsHtml = parsedItems.map((it, i) => {
-        const q = Number(it.qty || 0);
-        const p = Number(it.price || 0);
-        return `
-          <tr>
-            <td>${i + 1}</td>
-            <td>${it.desc || '-'}</td>
-            <td class="num">${q.toLocaleString()}</td>
-            <td class="num">${fmt(p)}</td>
-            <td class="num">${fmt(q * p)}</td>
-          </tr>
+      let innerHtml = '';
+      if (doc.doc_type === 'PROPERTY / LAND') {
+        innerHtml = `
+          <div class="deed-center-header">
+            <div class="deed-authority-title">${bizName}</div>
+            <div style="font-size:11px;color:var(--muted);">${[bizContact, bizAddress].filter(Boolean).join(' • ')}</div>
+            <div class="deed-sub-meta">
+              <span><strong>Receipt NO:</strong> ${doc.doc_number || ''}</span>
+              <span><strong>Date:</strong> ${doc.doc_date || ''}</span>
+            </div>
+          </div>
+          <div class="deed-heading-bar">${meta.letterheadTitle || 'TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI'}</div>
+          <table class="deed-lines-table">
+            <tbody>
+              <tr><td style="width:36%;"><strong>NI ALH/MAL (Mai Saye):</strong></td><td>${doc.cust_name || '-'}</td></tr>
+              <tr><td><strong>NA SAYARWA:</strong></td><td>${meta.deedSeller || sellerName || '-'}</td></tr>
+              <tr><td><strong>DA KE:</strong></td><td>${meta.deedPropertyDesc || '-'}</td></tr>
+              <tr><td><strong>WURI / UNGUWA:</strong></td><td>${meta.deedLocation || '-'}</td></tr>
+              <tr><td><strong>A KAN KUDI:</strong></td><td style="font-weight:900;">${fmt(doc.grand_total)}</td></tr>
+            </tbody>
+          </table>
+          <div class="deed-witness-grid">
+            <div class="deed-witness-card"><div style="font-weight:800;margin-bottom:4px;">SHAIDUN MAI SAYE</div><div>${meta.deedBuyerWitnesses || '-'}</div></div>
+            <div class="deed-witness-card"><div style="font-weight:800;margin-bottom:4px;">SHAIDUN MAI SAYARWA</div><div>${meta.deedSellerWitnesses || '-'}</div></div>
+          </div>
+          <div style="margin-top:8px;font-size:11px;"><strong>MAI UNGUWA / JAURO / DAGACI / HAKIMI:</strong> ${meta.deedTraditionalHead || '-'}</div>
+          <div class="deed-footer-note">${meta.note || bizAddress || 'DISTRICT / LOCAL AUTHORITY OFFICE'}</div>
         `;
-      }).join('');
+      } else {
+        const paidVal = meta.amountPaid ?? doc.grand_total;
+        const dueVal = meta.balanceDue ?? 0;
+        const statusBadge = getStatusBadgeLabel(doc.doc_type || 'RECEIPT', Number(doc.grand_total || 0), Number(paidVal), Number(dueVal));
+        const rowsHtml = parsedItems.map((it, i) => {
+          const q = Number(it.qty || 0);
+          const p = Number(it.price || 0);
+          return `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${it.desc || '-'}</td>
+              <td class="num">${q.toLocaleString()}</td>
+              <td class="num">${fmt(p)}</td>
+              <td class="num">${fmt(q * p)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        innerHtml = `
+          ${meta.letterheadTitle ? `<div class="letterhead-banner"><strong>Subject / Ref:</strong> ${meta.letterheadTitle}</div>` : ''}
+          <div class="receipt-top">
+            <div class="biz-brand">
+              <div>
+                <h2>${bizName}</h2>
+                <p>${bizAddress}</p>
+                <p>${bizContact}</p>
+              </div>
+            </div>
+            <div class="doc-meta-right">
+              <span class="doc-pill">${doc.doc_type || 'RECEIPT'}</span>
+              <p><strong>#:</strong> ${doc.doc_number || ''}</p>
+              <p><strong>Date:</strong> ${doc.doc_date || ''}</p>
+            </div>
+          </div>
+
+          <div class="amount-hero">
+            <div class="big-amt">${fmt(doc.grand_total)}</div>
+            <div class="status-tag">${statusBadge}</div>
+          </div>
+
+          <div class="parties-grid">
+            <div class="party-cell">
+              <div class="lbl">Customer / Second Party</div>
+              <div class="val">${doc.cust_name || '-'}</div>
+              <div style="color: var(--muted);">${doc.cust_contact || ''}</div>
+            </div>
+            <div class="party-cell" style="text-align: right;">
+              <div class="lbl">Issued By</div>
+              <div class="val">${sellerName || '-'}</div>
+              <div style="color: var(--muted);">${bizName}</div>
+            </div>
+          </div>
+
+          <div class="receipt-table-wrap">
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th style="width: 8%;">#</th>
+                  <th style="width: 28%;">Item</th>
+                  <th class="num" style="width: 17%;">Qty</th>
+                  <th class="num" style="width: 22%;">Unit Price</th>
+                  <th class="num" style="width: 25%;">Total</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+
+          <table class="summary-cells">
+            <tbody>
+              <tr><td>Subtotal</td><td class="val-col">${fmt(meta.subtotal ?? doc.grand_total)}</td></tr>
+              <tr><td>Discount (${meta.discountPct ?? 0}%)</td><td class="val-col">- ${fmt(meta.discountAmt ?? 0)}</td></tr>
+              <tr><td>Tax / VAT (${meta.taxPct ?? 0}%)</td><td class="val-col">+ ${fmt(meta.taxAmt ?? 0)}</td></tr>
+              <tr class="grand-row"><td>Grand Total</td><td class="val-col">${fmt(doc.grand_total)}</td></tr>
+              <tr><td>Amount Paid</td><td class="val-col">${fmt(paidVal)}</td></tr>
+              <tr class="due-row"><td>Balance Due</td><td class="val-col">${fmt(dueVal)}</td></tr>
+            </tbody>
+          </table>
+        `;
+      }
 
       document.getElementById('historyModalReceiptContainer').innerHTML = `
         <div class="receipt-paper">
           <div class="receipt-top-ribbon"></div>
           <div class="receipt-watermark" id="modalWatermark"></div>
           <div class="receipt-content" style="${fontStyle}">
-            ${meta.letterheadTitle ? `<div class="letterhead-banner"><strong>Ref / Subject:</strong> ${meta.letterheadTitle}</div>` : ''}
-            <div class="receipt-top">
-              <div class="biz-brand">
-                <div>
-                  <h2>${bizName}</h2>
-                  <p>${bizAddress}</p>
-                  <p>${bizContact}</p>
-                </div>
-              </div>
-              <div class="doc-meta-right">
-                <span class="doc-pill">${doc.doc_type || 'RECEIPT'}</span>
-                <p><strong>#:</strong> ${doc.doc_number || ''}</p>
-                <p><strong>Date:</strong> ${doc.doc_date || ''}</p>
-              </div>
-            </div>
-
-            <div class="amount-hero">
-              <div class="big-amt">${fmt(doc.grand_total)}</div>
-              <div class="status-tag">${statusBadge}</div>
-            </div>
-
-            <div class="parties-grid">
-              <div class="party-cell">
-                <div class="lbl">Customer / Second Party</div>
-                <div class="val">${doc.cust_name || '-'}</div>
-                <div style="color: var(--muted);">${doc.cust_contact || ''}</div>
-              </div>
-              <div class="party-cell" style="text-align: right;">
-                <div class="lbl">Issued By</div>
-                <div class="val">${sellerName || '-'}</div>
-                <div style="color: var(--muted);">${bizName}</div>
-              </div>
-            </div>
-
-            <div class="receipt-table-wrap">
-              <table class="receipt-table">
-                <thead>
-                  <tr>
-                    <th style="width: 8%;">#</th>
-                    <th style="width: 28%;">Item</th>
-                    <th class="num" style="width: 17%;">Qty</th>
-                    <th class="num" style="width: 22%;">Unit Price</th>
-                    <th class="num" style="width: 25%;">Total</th>
-                  </tr>
-                </thead>
-                <tbody>${rowsHtml}</tbody>
-              </table>
-            </div>
-
-            <table class="summary-cells">
-              <tbody>
-                <tr><td>Subtotal</td><td class="val-col">${fmt(meta.subtotal ?? doc.grand_total)}</td></tr>
-                <tr><td>Discount (${meta.discountPct ?? 0}%)</td><td class="val-col">- ${fmt(meta.discountAmt ?? 0)}</td></tr>
-                <tr><td>Tax / VAT (${meta.taxPct ?? 0}%)</td><td class="val-col">+ ${fmt(meta.taxAmt ?? 0)}</td></tr>
-                <tr class="grand-row"><td>Grand Total</td><td class="val-col">${fmt(doc.grand_total)}</td></tr>
-                <tr><td>Amount Paid</td><td class="val-col">${fmt(paidVal)}</td></tr>
-                <tr class="due-row"><td>Balance Due</td><td class="val-col">${fmt(dueVal)}</td></tr>
-              </tbody>
-            </table>
-
+            ${innerHtml}
             <div class="sig-display-row">
               <div>
-                ${meta.note ? `<div>${meta.note}</div>` : ''}
+                ${meta.note && doc.doc_type !== 'PROPERTY / LAND' ? `<div>${meta.note}</div>` : ''}
                 <div style="margin-top: 3px; font-weight: 700;" class="notranslate">QuickReceipt</div>
               </div>
               <div style="display:flex; gap:14px; align-items:flex-end;">
