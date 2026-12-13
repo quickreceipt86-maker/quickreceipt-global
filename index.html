@@ -211,8 +211,28 @@
       color: var(--primary-dark);
     }
 
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 4px 0;
+    }
+
+    .reset-box {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      display: none;
+    }
+
     .app-container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 12px auto 28px auto;
       padding: 0 12px;
       display: none;
@@ -220,6 +240,7 @@
 
     .top-nav-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -289,7 +310,7 @@
       color: #334155;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       min-width: 0;
       padding: 7px 9px;
@@ -302,9 +323,41 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
       background: #fff;
+    }
+
+    .studio-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      background: #f0fdf4;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .studio-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 7px;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #94a3b8;
+      cursor: pointer;
     }
 
     .logo-picker-card {
@@ -332,17 +385,6 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .logo-chip-btn:hover {
-      background: #ecfdf5;
-      border-color: var(--primary);
-      color: var(--primary-dark);
-    }
-
-    .logo-chip-btn:active {
-      transform: scale(0.94);
     }
 
     .logo-preview-thumb {
@@ -408,17 +450,29 @@
       margin-top: 10px;
     }
 
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .sig-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .sig-box {
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       padding: 8px;
       background: #f8fafc;
-      margin-top: 10px;
     }
 
     canvas.sig-pad {
       width: 100%;
-      height: 76px;
+      height: 70px;
       background: #fff;
       border: 1px dashed #94a3b8;
       border-radius: 7px;
@@ -438,12 +492,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, opacity 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1.5px);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+      transition: transform 0.16s ease, box-shadow 0.18s ease, opacity 0.15s ease;
     }
 
     .btn:active {
@@ -453,8 +502,6 @@
     .btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
     }
 
     .btn-add {
@@ -577,6 +624,11 @@
       box-shadow: 0 8px 20px rgba(6, 78, 59, 0.08);
     }
 
+    .receipt-paper.letterhead-mode {
+      border: 2px solid #065f46;
+      border-radius: 6px;
+    }
+
     .receipt-top-ribbon {
       position: absolute;
       top: 0;
@@ -584,15 +636,6 @@
       right: 0;
       height: 5px;
       background: linear-gradient(90deg, #059669, #10b981, #f59e0b);
-    }
-
-    .receipt-corner-accent {
-      position: absolute;
-      top: 5px;
-      right: 0;
-      width: 64px;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, rgba(217, 119, 6, 0.45));
     }
 
     .receipt-watermark {
@@ -618,6 +661,16 @@
       z-index: 1;
     }
 
+    .letterhead-banner {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
+
     .receipt-top {
       display: flex;
       justify-content: space-between;
@@ -636,8 +689,8 @@
     }
 
     .receipt-logo {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       object-fit: contain;
       border-radius: 7px;
       border: 1px solid #d1fae5;
@@ -826,16 +879,12 @@
       display: none;
     }
 
-    .history-section {
+    .secondary-section {
       display: none;
     }
 
     .search-row {
       margin-bottom: 10px;
-    }
-
-    .search-bar {
-      width: 100%;
     }
 
     .history-list {
@@ -851,11 +900,6 @@
       padding: 11px;
       font-size: 12px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .history-card:active {
-      transform: scale(0.98);
     }
 
     .history-card:hover {
@@ -876,19 +920,48 @@
 
     .modal {
       background: #fff;
-      max-width: 400px;
+      max-width: 420px;
       width: 100%;
       border-radius: 14px;
       padding: 18px;
     }
 
-    .plan-box {
-      background: #f0fdf4;
-      border: 1px solid #86efac;
+    .plan-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .plan-card {
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       padding: 10px;
-      margin-bottom: 12px;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+
+    .plan-card.selected {
+      border-color: var(--primary);
+      background: #ecfdf5;
+    }
+
+    .plan-card .p-title {
+      font-weight: 800;
       font-size: 12px;
+    }
+
+    .plan-card .p-price {
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--primary-dark);
+      margin-top: 3px;
+    }
+
+    .plan-card .p-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .view-modal-card {
@@ -903,7 +976,7 @@
 
     @media print {
       body { background: #fff; }
-      header, .top-nav-tabs, .editor-panel, .history-section, .no-print { display: none !important; }
+      header, .top-nav-tabs, .editor-panel, .secondary-section, .no-print { display: none !important; }
       .app-container, .workspace-grid { display: block; margin: 0; padding: 0; }
       .preview-panel, .receipt-paper { border: none; box-shadow: none; padding: 0; }
     }
@@ -963,8 +1036,8 @@
             </select>
           </div>
           <div class="form-group full">
-            <label>Business / Shop Name</label>
-            <input type="text" id="regBizName" placeholder="Business or shop name" />
+            <label>Business / Property / School Name</label>
+            <input type="text" id="regBizName" placeholder="Shop, real estate, farm, or school name" />
           </div>
           <div class="form-group">
             <label>Phone / Email</label>
@@ -975,7 +1048,7 @@
             <input type="text" id="regBizAddress" placeholder="Street, city, country" />
           </div>
           <div class="form-group full">
-            <label>Logo</label>
+            <label>Logo / Stamp</label>
             <div class="logo-picker-card">
               <div class="logo-actions-row">
                 <button type="button" class="logo-chip-btn" onclick="document.getElementById('logoFileInput').click()">📁 Files</button>
@@ -1004,6 +1077,33 @@
           </div>
         </div>
         <button class="btn btn-primary" id="loginBtn" style="width: 100%;" onclick="loginUser()">Login</button>
+        <div style="margin-top: 8px; text-align: right;">
+          <button type="button" class="link-btn" onclick="toggleResetPanel()">Forgot Password? Reset Here</button>
+        </div>
+
+        <div class="reset-box" id="resetPasswordBox">
+          <div style="font-weight: 800; font-size: 12px; margin-bottom: 6px;">Reset Forgotten Password</div>
+          <div class="form-grid" style="margin-bottom: 6px;">
+            <div class="form-group full">
+              <label>Account Email</label>
+              <input type="email" id="resetEmail" placeholder="you@example.com" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" style="width: 100%; margin-bottom: 8px;" onclick="requestResetCode()">Get Reset Code</button>
+          <div id="resetCodeDisplay" style="font-size: 12px; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px;"></div>
+
+          <div class="form-grid" style="margin-bottom: 6px;">
+            <div class="form-group">
+              <label>Reset Code</label>
+              <input type="text" id="resetCodeInput" placeholder="6-digit code" />
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" id="resetNewPassword" placeholder="New password" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" style="width: 100%;" onclick="submitNewPassword()">Set New Password</button>
+        </div>
       </div>
 
       <div id="authToast" class="toast"></div>
@@ -1012,29 +1112,33 @@
 
   <main class="app-container" id="appContainer">
     <div class="top-nav-tabs no-print notranslate">
-      <button class="nav-tab active" id="navCreate" onclick="switchView('create')">Receipt / Invoice</button>
+      <button class="nav-tab active" id="navCreate" onclick="switchView('create')">Document / Receipt</button>
       <button class="nav-tab" id="navHistory" onclick="switchView('history')">History</button>
+      <button class="nav-tab" id="navCustomers" onclick="switchView('customers')">Customers</button>
     </div>
 
     <div class="workspace-grid" id="createView">
       <section class="panel editor-panel">
         <div class="paywall-banner" id="paywallBanner">
-          <strong>Free limit reached.</strong> Upgrade to continue creating receipts & invoices.
+          <strong>Free limit reached.</strong> Upgrade to Monthly or Yearly to continue creating documents.
           <div style="margin-top: 6px;">
-            <button class="btn btn-pay" onclick="openPaymentModal()">Upgrade to Unlimited</button>
+            <button class="btn btn-pay" onclick="openPaymentModal()">Upgrade Plan</button>
           </div>
         </div>
 
         <div class="form-grid">
           <div class="form-group">
-            <label>Type</label>
+            <label>Document Type</label>
             <select id="docType" onchange="updatePreview()">
               <option value="RECEIPT">Receipt</option>
               <option value="INVOICE">Invoice</option>
+              <option value="LETTERHEAD">Official Letterhead</option>
+              <option value="PROPERTY / LAND">Property / Land / Farm</option>
+              <option value="SCHOOL SLIP">School / Admission Slip</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Number</label>
+            <label>Number / Ref</label>
             <input type="text" id="docNumber" oninput="updatePreview()" />
           </div>
           <div class="form-group">
@@ -1042,22 +1146,65 @@
             <input type="date" id="docDate" oninput="updatePreview()" />
           </div>
           <div class="form-group">
-            <label>Customer Name</label>
-            <input type="text" id="custName" placeholder="Customer name" oninput="updatePreview()" />
+            <label>Saved Customer (Quick Fill)</label>
+            <select id="savedCustomerSelect" onchange="applySavedCustomer()">
+              <option value="">-- Select saved customer --</option>
+            </select>
           </div>
-          <div class="form-group full">
-            <label>Customer Phone / Email</label>
-            <input type="text" id="custContact" placeholder="Phone or email" oninput="updatePreview()" />
+          <div class="form-group">
+            <label>Customer / Buyer / Student</label>
+            <input type="text" id="custName" placeholder="Name" oninput="updatePreview()" />
+          </div>
+          <div class="form-group">
+            <label>Phone / Email / ID</label>
+            <input type="text" id="custContact" placeholder="Phone, email, or plot/student ID" oninput="updatePreview()" />
+          </div>
+          <div class="form-group full" id="letterheadSubjectGroup">
+            <label>Letterhead Title / Plot / Property / Farm / Subject</label>
+            <input type="text" id="letterheadTitle" placeholder="e.g. Plot 14 Layout / Farmland Allocation / Termly Receipt" oninput="updatePreview()" />
           </div>
         </div>
 
-        <label>Items (Row & Column)</label>
+        <div class="studio-box">
+          <div class="studio-title">Text & Design Studio (Font, Size, Color)</div>
+          <div class="form-grid" style="margin-bottom: 6px;">
+            <div class="form-group">
+              <label>Font Family</label>
+              <select id="fontFamilySelect" onchange="applyStyleChanges()">
+                <option value="'Segoe UI', Roboto, Arial, sans-serif">Modern Sans (Segoe / Word)</option>
+                <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                <option value="Georgia, serif">Georgia Classic</option>
+                <option value="'Trebuchet MS', sans-serif">Trebuchet (Corel Style)</option>
+                <option value="'Courier New', monospace">Courier Mono</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Font Size</label>
+              <select id="fontSizeSelect" onchange="applyStyleChanges()">
+                <option value="12px">Compact (12px)</option>
+                <option value="13px" selected>Standard (13px)</option>
+                <option value="15px">Large (15px)</option>
+              </select>
+            </div>
+          </div>
+          <div class="color-row">
+            <label style="margin-right: 4px;">Text Color:</label>
+            <span class="color-swatch" style="background:#0f172a;" onclick="setTextColor('#0f172a')"></span>
+            <span class="color-swatch" style="background:#065f46;" onclick="setTextColor('#065f46')"></span>
+            <span class="color-swatch" style="background:#1e3a8a;" onclick="setTextColor('#1e3a8a')"></span>
+            <span class="color-swatch" style="background:#7c2d12;" onclick="setTextColor('#7c2d12')"></span>
+            <span class="color-swatch" style="background:#581c87;" onclick="setTextColor('#581c87')"></span>
+            <input type="color" id="textColorPicker" value="#0f172a" style="width: 38px; height: 24px; padding: 1px;" onchange="applyStyleChanges()" />
+          </div>
+        </div>
+
+        <label>Items / Plot / Fee Lines (Row & Column)</label>
         <div class="cells-table-wrap">
           <table class="input-cells-grid">
             <thead>
               <tr>
                 <th>#</th>
-                <th>Item</th>
+                <th>Item / Description</th>
                 <th>Qty</th>
                 <th>Unit Price</th>
                 <th class="notranslate">Action</th>
@@ -1083,7 +1230,7 @@
               <select id="paymentMode" onchange="handlePaymentModeChange()">
                 <option value="FULL">Full Payment</option>
                 <option value="HALF">Half Payment (50%)</option>
-                <option value="CREDIT">Credit / Debt (0%)</option>
+                <option value="CREDIT">Credit / Installment (0%)</option>
                 <option value="CUSTOM">Custom Amount</option>
               </select>
             </div>
@@ -1095,14 +1242,21 @@
         </div>
 
         <div class="form-group full" style="margin-top: 10px;">
-          <label>Note</label>
-          <input type="text" id="notes" placeholder="Optional note" oninput="updatePreview()" />
+          <label>Terms / Agreement / Note</label>
+          <input type="text" id="notes" placeholder="Terms, plot boundaries, remarks, or note" oninput="updatePreview()" />
         </div>
 
-        <div class="sig-box">
-          <label>Signature</label>
-          <canvas id="sigCanvas" class="sig-pad"></canvas>
-          <button type="button" class="btn btn-clear" onclick="clearSignature()">Clear</button>
+        <div class="sig-grid">
+          <div class="sig-box">
+            <label>Issuer / Seller Signature</label>
+            <canvas id="sigCanvas" class="sig-pad"></canvas>
+            <button type="button" class="btn btn-clear" onclick="clearSignature()">Clear</button>
+          </div>
+          <div class="sig-box">
+            <label>Buyer / Customer Signature</label>
+            <canvas id="buyerSigCanvas" class="sig-pad"></canvas>
+            <button type="button" class="btn btn-clear" onclick="clearBuyerSignature()">Clear</button>
+          </div>
         </div>
 
         <div class="actions-bar notranslate">
@@ -1118,10 +1272,13 @@
       <section class="panel preview-panel">
         <div class="receipt-paper" id="receiptPaper">
           <div class="receipt-top-ribbon"></div>
-          <div class="receipt-corner-accent"></div>
           <div class="receipt-watermark" id="receiptWatermark"></div>
 
-          <div class="receipt-content">
+          <div class="receipt-content" id="receiptStyledArea">
+            <div class="letterhead-banner" id="prevLetterheadBanner" style="display: none;">
+              <strong>Subject / Ref:</strong> <span id="prevLetterheadTitle"></span>
+            </div>
+
             <div class="receipt-top">
               <div class="biz-brand">
                 <img id="prevLogo" class="receipt-logo" alt="Logo" crossorigin="anonymous" />
@@ -1145,7 +1302,7 @@
 
             <div class="parties-grid">
               <div class="party-cell">
-                <div class="lbl">Customer</div>
+                <div class="lbl">Customer / Second Party</div>
                 <div class="val" id="prevCustName">-</div>
                 <div id="prevCustContact" style="color: var(--muted);"></div>
               </div>
@@ -1205,9 +1362,15 @@
                 <div id="prevNotes"></div>
                 <div style="margin-top: 3px; font-weight: 700;" class="notranslate">QuickReceipt</div>
               </div>
-              <div style="text-align: right;">
-                <img id="prevSigImg" class="sig-img" alt="Signature" />
-                <div id="prevSigCaption"></div>
+              <div style="display:flex; gap:14px; align-items:flex-end;">
+                <div style="text-align: center;">
+                  <img id="prevBuyerSigImg" class="sig-img" alt="Buyer Signature" />
+                  <div id="prevBuyerSigCaption"></div>
+                </div>
+                <div style="text-align: right;">
+                  <img id="prevSigImg" class="sig-img" alt="Issuer Signature" />
+                  <div id="prevSigCaption"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -1215,11 +1378,31 @@
       </section>
     </div>
 
-    <section class="panel history-section" id="historyView">
+    <section class="panel secondary-section" id="historyView">
       <div class="search-row">
-        <input type="text" class="search-bar" id="historySearch" placeholder="Search customer, phone, number, or date..." oninput="renderHistoryList()" />
+        <input type="text" id="historySearch" placeholder="Search customer, phone, number, type, or date..." oninput="renderHistoryList()" />
       </div>
       <div class="history-list" id="historyList"></div>
+    </section>
+
+    <section class="panel secondary-section" id="customersView">
+      <h3 style="margin-bottom: 8px; font-size: 14px;">Save Customer / Buyer / Student</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="newCustName" placeholder="Full name" />
+        </div>
+        <div class="form-group">
+          <label>Phone / Email / ID</label>
+          <input type="text" id="newCustContact" placeholder="Phone or email" />
+        </div>
+        <div class="form-group full">
+          <label>Address</label>
+          <input type="text" id="newCustAddress" placeholder="Address" />
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="saveCustomer()">Add Customer</button>
+      <div id="customersList" style="margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px;"></div>
     </section>
   </main>
 
@@ -1231,7 +1414,7 @@
         <button type="button" class="btn btn-facebook" onclick="sendHistoryDocVia('facebook')">Facebook</button>
         <button type="button" class="btn btn-share" onclick="shareHistoryDocImage()">Share</button>
         <button type="button" class="btn btn-copy" onclick="copyHistoryDocSummary()">Copy</button>
-        <button type="button" class="btn btn-primary" onclick="printHistoryDoc()">Print / PDF</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print / PDF</button>
         <button type="button" class="btn btn-secondary" onclick="closeHistoryModal()">Close</button>
       </div>
     </div>
@@ -1239,20 +1422,33 @@
 
   <div class="modal-backdrop" id="paymentModal">
     <div class="modal">
-      <h3 style="margin-bottom: 6px; font-size: 16px;">Unlock QuickReceipt Unlimited</h3>
+      <h3 style="margin-bottom: 6px; font-size: 16px;">QuickReceipt Global Unlimited</h3>
       <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
-        Create unlimited branded receipts & invoices with watermark, payment status, and instant sharing.
+        Choose a Monthly or Yearly plan. Global cards, bank transfers, and mobile money supported via Flutterwave.
       </p>
-      <div class="plan-box">
-        <div><strong>Business Unlimited Pass</strong></div>
-        <div style="color: var(--primary-dark); font-weight: 800; margin-top: 2px;">Unlimited Receipts & Invoices • Full History</div>
+
+      <div class="plan-options">
+        <div class="plan-card selected" id="planCardMonthly" onclick="selectPlan('monthly')">
+          <div class="p-title">Monthly</div>
+          <div class="p-price">₦2,500</div>
+          <div class="p-sub">30 days • Unlimited</div>
+        </div>
+        <div class="plan-card" id="planCardYearly" onclick="selectPlan('yearly')">
+          <div class="p-title">Yearly</div>
+          <div class="p-price">₦25,000</div>
+          <div class="p-sub">365 days • Best value</div>
+        </div>
       </div>
+
       <div style="display: flex; gap: 8px;">
-        <button class="btn btn-pay" style="flex: 1;" onclick="confirmPayment()">Confirm Payment</button>
+        <button class="btn btn-pay" id="payNowBtn" style="flex: 1;" onclick="startFlutterwavePayment()">Pay with Flutterwave</button>
         <button class="btn btn-secondary" onclick="closePaymentModal()">Close</button>
       </div>
+      <div id="paymentToast" class="toast"></div>
     </div>
   </div>
+
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
 
   <script type="text/javascript">
     function googleTranslateElementInit() {
@@ -1279,6 +1475,14 @@
     let currentUser = null;
     let docsUsed = 0;
     let freeLimit = 5;
+    let selectedPlan = 'monthly';
+    let billingConfig = {
+      public_key: '',
+      plans: {
+        monthly: { id: 'monthly', label: 'Monthly Unlimited', amount: 2500, currency: 'NGN', days: 30 },
+        yearly: { id: 'yearly', label: 'Yearly Unlimited', amount: 25000, currency: 'NGN', days: 365 }
+      }
+    };
     let uploadedLogoData = '';
     let items = [{ desc: '', qty: '', price: '' }];
     let calcSummary = {
@@ -1292,8 +1496,77 @@
       balanceDue: 0
     };
     let historyCache = [];
+    let customersCache = [];
     let selectedHistoryDoc = null;
-    let drawing = false;
+    let activePad = null;
+
+    function toggleResetPanel() {
+      const box = document.getElementById('resetPasswordBox');
+      box.style.display = box.style.display === 'none' || !box.style.display ? 'block' : 'none';
+      const loginEmail = document.getElementById('loginEmail').value.trim();
+      if (loginEmail && !document.getElementById('resetEmail').value) {
+        document.getElementById('resetEmail').value = loginEmail;
+      }
+    }
+
+    async function requestResetCode() {
+      const email = document.getElementById('resetEmail').value.trim();
+      if (!email) return showAuthToast('Enter your account email first.', true);
+      const res = await fetch('/api/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      if (!res.ok) return showAuthToast(data.error || 'Could not generate reset code.', true);
+      document.getElementById('resetCodeDisplay').textContent = `Your Reset Code: ${data.reset_code}`;
+      document.getElementById('resetCodeInput').value = data.reset_code;
+      showAuthToast(data.message);
+    }
+
+    async function submitNewPassword() {
+      const email = document.getElementById('resetEmail').value.trim();
+      const code = document.getElementById('resetCodeInput').value.trim();
+      const new_password = document.getElementById('resetNewPassword').value;
+      const res = await fetch('/api/auth/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, code, new_password })
+      });
+      const data = await res.json();
+      if (!res.ok) return showAuthToast(data.error || 'Password reset failed.', true);
+      showAuthToast(data.message);
+      document.getElementById('loginEmail').value = email;
+      document.getElementById('resetPasswordBox').style.display = 'none';
+    }
+
+    async function loadBillingConfig() {
+      try {
+        const res = await fetch('/api/billing/config');
+        if (res.ok) {
+          const data = await res.json();
+          billingConfig = data;
+          if (data.plans && data.plans.monthly) {
+            document.querySelector('#planCardMonthly .p-price').textContent = '₦' + Number(data.plans.monthly.amount).toLocaleString();
+          }
+          if (data.plans && data.plans.yearly) {
+            document.querySelector('#planCardYearly .p-price').textContent = '₦' + Number(data.plans.yearly.amount).toLocaleString();
+          }
+        }
+      } catch {}
+    }
+
+    function selectPlan(planKey) {
+      selectedPlan = planKey;
+      document.getElementById('planCardMonthly').classList.toggle('selected', planKey === 'monthly');
+      document.getElementById('planCardYearly').classList.toggle('selected', planKey === 'yearly');
+    }
+
+    function showPaymentToast(msg, isError = false) {
+      const el = document.getElementById('paymentToast');
+      el.textContent = msg;
+      el.className = 'toast ' + (isError ? 'error' : 'success');
+    }
 
     function toggleLogoUrlInput() {
       const el = document.getElementById('logoUrlInput');
@@ -1379,16 +1652,16 @@
       updatePreview();
     }
 
-    function initSignaturePad() {
-      const canvas = document.getElementById('sigCanvas');
+    function setupSinglePad(canvasId) {
+      const canvas = document.getElementById(canvasId);
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
 
       function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
         const saved = canvas.toDataURL();
-        canvas.width = rect.width || 280;
-        canvas.height = rect.height || 76;
+        canvas.width = rect.width || 220;
+        canvas.height = rect.height || 70;
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 2;
         ctx.lineCap = 'round';
@@ -1409,54 +1682,104 @@
         return { x: clientX - rect.left, y: clientY - rect.top };
       }
 
-      function start(e) {
+      canvas.addEventListener('mousedown', (e) => {
         e.preventDefault();
-        drawing = true;
+        activePad = { canvasId, ctx };
         const p = getPos(e);
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
-      }
+      });
 
-      function move(e) {
-        if (!drawing) return;
+      canvas.addEventListener('mousemove', (e) => {
+        if (!activePad || activePad.canvasId !== canvasId) return;
         e.preventDefault();
         const p = getPos(e);
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
         updatePreview();
-      }
+      });
 
-      function end() {
-        if (!drawing) return;
-        drawing = false;
+      canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        activePad = { canvasId, ctx };
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }, { passive: false });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (!activePad || activePad.canvasId !== canvasId) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
         updatePreview();
-      }
-
-      canvas.addEventListener('mousedown', start);
-      canvas.addEventListener('mousemove', move);
-      window.addEventListener('mouseup', end);
-      canvas.addEventListener('touchstart', start, { passive: false });
-      canvas.addEventListener('touchmove', move, { passive: false });
-      window.addEventListener('touchend', end);
+      }, { passive: false });
     }
 
-    function clearSignature() {
-      const canvas = document.getElementById('sigCanvas');
+    function initSignaturePad() {
+      setupSinglePad('sigCanvas');
+      setupSinglePad('buyerSigCanvas');
+      window.addEventListener('mouseup', () => { activePad = null; });
+      window.addEventListener('touchend', () => { activePad = null; });
+    }
+
+    function clearPad(canvasId) {
+      const canvas = document.getElementById(canvasId);
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
       updatePreview();
     }
 
-    function getSignatureData() {
-      const canvas = document.getElementById('sigCanvas');
+    function clearSignature() { clearPad('sigCanvas'); }
+    function clearBuyerSignature() { clearPad('buyerSigCanvas'); }
+
+    function readPadData(canvasId) {
+      const canvas = document.getElementById(canvasId);
       if (!canvas) return '';
-      const ctx = canvas.getContext('2d');
-      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
       for (let i = 3; i < pixels.length; i += 4) {
         if (pixels[i] > 0) return canvas.toDataURL('image/png');
       }
       return '';
+    }
+
+    function getSignatureData() { return readPadData('sigCanvas'); }
+    function getBuyerSignatureData() { return readPadData('buyerSigCanvas'); }
+
+    function setTextColor(hex) {
+      document.getElementById('textColorPicker').value = hex;
+      applyStyleChanges();
+    }
+
+    async function applyStyleChanges() {
+      const font_family = document.getElementById('fontFamilySelect').value;
+      const font_size = document.getElementById('fontSizeSelect').value;
+      const text_color = document.getElementById('textColorPicker').value;
+
+      const area = document.getElementById('receiptStyledArea');
+      if (area) {
+        area.style.fontFamily = font_family;
+        area.style.fontSize = font_size;
+        area.style.color = text_color;
+      }
+
+      if (currentUser) {
+        currentUser.font_family = font_family;
+        currentUser.font_size = font_size;
+        currentUser.text_color = text_color;
+        if (authToken) {
+          fetch('/api/profile/style', {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${authToken}`
+            },
+            body: JSON.stringify({ font_family, font_size, text_color })
+          }).catch(() => {});
+        }
+      }
+      updatePreview();
     }
 
     function switchAuthTab(tab) {
@@ -1543,15 +1866,28 @@
       docsUsed = data.docs_used;
       freeLimit = data.free_limit;
 
+      if (currentUser.font_family) {
+        document.getElementById('fontFamilySelect').value = currentUser.font_family;
+      }
+      if (currentUser.font_size) {
+        document.getElementById('fontSizeSelect').value = currentUser.font_size;
+      }
+      if (currentUser.text_color) {
+        document.getElementById('textColorPicker').value = currentUser.text_color;
+      }
+
       document.getElementById('authWrapper').style.display = 'none';
       document.getElementById('appContainer').style.display = 'block';
       document.getElementById('logoutBtn').style.display = 'inline-block';
       document.getElementById('quotaPill').style.display = 'inline-block';
 
+      loadBillingConfig();
       initSignaturePad();
       prepareNewDocument();
+      applyStyleChanges();
       updateQuotaUI();
       loadHistory();
+      loadCustomers();
     }
 
     function logout() {
@@ -1569,8 +1905,11 @@
       const paywall = document.getElementById('paywallBanner');
       const saveBtn = document.getElementById('saveBtn');
 
-      if (currentUser && currentUser.is_paid === 1) {
-        pill.textContent = 'Unlimited';
+      const hasSub = Boolean(currentUser && (currentUser.has_active_sub || currentUser.is_paid === 1));
+
+      if (hasSub) {
+        const planLbl = currentUser.plan_type === 'yearly' ? 'Yearly Pro' : 'Monthly Pro';
+        pill.textContent = planLbl;
         paywall.style.display = 'none';
         saveBtn.disabled = false;
       } else {
@@ -1587,6 +1926,7 @@
     }
 
     function openPaymentModal() {
+      document.getElementById('paymentToast').className = 'toast';
       document.getElementById('paymentModal').style.display = 'flex';
     }
 
@@ -1594,31 +1934,189 @@
       document.getElementById('paymentModal').style.display = 'none';
     }
 
-    async function confirmPayment() {
-      const res = await fetch('/api/billing/activate', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${authToken}` }
-      });
-      const data = await res.json();
-      if (res.ok) {
-        currentUser.is_paid = 1;
-        closePaymentModal();
-        updateQuotaUI();
-        showAppToast(data.message);
+    function startFlutterwavePayment() {
+      if (!currentUser) return;
+      const publicKey = billingConfig.public_key;
+      if (!publicKey) {
+        return showPaymentToast('Flutterwave public key is missing in Render environment.', true);
       }
+      if (typeof FlutterwaveCheckout !== 'function') {
+        return showPaymentToast('Flutterwave checkout script failed to load.', true);
+      }
+
+      const plan = (billingConfig.plans && billingConfig.plans[selectedPlan]) || {
+        id: selectedPlan,
+        label: selectedPlan === 'yearly' ? 'Yearly Unlimited' : 'Monthly Unlimited',
+        amount: selectedPlan === 'yearly' ? 25000 : 2500,
+        currency: 'NGN'
+      };
+
+      const txRef = `QR-${currentUser.id}-${selectedPlan.toUpperCase()}-${Date.now()}`;
+
+      FlutterwaveCheckout({
+        public_key: publicKey,
+        tx_ref: txRef,
+        amount: plan.amount,
+        currency: plan.currency || 'NGN',
+        payment_options: 'card,banktransfer,ussd,mobilemoneyghana,mobilemoneyuganda,mobilemoneyrwanda,mobilemoneyzambia,mpesa,account',
+        customer: {
+          email: currentUser.email,
+          name: currentUser.full_name || currentUser.biz_name || 'QuickReceipt User',
+          phonenumber: currentUser.biz_contact || ''
+        },
+        meta: {
+          user_id: currentUser.id,
+          plan_type: plan.id
+        },
+        customizations: {
+          title: 'QuickReceipt Global',
+          description: plan.label,
+          logo: currentUser.logo_url || ''
+        },
+        callback: async function(paymentData) {
+          showPaymentToast('Verifying payment with server...');
+          try {
+            const res = await fetch('/api/billing/verify', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${authToken}`
+              },
+              body: JSON.stringify({
+                transaction_id: paymentData.transaction_id,
+                tx_ref: paymentData.tx_ref || txRef,
+                plan_type: plan.id
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              return showPaymentToast(data.error || 'Could not verify payment.', true);
+            }
+            if (data.user) currentUser = data.user;
+            closePaymentModal();
+            updateQuotaUI();
+            showAppToast(data.message || 'Plan activated!');
+          } catch {
+            showPaymentToast('Network error while verifying payment.', true);
+          }
+        },
+        onclose: function() {
+          showPaymentToast('Payment window closed.', true);
+        }
+      });
     }
 
     function switchView(view) {
       document.getElementById('navCreate').classList.toggle('active', view === 'create');
       document.getElementById('navHistory').classList.toggle('active', view === 'history');
+      document.getElementById('navCustomers').classList.toggle('active', view === 'customers');
+
       document.getElementById('createView').style.display = view === 'create' ? 'grid' : 'none';
       document.getElementById('historyView').style.display = view === 'history' ? 'block' : 'none';
+      document.getElementById('customersView').style.display = view === 'customers' ? 'block' : 'none';
+
       if (view === 'history') renderHistoryList();
+      if (view === 'customers') renderCustomersList();
+    }
+
+    async function loadCustomers() {
+      const res = await fetch('/api/customers', {
+        headers: { Authorization: `Bearer ${authToken}` }
+      });
+      if (!res.ok) return;
+      customersCache = await res.json();
+      populateCustomerDropdown();
+      renderCustomersList();
+    }
+
+    function populateCustomerDropdown() {
+      const sel = document.getElementById('savedCustomerSelect');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">-- Select saved customer --</option>';
+      customersCache.forEach((c, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `${c.name}${c.contact ? ' (' + c.contact + ')' : ''}`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function applySavedCustomer() {
+      const idx = document.getElementById('savedCustomerSelect').value;
+      if (idx === '') return;
+      const c = customersCache[Number(idx)];
+      if (!c) return;
+      document.getElementById('custName').value = c.name || '';
+      document.getElementById('custContact').value = c.contact || '';
+      if (c.address && !document.getElementById('letterheadTitle').value) {
+        document.getElementById('letterheadTitle').value = c.address;
+      }
+      updatePreview();
+    }
+
+    async function saveCustomer() {
+      const name = document.getElementById('newCustName').value.trim();
+      const contact = document.getElementById('newCustContact').value.trim();
+      const address = document.getElementById('newCustAddress').value.trim();
+      if (!name) return showAppToast('Enter customer name first.', true);
+
+      const res = await fetch('/api/customers', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${authToken}`
+        },
+        body: JSON.stringify({ name, contact, address })
+      });
+      const data = await res.json();
+      if (!res.ok) return showAppToast(data.error || 'Could not save customer.', true);
+
+      customersCache.unshift(data);
+      populateCustomerDropdown();
+      renderCustomersList();
+      document.getElementById('newCustName').value = '';
+      document.getElementById('newCustContact').value = '';
+      document.getElementById('newCustAddress').value = '';
+      showAppToast('Customer saved.');
+    }
+
+    function renderCustomersList() {
+      const wrap = document.getElementById('customersList');
+      if (!wrap) return;
+      if (!customersCache.length) {
+        wrap.innerHTML = '<p style="font-size:12px;color:var(--muted);">No saved customers yet.</p>';
+        return;
+      }
+      wrap.innerHTML = customersCache.map((c, idx) => `
+        <div class="history-card" onclick="useCustomerFromCard(${idx})">
+          <div style="font-weight:800;">${c.name}</div>
+          <div style="color:var(--muted);font-size:11px;">${c.contact || ''}</div>
+          <div style="font-size:11px;margin-top:2px;">${c.address || ''}</div>
+          <div style="color:var(--primary-dark);font-weight:700;font-size:11px;margin-top:4px;">Tap to use in document</div>
+        </div>
+      `).join('');
+    }
+
+    function useCustomerFromCard(idx) {
+      const c = customersCache[idx];
+      if (!c) return;
+      document.getElementById('custName').value = c.name || '';
+      document.getElementById('custContact').value = c.contact || '';
+      if (c.address) document.getElementById('letterheadTitle').value = c.address;
+      switchView('create');
+      updatePreview();
     }
 
     function generateDocNumber() {
       const type = document.getElementById('docType').value;
-      const prefix = type === 'INVOICE' ? 'INV' : 'RCT';
+      const prefixMap = {
+        INVOICE: 'INV',
+        LETTERHEAD: 'LTH',
+        'PROPERTY / LAND': 'PRP',
+        'SCHOOL SLIP': 'SCH',
+        RECEIPT: 'RCT'
+      };
+      const prefix = prefixMap[type] || 'DOC';
       return `${prefix}-${Math.floor(100000 + Math.random() * 900000)}`;
     }
 
@@ -1626,8 +2124,10 @@
       document.getElementById('docType').value = 'RECEIPT';
       document.getElementById('docNumber').value = generateDocNumber();
       document.getElementById('docDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('savedCustomerSelect').value = '';
       document.getElementById('custName').value = '';
       document.getElementById('custContact').value = '';
+      document.getElementById('letterheadTitle').value = '';
       document.getElementById('discountPct').value = '';
       document.getElementById('taxPct').value = '';
       document.getElementById('paymentMode').value = 'FULL';
@@ -1636,6 +2136,7 @@
       document.getElementById('notes').value = '';
       items = [{ desc: '', qty: '', price: '' }];
       clearSignature();
+      clearBuyerSignature();
       renderItems();
       updatePreview();
     }
@@ -1651,7 +2152,7 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td class="row-num">${idx + 1}</td>
-          <td><input type="text" data-row="${idx}" data-col="desc" placeholder="Item" value="${item.desc}" oninput="setDesc(${idx}, this.value)" /></td>
+          <td><input type="text" data-row="${idx}" data-col="desc" placeholder="Item / plot / fee" value="${item.desc}" oninput="setDesc(${idx}, this.value)" /></td>
           <td><input type="text" data-row="${idx}" data-col="qty" inputmode="decimal" placeholder="Qty" value="${item.qty}" oninput="setNumeric(${idx}, 'qty', this)" /></td>
           <td><input type="text" data-row="${idx}" data-col="price" inputmode="decimal" placeholder="Price" value="${item.price}" oninput="setNumeric(${idx}, 'price', this)" /></td>
           <td style="text-align:center;">
@@ -1704,9 +2205,7 @@
     }
 
     function getStatusBadgeLabel(docType, grandTotal, amountPaid, balanceDue) {
-      if (grandTotal <= 0) {
-        return docType === 'INVOICE' ? 'INVOICE' : 'RECEIPT';
-      }
+      if (grandTotal <= 0) return docType || 'DOCUMENT';
       if (balanceDue <= 0.009) return 'PAID IN FULL';
       if (amountPaid <= 0.009) return 'CREDIT / UNPAID';
       return 'PARTIAL PAYMENT';
@@ -1747,6 +2246,19 @@
       renderWatermarkInto(document.getElementById('receiptWatermark'), bizName || 'QuickReceipt');
 
       const docType = document.getElementById('docType').value;
+      const lhTitle = document.getElementById('letterheadTitle').value.trim();
+      const paperEl = document.getElementById('receiptPaper');
+      const bannerEl = document.getElementById('prevLetterheadBanner');
+
+      const isSpecialDoc = docType === 'LETTERHEAD' || docType === 'PROPERTY / LAND' || docType === 'SCHOOL SLIP';
+      paperEl.classList.toggle('letterhead-mode', isSpecialDoc);
+      if (lhTitle || isSpecialDoc) {
+        bannerEl.style.display = 'block';
+        document.getElementById('prevLetterheadTitle').textContent = lhTitle || docType;
+      } else {
+        bannerEl.style.display = 'none';
+      }
+
       document.getElementById('prevDocType').textContent = docType;
       document.getElementById('prevDocNumber').textContent = document.getElementById('docNumber').value;
       document.getElementById('prevDocDate').textContent = document.getElementById('docDate').value;
@@ -1833,10 +2345,22 @@
       if (sigData) {
         sigImg.src = sigData;
         sigImg.style.display = 'inline-block';
-        sigCap.textContent = sellerName ? `Signed: ${sellerName}` : 'Signed';
+        sigCap.textContent = sellerName ? `Issuer: ${sellerName}` : 'Issuer Signed';
       } else {
         sigImg.style.display = 'none';
         sigCap.textContent = '';
+      }
+
+      const buyerSigData = getBuyerSignatureData();
+      const buyerSigImg = document.getElementById('prevBuyerSigImg');
+      const buyerSigCap = document.getElementById('prevBuyerSigCaption');
+      if (buyerSigData) {
+        buyerSigImg.src = buyerSigData;
+        buyerSigImg.style.display = 'inline-block';
+        buyerSigCap.textContent = document.getElementById('custName').value ? `Client: ${document.getElementById('custName').value}` : 'Client Signed';
+      } else {
+        buyerSigImg.style.display = 'none';
+        buyerSigCap.textContent = '';
       }
     }
 
@@ -1851,6 +2375,11 @@
 
       const metaObj = {
         note: document.getElementById('notes').value.trim(),
+        letterheadTitle: document.getElementById('letterheadTitle').value.trim(),
+        fontFamily: document.getElementById('fontFamilySelect').value,
+        fontSize: document.getElementById('fontSizeSelect').value,
+        textColor: document.getElementById('textColorPicker').value,
+        buyerSig: getBuyerSignatureData(),
         subtotal: calcSummary.subtotal,
         discountPct: calcSummary.discountPct,
         discountAmt: calcSummary.discountAmt,
@@ -1889,10 +2418,7 @@
       }
 
       const docObj = buildCurrentDocObject();
-      const payload = {
-        ...docObj,
-        items: cleanItems
-      };
+      const payload = { ...docObj, items: cleanItems };
 
       const res = await fetch('/api/documents', {
         method: 'POST',
@@ -1942,13 +2468,13 @@
       }
     }
 
-    function drawFittedText(ctx, text, x, y, maxWidth, align = 'left', baseSize = 10.5) {
+    function drawFittedText(ctx, text, x, y, maxWidth, align = 'left', baseSize = 10.5, fontFamily = 'Segoe UI, sans-serif') {
       const str = String(text || '');
       let size = baseSize;
-      ctx.font = `700 ${size}px Segoe UI, sans-serif`;
+      ctx.font = `700 ${size}px ${fontFamily}`;
       while (size > 7.5 && ctx.measureText(str).width > maxWidth) {
         size -= 0.5;
-        ctx.font = `700 ${size}px Segoe UI, sans-serif`;
+        ctx.font = `700 ${size}px ${fontFamily}`;
       }
       ctx.save();
       ctx.textAlign = align;
@@ -1987,12 +2513,15 @@
       const meta = parseStoredNotes(docObj.notes);
       const parsedItems = JSON.parse(docObj.items_json || '[]');
       const sigData = docObj.signature_data || '';
+      const buyerSig = meta.buyerSig || '';
+      const fontFamily = meta.fontFamily || (currentUser && currentUser.font_family) || 'Segoe UI, sans-serif';
+      const inkColor = meta.textColor || (currentUser && currentUser.text_color) || '#0f172a';
 
       const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       const scale = 1.5;
       const width = 620;
-      const height = 580 + Math.max(1, parsedItems.length) * 28;
+      const height = 600 + Math.max(1, parsedItems.length) * 28;
 
       const c = document.createElement('canvas');
       c.width = width * scale;
@@ -2012,55 +2541,67 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, 7);
 
-      ctx.fillStyle = '#0f172a';
-      drawFittedText(ctx, bizName, 24, 34, 340, 'left', 18);
+      ctx.fillStyle = inkColor;
+      drawFittedText(ctx, bizName, 24, 34, 340, 'left', 18, fontFamily);
 
       ctx.fillStyle = '#64748b';
-      if (bizAddress) drawFittedText(ctx, bizAddress, 24, 50, 340, 'left', 11);
-      if (bizContact) drawFittedText(ctx, bizContact, 24, 64, 340, 'left', 11);
+      if (bizAddress) drawFittedText(ctx, bizAddress, 24, 50, 340, 'left', 11, fontFamily);
+      if (bizContact) drawFittedText(ctx, bizContact, 24, 64, 340, 'left', 11, fontFamily);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = '#065f46';
-      ctx.font = '800 12px Segoe UI, sans-serif';
+      ctx.font = `800 12px ${fontFamily}`;
       ctx.fillText(docObj.doc_type || 'RECEIPT', width - 24, 32);
       ctx.fillStyle = '#64748b';
-      ctx.font = '600 11px Segoe UI, sans-serif';
+      ctx.font = `600 11px ${fontFamily}`;
       ctx.fillText(`#: ${docObj.doc_number || ''}`, width - 24, 48);
       ctx.fillText(`Date: ${docObj.doc_date || ''}`, width - 24, 62);
+
+      let topOffset = 74;
+      if (meta.letterheadTitle) {
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(24, topOffset, width - 48, 22);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeRect(24, topOffset, width - 48, 22);
+        ctx.fillStyle = inkColor;
+        drawFittedText(ctx, `Ref / Subject: ${meta.letterheadTitle}`, 32, topOffset + 14, width - 64, 'left', 10.5, fontFamily);
+        topOffset += 28;
+      }
 
       const paidVal = meta.amountPaid ?? docObj.grand_total;
       const dueVal = meta.balanceDue ?? 0;
       const statusTxt = getStatusBadgeLabel(docObj.doc_type || 'RECEIPT', Number(docObj.grand_total || 0), Number(paidVal), Number(dueVal));
       ctx.fillStyle = '#f0fdf4';
-      ctx.fillRect(24, 74, width - 48, 22);
+      ctx.fillRect(24, topOffset, width - 48, 22);
       ctx.strokeStyle = '#86efac';
-      ctx.strokeRect(24, 74, width - 48, 22);
+      ctx.strokeRect(24, topOffset, width - 48, 22);
       ctx.fillStyle = '#065f46';
-      ctx.font = '800 10px Segoe UI, sans-serif';
+      ctx.font = `800 10px ${fontFamily}`;
       ctx.textAlign = 'center';
-      ctx.fillText(`STATUS: ${statusTxt}`, width / 2, 88);
+      ctx.fillText(`STATUS: ${statusTxt}`, width / 2, topOffset + 14);
+      topOffset += 30;
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(24, 104, width - 48, 46);
+      ctx.fillRect(24, topOffset, width - 48, 46);
       ctx.strokeStyle = '#94a3b8';
       ctx.lineWidth = 1;
-      ctx.strokeRect(24, 104, width - 48, 46);
+      ctx.strokeRect(24, topOffset, width - 48, 46);
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '700 10px Segoe UI, sans-serif';
-      ctx.fillText('Customer', 34, 119);
-      ctx.fillStyle = '#0f172a';
-      drawFittedText(ctx, docObj.cust_name || '-', 34, 138, 240, 'left', 12);
+      ctx.font = `700 10px ${fontFamily}`;
+      ctx.fillText('Customer / Second Party', 34, topOffset + 15);
+      ctx.fillStyle = inkColor;
+      drawFittedText(ctx, docObj.cust_name || '-', 34, topOffset + 34, 240, 'left', 12, fontFamily);
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '700 10px Segoe UI, sans-serif';
+      ctx.font = `700 10px ${fontFamily}`;
       ctx.textAlign = 'right';
-      ctx.fillText('Issued By', width - 34, 119);
-      ctx.fillStyle = '#0f172a';
-      drawFittedText(ctx, sellerName || '-', width - 34, 138, 240, 'right', 12);
+      ctx.fillText('Issued By', width - 34, topOffset + 15);
+      ctx.fillStyle = inkColor;
+      drawFittedText(ctx, sellerName || '-', width - 34, topOffset + 34, 240, 'right', 12, fontFamily);
 
-      let y = 164;
+      let y = topOffset + 60;
       const cols = [24, 54, 174, 264, 424, 596];
 
       ctx.fillStyle = '#ecfdf5';
@@ -2076,7 +2617,7 @@
       });
 
       ctx.fillStyle = '#065f46';
-      ctx.font = '800 10.5px Segoe UI, sans-serif';
+      ctx.font = `800 10.5px ${fontFamily}`;
       ctx.textAlign = 'left';
       ctx.fillText('#', 32, y + 17);
       ctx.fillText('Item', 60, y + 17);
@@ -2100,12 +2641,12 @@
           ctx.stroke();
         });
 
-        ctx.fillStyle = '#0f172a';
-        drawFittedText(ctx, String(i + 1), 32, y + 17, 18, 'left', 10);
-        drawFittedText(ctx, it.desc || '-', 60, y + 17, 108, 'left', 10);
-        drawFittedText(ctx, q.toLocaleString(), 258, y + 17, 82, 'right', 10);
-        drawFittedText(ctx, fmt(p), 418, y + 17, 150, 'right', 10);
-        drawFittedText(ctx, fmt(q * p), 590, y + 17, 162, 'right', 10);
+        ctx.fillStyle = inkColor;
+        drawFittedText(ctx, String(i + 1), 32, y + 17, 18, 'left', 10, fontFamily);
+        drawFittedText(ctx, it.desc || '-', 60, y + 17, 108, 'left', 10, fontFamily);
+        drawFittedText(ctx, q.toLocaleString(), 258, y + 17, 82, 'right', 10, fontFamily);
+        drawFittedText(ctx, fmt(p), 418, y + 17, 150, 'right', 10, fontFamily);
+        drawFittedText(ctx, fmt(q * p), 590, y + 17, 162, 'right', 10, fontFamily);
         y += rowH;
       });
 
@@ -2116,11 +2657,11 @@
       const taxAmt = meta.taxAmt ?? 0;
 
       const sumRows = [
-        ['Subtotal', fmt(subVal), '#ffffff', '#0f172a', false],
-        [`Discount (${discPct}%)`, '- ' + fmt(discAmt), '#ffffff', '#0f172a', false],
-        [`Tax / VAT (${taxPct}%)`, '+ ' + fmt(taxAmt), '#ffffff', '#0f172a', false],
+        ['Subtotal', fmt(subVal), '#ffffff', inkColor, false],
+        [`Discount (${discPct}%)`, '- ' + fmt(discAmt), '#ffffff', inkColor, false],
+        [`Tax / VAT (${taxPct}%)`, '+ ' + fmt(taxAmt), '#ffffff', inkColor, false],
         ['Grand Total', fmt(docObj.grand_total), '#f0fdf4', '#065f46', true],
-        ['Amount Paid', fmt(paidVal), '#ffffff', '#0f172a', true],
+        ['Amount Paid', fmt(paidVal), '#ffffff', inkColor, true],
         ['Balance Due', fmt(dueVal), '#fffbeb', '#b45309', true]
       ];
 
@@ -2132,28 +2673,44 @@
         ctx.strokeRect(24, y, 572, 26);
 
         ctx.fillStyle = col;
-        drawFittedText(ctx, lbl, 34, y + 17, 210, 'left', bold ? 12 : 11);
-        drawFittedText(ctx, val, 586, y + 17, 330, 'right', bold ? 12 : 11);
+        drawFittedText(ctx, lbl, 34, y + 17, 210, 'left', bold ? 12 : 11, fontFamily);
+        drawFittedText(ctx, val, 586, y + 17, 330, 'right', bold ? 12 : 11, fontFamily);
         y += 26;
       });
 
       y += 16;
       ctx.fillStyle = '#64748b';
-      if (meta.note) drawFittedText(ctx, meta.note, 28, y, 360, 'left', 11);
-      ctx.font = '800 11px Segoe UI, sans-serif';
+      if (meta.note) drawFittedText(ctx, meta.note, 28, y, 320, 'left', 11, fontFamily);
+      ctx.font = `800 11px ${fontFamily}`;
       ctx.textAlign = 'left';
       ctx.fillStyle = '#065f46';
       ctx.fillText('QuickReceipt', 28, y + 18);
+
+      if (buyerSig) {
+        await new Promise(resolve => {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, width - 305, y - 14, 115, 34);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#475569';
+            ctx.font = `700 10px ${fontFamily}`;
+            ctx.fillText('Client Signed', width - 247, y + 34);
+            resolve();
+          };
+          img.onerror = resolve;
+          img.src = buyerSig;
+        });
+      }
 
       if (sigData) {
         await new Promise(resolve => {
           const img = new Image();
           img.onload = () => {
-            ctx.drawImage(img, width - 165, y - 14, 130, 38);
+            ctx.drawImage(img, width - 155, y - 14, 120, 34);
             ctx.textAlign = 'right';
             ctx.fillStyle = '#475569';
-            ctx.font = '700 10.5px Segoe UI, sans-serif';
-            ctx.fillText(sellerName ? `Signed: ${sellerName}` : 'Signed', width - 28, y + 36);
+            ctx.font = `700 10px ${fontFamily}`;
+            ctx.fillText(sellerName ? `Signed: ${sellerName}` : 'Signed', width - 28, y + 34);
             resolve();
           };
           img.onerror = resolve;
@@ -2207,14 +2764,18 @@
       const sym = docObj.currency || (currentUser && currentUser.currency) || '₦';
       const meta = parseStoredNotes(docObj.notes);
       const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      return [
+      const lines = [
         `${bizName} - ${docObj.doc_type || 'RECEIPT'} #${docObj.doc_number || ''}`,
-        `Date: ${docObj.doc_date || ''}`,
+        `Date: ${docObj.doc_date || ''}`
+      ];
+      if (meta.letterheadTitle) lines.push(`Ref/Subject: ${meta.letterheadTitle}`);
+      lines.push(
         `Customer: ${docObj.cust_name || '-'}`,
         `Grand Total: ${fmt(docObj.grand_total)}`,
         `Amount Paid: ${fmt(meta.amountPaid ?? docObj.grand_total)}`,
         `Balance Due: ${fmt(meta.balanceDue ?? 0)}`
-      ].join('\n');
+      );
+      return lines.join('\n');
     }
 
     async function sendHistoryDocVia(channel) {
@@ -2244,11 +2805,6 @@
       await shareDocBlobOrText(selectedHistoryDoc);
     }
 
-    function printHistoryDoc() {
-      if (!selectedHistoryDoc) return;
-      window.print();
-    }
-
     function openHistoryReadOnlyModal(doc) {
       selectedHistoryDoc = doc;
       const bizName = (currentUser && currentUser.biz_name) || 'QuickReceipt';
@@ -2263,6 +2819,7 @@
       const paidVal = meta.amountPaid ?? doc.grand_total;
       const dueVal = meta.balanceDue ?? 0;
       const statusBadge = getStatusBadgeLabel(doc.doc_type || 'RECEIPT', Number(doc.grand_total || 0), Number(paidVal), Number(dueVal));
+      const fontStyle = `font-family:${meta.fontFamily || 'inherit'};font-size:${meta.fontSize || '13px'};color:${meta.textColor || '#0f172a'};`;
 
       const rowsHtml = parsedItems.map((it, i) => {
         const q = Number(it.qty || 0);
@@ -2281,9 +2838,9 @@
       document.getElementById('historyModalReceiptContainer').innerHTML = `
         <div class="receipt-paper">
           <div class="receipt-top-ribbon"></div>
-          <div class="receipt-corner-accent"></div>
           <div class="receipt-watermark" id="modalWatermark"></div>
-          <div class="receipt-content">
+          <div class="receipt-content" style="${fontStyle}">
+            ${meta.letterheadTitle ? `<div class="letterhead-banner"><strong>Ref / Subject:</strong> ${meta.letterheadTitle}</div>` : ''}
             <div class="receipt-top">
               <div class="biz-brand">
                 <div>
@@ -2306,7 +2863,7 @@
 
             <div class="parties-grid">
               <div class="party-cell">
-                <div class="lbl">Customer</div>
+                <div class="lbl">Customer / Second Party</div>
                 <div class="val">${doc.cust_name || '-'}</div>
                 <div style="color: var(--muted);">${doc.cust_contact || ''}</div>
               </div>
@@ -2348,9 +2905,12 @@
                 ${meta.note ? `<div>${meta.note}</div>` : ''}
                 <div style="margin-top: 3px; font-weight: 700;" class="notranslate">QuickReceipt</div>
               </div>
-              <div style="text-align: right;">
-                ${doc.signature_data ? `<img src="${doc.signature_data}" class="sig-img" style="display:inline-block;" alt="Signature" />` : ''}
-                <div>${sellerName ? `Signed: ${sellerName}` : ''}</div>
+              <div style="display:flex; gap:14px; align-items:flex-end;">
+                ${meta.buyerSig ? `<div style="text-align:center;"><img src="${meta.buyerSig}" class="sig-img" style="display:inline-block;" alt="Client Signature" /><div>Client Signed</div></div>` : ''}
+                <div style="text-align: right;">
+                  ${doc.signature_data ? `<img src="${doc.signature_data}" class="sig-img" style="display:inline-block;" alt="Signature" />` : ''}
+                  <div>${sellerName ? `Signed: ${sellerName}` : ''}</div>
+                </div>
               </div>
             </div>
           </div>
@@ -2418,6 +2978,7 @@
           <div><strong>${doc.doc_number}</strong> • <span style="color:var(--primary);font-weight:800;">${doc.doc_type}</span></div>
           <div style="color:var(--muted);margin:2px 0;">Date: ${doc.doc_date}</div>
           <div>Customer: ${doc.cust_name || '-'}</div>
+          ${meta.letterheadTitle ? `<div style="font-size:11px;color:#334155;">Ref: ${meta.letterheadTitle}</div>` : ''}
           <div style="margin-top:5px;font-weight:800;">Total: ${formatMoney(doc.grand_total, doc.currency)}</div>
           ${dueText}
         `;
