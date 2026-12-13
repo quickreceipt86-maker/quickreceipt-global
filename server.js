@@ -2,14 +2,30 @@ const express = require('express');
 const { Pool } = require('pg');
 const cors = require('cors');
 const crypto = require('crypto');
-const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const FREE_DOC_LIMIT = 5;
 
+const PLANS = {
+  monthly: {
+    id: 'monthly',
+    label: 'Monthly Unlimited',
+    amount: Number(process.env.FLW_MONTHLY_AMOUNT || 2500),
+    currency: process.env.FLW_CURRENCY || 'NGN',
+    days: 30
+  },
+  yearly: {
+    id: 'yearly',
+    label: 'Yearly Unlimited',
+    amount: Number(process.env.FLW_YEARLY_AMOUNT || 25000),
+    currency: process.env.FLW_CURRENCY || 'NGN',
+    days: 365
+  }
+};
+
 app.use(cors());
-app.use(express.json({ limit: '6mb' }));
+app.use(express.json({ limit: '8mb' }));
 app.use(express.static(__dirname));
 
 const pool = new Pool({
@@ -18,7 +34,7 @@ const pool = new Pool({
 });
 
 function hashPassword(password) {
-  return crypto.createHash('sha256').update(password).digest('hex');
+  return crypto.createHash('sha256').update(String(password)).digest('hex');
 }
 
 function createToken(userId) {
@@ -57,6 +73,13 @@ async function requireAuth(req, res, next) {
   next();
 }
 
+function isSubscriptionActive(user) {
+  if (!user) return false;
+  if (user.is_paid !== 1) return false;
+  if (!user.subscription_expires_at) return true;
+  return new Date(user.subscription_expires_at).getTime() > Date.now();
+}
+
 async function initDatabase() {
   try {
     await pool.query(`
@@ -71,11 +94,25 @@ async function initDatabase() {
         logo_url TEXT DEFAULT '',
         currency TEXT DEFAULT '₦',
         is_paid INTEGER DEFAULT 0,
+        plan_type TEXT DEFAULT '',
+        subscription_expires_at TIMESTAMP NULL,
+        reset_code_hash TEXT DEFAULT '',
+        reset_code_expires TIMESTAMP NULL,
+        font_family TEXT DEFAULT "'Segoe UI', Roboto, Arial, sans-serif",
+        font_size TEXT DEFAULT '13px',
+        text_color TEXT DEFAULT '#0f172a',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
 
     await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS logo_url TEXT DEFAULT ''`);
+    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS plan_type TEXT DEFAULT ''`);
+    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS subscription_expires_at TIMESTAMP NULL`);
+    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_hash TEXT DEFAULT ''`);
+    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_expires TIMESTAMP NULL`);
+    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS font_family TEXT DEFAULT "'Segoe UI', Roboto, Arial, sans-serif"`);
+    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS font_size TEXT DEFAULT '13px'`);
+    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS text_color TEXT DEFAULT '#0f172a'`);
 
     await pool.query(`
       CREATE TABLE IF NOT EXISTS documents (
@@ -105,11 +142,107 @@ async function initDatabase() {
     await pool.query(`ALTER TABLE documents ADD COLUMN IF NOT EXISTS logo_url TEXT DEFAULT ''`);
     await pool.query(`ALTER TABLE documents ADD COLUMN IF NOT EXISTS signature_data TEXT DEFAULT ''`);
 
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS customers (
+        id SERIAL PRIMARY KEY,
+        user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+        name TEXT NOT NULL,
+        contact TEXT DEFAULT '',
+        address TEXT DEFAULT '',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS payment_transactions (
+        id SERIAL PRIMARY KEY,
+        tx_ref TEXT UNIQUE NOT NULL,
+        flw_transaction_id TEXT DEFAULT '',
+        user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        plan_type TEXT NOT NULL,
+        amount REAL NOT NULL,
+        currency TEXT NOT NULL,
+        status TEXT DEFAULT 'successful',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
     console.log('PostgreSQL tables ready.');
   } catch (err) {
     console.error('Database initialization error:', err.message);
   }
 }
+
+async function activateUserPlan(userId, planKey, txRef, flwTransactionId, amount, currency) {
+  const plan = PLANS[planKey] || PLANS.monthly;
+  const currentRes = await pool.query(
+    'SELECT subscription_expires_at FROM users WHERE id = $1',
+    [userId]
+  );
+  if (currentRes.rows.length === 0) return null;
+
+  const existingExp = currentRes.rows[0].subscription_expires_at
+    ? new Date(currentRes.rows[0].subscription_expires_at).getTime()
+    : 0;
+  const baseTime = Math.max(Date.now(), existingExp);
+  const newExpiresAt = new Date(baseTime + plan.days * 24 * 60 * 60 * 1000);
+
+  await pool.query(
+    `UPDATE users
+     SET is_paid = 1, plan_type = $1, subscription_expires_at = $2
+     WHERE id = $3`,
+    [plan.id, newExpiresAt.toISOString(), userId]
+  );
+
+  await pool.query(
+    `INSERT INTO payment_transactions (tx_ref, flw_transaction_id, user_id, plan_type, amount, currency, status)
+     VALUES ($1, $2, $3, $4, $5, $6, 'successful')
+     ON CONFLICT (tx_ref) DO NOTHING`,
+    [txRef, String(flwTransactionId || ''), userId, plan.id, Number(amount || plan.amount), currency || plan.currency]
+  );
+
+  const updatedUser = await pool.query(
+    `SELECT id, full_name, email, biz_name, biz_contact, biz_address, logo_url, currency,
+            is_paid, plan_type, subscription_expires_at, font_family, font_size, text_color
+     FROM users WHERE id = $1`,
+    [userId]
+  );
+  return updatedUser.rows[0];
+}
+
+async function verifyFlutterwaveTransaction(transactionId) {
+  const secretKey = process.env.FLW_SECRET_KEY;
+  if (!secretKey) {
+    throw new Error('FLW_SECRET_KEY is not configured on the server.');
+  }
+  if (!transactionId) {
+    throw new Error('Missing Flutterwave transaction_id.');
+  }
+
+  const response = await fetch(
+    `https://api.flutterwave.com/v3/transactions/${encodeURIComponent(transactionId)}/verify`,
+    {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${secretKey}`,
+        'Content-Type': 'application/json'
+      }
+    }
+  );
+
+  const data = await response.json();
+  if (!response.ok || data.status !== 'success' || !data.data) {
+    throw new Error(data.message || 'Flutterwave verification failed.');
+  }
+  return data.data;
+}
+
+app.get('/api/billing/config', (req, res) => {
+  res.json({
+    public_key: process.env.FLW_PUBLIC_KEY || '',
+    plans: PLANS
+  });
+});
 
 app.post('/api/auth/register', async (req, res) => {
   const { full_name, email, password, biz_name, biz_contact, biz_address, logo_url, currency } = req.body;
@@ -127,7 +260,8 @@ app.post('/api/auth/register', async (req, res) => {
     const result = await pool.query(
       `INSERT INTO users (full_name, email, password_hash, biz_name, biz_contact, biz_address, logo_url, currency, is_paid)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 0)
-       RETURNING id, full_name, email, biz_name, biz_contact, biz_address, logo_url, currency, is_paid`,
+       RETURNING id, full_name, email, biz_name, biz_contact, biz_address, logo_url, currency,
+                 is_paid, plan_type, subscription_expires_at, font_family, font_size, text_color`,
       [
         full_name.trim(),
         normalizedEmail,
@@ -141,6 +275,7 @@ app.post('/api/auth/register', async (req, res) => {
     );
 
     const user = result.rows[0];
+    user.has_active_sub = isSubscriptionActive(user);
     const token = createToken(user.id);
     res.status(201).json({
       token,
@@ -162,7 +297,8 @@ app.post('/api/auth/login', async (req, res) => {
   const normalizedEmail = email.trim().toLowerCase();
   try {
     const result = await pool.query(
-      `SELECT id, full_name, email, password_hash, biz_name, biz_contact, biz_address, logo_url, currency, is_paid
+      `SELECT id, full_name, email, password_hash, biz_name, biz_contact, biz_address, logo_url, currency,
+              is_paid, plan_type, subscription_expires_at, font_family, font_size, text_color
        FROM users WHERE email = $1`,
       [normalizedEmail]
     );
@@ -173,6 +309,7 @@ app.post('/api/auth/login', async (req, res) => {
 
     const user = result.rows[0];
     delete user.password_hash;
+    user.has_active_sub = isSubscriptionActive(user);
 
     const countRes = await pool.query('SELECT COUNT(*) AS count FROM documents WHERE user_id = $1', [user.id]);
     const docsUsed = parseInt(countRes.rows[0].count, 10);
@@ -189,21 +326,88 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
+app.post('/api/auth/forgot-password', async (req, res) => {
+  const { email } = req.body;
+  if (!email) {
+    return res.status(400).json({ error: 'Please enter your account email.' });
+  }
+  const normalizedEmail = email.trim().toLowerCase();
+  try {
+    const found = await pool.query('SELECT id FROM users WHERE LOWER(email) = $1', [normalizedEmail]);
+    if (found.rows.length === 0) {
+      return res.status(404).json({ error: 'No account found with this email.' });
+    }
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    const codeHash = hashPassword(code);
+    const expiresAt = new Date(Date.now() + 20 * 60 * 1000).toISOString();
+
+    await pool.query(
+      'UPDATE users SET reset_code_hash = $1, reset_code_expires = $2 WHERE id = $3',
+      [codeHash, expiresAt, found.rows[0].id]
+    );
+
+    res.json({
+      message: 'Reset code generated (valid for 20 minutes). Enter it below to set your new password.',
+      reset_code: code
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/auth/reset-password', async (req, res) => {
+  const { email, code, new_password } = req.body;
+  if (!email || !code || !new_password || String(new_password).length < 4) {
+    return res.status(400).json({ error: 'Provide email, reset code, and a new password (at least 4 characters).' });
+  }
+
+  const normalizedEmail = email.trim().toLowerCase();
+  try {
+    const userRes = await pool.query(
+      'SELECT id, reset_code_hash, reset_code_expires FROM users WHERE LOWER(email) = $1',
+      [normalizedEmail]
+    );
+    if (userRes.rows.length === 0) {
+      return res.status(404).json({ error: 'Account not found.' });
+    }
+    const u = userRes.rows[0];
+    const notExpired = u.reset_code_expires && new Date(u.reset_code_expires).getTime() > Date.now();
+    if (!u.reset_code_hash || !notExpired || u.reset_code_hash !== hashPassword(String(code).trim())) {
+      return res.status(400).json({ error: 'Invalid or expired reset code.' });
+    }
+
+    await pool.query(
+      `UPDATE users
+       SET password_hash = $1, reset_code_hash = '', reset_code_expires = NULL
+       WHERE id = $2`,
+      [hashPassword(new_password), u.id]
+    );
+
+    res.json({ message: 'Password updated successfully. You can now login with your new password.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.get('/api/me', requireAuth, async (req, res) => {
   try {
     const userRes = await pool.query(
-      `SELECT id, full_name, email, biz_name, biz_contact, biz_address, logo_url, currency, is_paid
+      `SELECT id, full_name, email, biz_name, biz_contact, biz_address, logo_url, currency,
+              is_paid, plan_type, subscription_expires_at, font_family, font_size, text_color
        FROM users WHERE id = $1`,
       [req.userId]
     );
     if (userRes.rows.length === 0) {
       return res.status(404).json({ error: 'User not found.' });
     }
+    const user = userRes.rows[0];
+    user.has_active_sub = isSubscriptionActive(user);
+
     const countRes = await pool.query('SELECT COUNT(*) AS count FROM documents WHERE user_id = $1', [req.userId]);
     const docsUsed = parseInt(countRes.rows[0].count, 10);
 
     res.json({
-      user: userRes.rows[0],
+      user,
       docs_used: docsUsed,
       free_limit: FREE_DOC_LIMIT
     });
@@ -212,12 +416,162 @@ app.get('/api/me', requireAuth, async (req, res) => {
   }
 });
 
-app.post('/api/billing/activate', requireAuth, async (req, res) => {
+app.put('/api/profile/style', requireAuth, async (req, res) => {
+  const { font_family, font_size, text_color, biz_name, biz_contact, biz_address, logo_url, currency } = req.body;
   try {
-    await pool.query('UPDATE users SET is_paid = 1 WHERE id = $1', [req.userId]);
-    res.json({ message: 'Payment confirmed. Unlimited receipts & invoices active.', is_paid: 1 });
+    const updated = await pool.query(
+      `UPDATE users
+       SET font_family = COALESCE($1, font_family),
+           font_size = COALESCE($2, font_size),
+           text_color = COALESCE($3, text_color),
+           biz_name = COALESCE($4, biz_name),
+           biz_contact = COALESCE($5, biz_contact),
+           biz_address = COALESCE($6, biz_address),
+           logo_url = COALESCE($7, logo_url),
+           currency = COALESCE($8, currency)
+       WHERE id = $9
+       RETURNING id, full_name, email, biz_name, biz_contact, biz_address, logo_url, currency,
+                 is_paid, plan_type, subscription_expires_at, font_family, font_size, text_color`,
+      [
+        font_family || null,
+        font_size || null,
+        text_color || null,
+        biz_name !== undefined ? String(biz_name).trim() : null,
+        biz_contact !== undefined ? String(biz_contact).trim() : null,
+        biz_address !== undefined ? String(biz_address).trim() : null,
+        logo_url !== undefined ? logo_url : null,
+        currency || null,
+        req.userId
+      ]
+    );
+    const user = updated.rows[0];
+    user.has_active_sub = isSubscriptionActive(user);
+    res.json({ message: 'Style & business settings saved.', user });
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+});
+
+app.get('/api/customers', requireAuth, async (req, res) => {
+  try {
+    const result = await pool.query(
+      'SELECT id, name, contact, address FROM customers WHERE user_id = $1 ORDER BY id DESC LIMIT 300',
+      [req.userId]
+    );
+    res.json(result.rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/customers', requireAuth, async (req, res) => {
+  const { name, contact, address } = req.body;
+  if (!name || !String(name).trim()) {
+    return res.status(400).json({ error: 'Customer or client name is required.' });
+  }
+  try {
+    const inserted = await pool.query(
+      `INSERT INTO customers (user_id, name, contact, address)
+       VALUES ($1, $2, $3, $4)
+       RETURNING id, name, contact, address`,
+      [req.userId, String(name).trim(), String(contact || '').trim(), String(address || '').trim()]
+    );
+    res.status(201).json(inserted.rows[0]);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/billing/verify', requireAuth, async (req, res) => {
+  const { transaction_id, tx_ref, plan_type } = req.body;
+  try {
+    const txData = await verifyFlutterwaveTransaction(transaction_id);
+    const planKey = PLANS[plan_type]
+      ? plan_type
+      : (txData.meta && PLANS[txData.meta.plan_type] ? txData.meta.plan_type : 'monthly');
+    const expectedPlan = PLANS[planKey];
+
+    if (
+      txData.status !== 'successful' ||
+      Number(txData.amount) < expectedPlan.amount ||
+      String(txData.currency || '').toUpperCase() !== expectedPlan.currency
+    ) {
+      return res.status(400).json({ error: 'Payment amount or status did not match the selected plan.' });
+    }
+
+    const updatedUser = await activateUserPlan(
+      req.userId,
+      planKey,
+      txData.tx_ref || tx_ref || `FLW-${transaction_id}`,
+      transaction_id,
+      txData.amount,
+      txData.currency
+    );
+
+    if (updatedUser) {
+      updatedUser.has_active_sub = isSubscriptionActive(updatedUser);
+    }
+
+    res.json({
+      message: `${expectedPlan.label} activated successfully.`,
+      user: updatedUser
+    });
+  } catch (err) {
+    res.status(400).json({ error: err.message || 'Verification failed.' });
+  }
+});
+
+app.post('/api/webhooks/flutterwave', async (req, res) => {
+  try {
+    const expectedHash = process.env.FLW_WEBHOOK_HASH;
+    const receivedHash = req.headers['verif-hash'];
+
+    if (expectedHash && receivedHash !== expectedHash) {
+      return res.status(401).json({ error: 'Invalid webhook signature.' });
+    }
+
+    const event = req.body && req.body.event;
+    const payload = req.body && req.body.data;
+
+    if (event === 'charge.completed' && payload && payload.status === 'successful') {
+      const verified = await verifyFlutterwaveTransaction(payload.id);
+      if (verified.status !== 'successful') {
+        return res.status(200).json({ received: true, status: 'not_successful' });
+      }
+
+      const meta = verified.meta || payload.meta || {};
+      let userId = meta.user_id ? parseInt(meta.user_id, 10) : null;
+
+      if (!userId && verified.customer && verified.customer.email) {
+        const uLookup = await pool.query(
+          'SELECT id FROM users WHERE LOWER(email) = LOWER($1)',
+          [verified.customer.email]
+        );
+        if (uLookup.rows.length > 0) {
+          userId = uLookup.rows[0].id;
+        }
+      }
+
+      const planKey = PLANS[meta.plan_type]
+        ? meta.plan_type
+        : (Number(verified.amount) >= PLANS.yearly.amount ? 'yearly' : 'monthly');
+
+      if (userId) {
+        await activateUserPlan(
+          userId,
+          planKey,
+          verified.tx_ref || payload.tx_ref || `WH-${payload.id}`,
+          payload.id,
+          verified.amount,
+          verified.currency
+        );
+      }
+    }
+
+    return res.status(200).json({ received: true });
+  } catch (err) {
+    console.error('Webhook error:', err.message);
+    return res.status(200).json({ received: true, note: err.message });
   }
 });
 
@@ -230,20 +584,21 @@ app.post('/api/documents', requireAuth, async (req, res) => {
 
   try {
     const userRes = await pool.query(
-      'SELECT full_name, biz_name, biz_contact, biz_address, logo_url, currency, is_paid FROM users WHERE id = $1',
+      'SELECT full_name, biz_name, biz_contact, biz_address, logo_url, currency, is_paid, subscription_expires_at FROM users WHERE id = $1',
       [req.userId]
     );
     if (userRes.rows.length === 0) {
       return res.status(404).json({ error: 'User account not found.' });
     }
     const user = userRes.rows[0];
+    const activeSub = isSubscriptionActive(user);
 
     const countRes = await pool.query('SELECT COUNT(*) AS count FROM documents WHERE user_id = $1', [req.userId]);
     const docsUsed = parseInt(countRes.rows[0].count, 10);
 
-    if (user.is_paid !== 1 && docsUsed >= FREE_DOC_LIMIT) {
+    if (!activeSub && docsUsed >= FREE_DOC_LIMIT) {
       return res.status(402).json({
-        error: 'Free limit reached. Please pay to continue.',
+        error: 'Free limit reached. Upgrade to a Monthly or Yearly plan to continue.',
         payment_required: true,
         docs_used: docsUsed,
         free_limit: FREE_DOC_LIMIT
