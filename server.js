@@ -26,7 +26,6 @@ const PLANS = {
 
 app.use(cors());
 app.use(express.json({ limit: '8mb' }));
-app.use(express.static(__dirname));
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -75,9 +74,17 @@ async function requireAuth(req, res, next) {
 
 function isSubscriptionActive(user) {
   if (!user) return false;
-  if (user.is_paid !== 1) return false;
+  if (Number(user.is_paid) !== 1) return false;
   if (!user.subscription_expires_at) return true;
   return new Date(user.subscription_expires_at).getTime() > Date.now();
+}
+
+async function safeAlter(sql) {
+  try {
+    await pool.query(sql);
+  } catch (err) {
+    console.warn('Migration notice:', err.message);
+  }
 }
 
 async function initDatabase() {
@@ -98,26 +105,33 @@ async function initDatabase() {
         subscription_expires_at TIMESTAMP NULL,
         reset_code_hash TEXT DEFAULT '',
         reset_code_expires TIMESTAMP NULL,
-        font_family TEXT DEFAULT "'Segoe UI', Roboto, Arial, sans-serif",
+        font_family TEXT DEFAULT 'sans-serif',
         font_size TEXT DEFAULT '13px',
         text_color TEXT DEFAULT '#0f172a',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
 
-    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS logo_url TEXT DEFAULT ''`);
-    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS plan_type TEXT DEFAULT ''`);
-    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS subscription_expires_at TIMESTAMP NULL`);
-    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_hash TEXT DEFAULT ''`);
-    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_expires TIMESTAMP NULL`);
-    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS font_family TEXT DEFAULT "'Segoe UI', Roboto, Arial, sans-serif"`);
-    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS font_size TEXT DEFAULT '13px'`);
-    await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS text_color TEXT DEFAULT '#0f172a'`);
+    const userAlters = [
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS logo_url TEXT DEFAULT ''`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS currency TEXT DEFAULT '₦'`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS is_paid INTEGER DEFAULT 0`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS plan_type TEXT DEFAULT ''`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS subscription_expires_at TIMESTAMP NULL`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_hash TEXT DEFAULT ''`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_expires TIMESTAMP NULL`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS font_family TEXT DEFAULT 'sans-serif'`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS font_size TEXT DEFAULT '13px'`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS text_color TEXT DEFAULT '#0f172a'`
+    ];
+    for (const q of userAlters) {
+      await safeAlter(q);
+    }
 
     await pool.query(`
       CREATE TABLE IF NOT EXISTS documents (
         id SERIAL PRIMARY KEY,
-        user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+        user_id INTEGER,
         doc_number TEXT NOT NULL,
         doc_type TEXT NOT NULL,
         currency TEXT NOT NULL,
@@ -137,15 +151,21 @@ async function initDatabase() {
       )
     `);
 
-    await pool.query(`ALTER TABLE documents ADD COLUMN IF NOT EXISTS user_id INTEGER`);
-    await pool.query(`ALTER TABLE documents ADD COLUMN IF NOT EXISTS seller_name TEXT DEFAULT ''`);
-    await pool.query(`ALTER TABLE documents ADD COLUMN IF NOT EXISTS logo_url TEXT DEFAULT ''`);
-    await pool.query(`ALTER TABLE documents ADD COLUMN IF NOT EXISTS signature_data TEXT DEFAULT ''`);
+    const docAlters = [
+      `ALTER TABLE documents ADD COLUMN IF NOT EXISTS user_id INTEGER`,
+      `ALTER TABLE documents ADD COLUMN IF NOT EXISTS seller_name TEXT DEFAULT ''`,
+      `ALTER TABLE documents ADD COLUMN IF NOT EXISTS logo_url TEXT DEFAULT ''`,
+      `ALTER TABLE documents ADD COLUMN IF NOT EXISTS signature_data TEXT DEFAULT ''`,
+      `ALTER TABLE documents ADD COLUMN IF NOT EXISTS notes TEXT DEFAULT ''`
+    ];
+    for (const q of docAlters) {
+      await safeAlter(q);
+    }
 
     await pool.query(`
       CREATE TABLE IF NOT EXISTS customers (
         id SERIAL PRIMARY KEY,
-        user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+        user_id INTEGER,
         name TEXT NOT NULL,
         contact TEXT DEFAULT '',
         address TEXT DEFAULT '',
@@ -158,7 +178,7 @@ async function initDatabase() {
         id SERIAL PRIMARY KEY,
         tx_ref TEXT UNIQUE NOT NULL,
         flw_transaction_id TEXT DEFAULT '',
-        user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        user_id INTEGER,
         plan_type TEXT NOT NULL,
         amount REAL NOT NULL,
         currency TEXT NOT NULL,
@@ -252,16 +272,15 @@ app.post('/api/auth/register', async (req, res) => {
 
   const normalizedEmail = email.trim().toLowerCase();
   try {
-    const existing = await pool.query('SELECT id FROM users WHERE email = $1', [normalizedEmail]);
+    const existing = await pool.query('SELECT id FROM users WHERE LOWER(email) = $1', [normalizedEmail]);
     if (existing.rows.length > 0) {
       return res.status(409).json({ error: 'Account already exists with this email. Please login.' });
     }
 
-    const result = await pool.query(
+    const inserted = await pool.query(
       `INSERT INTO users (full_name, email, password_hash, biz_name, biz_contact, biz_address, logo_url, currency, is_paid)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 0)
-       RETURNING id, full_name, email, biz_name, biz_contact, biz_address, logo_url, currency,
-                 is_paid, plan_type, subscription_expires_at, font_family, font_size, text_color`,
+       RETURNING id`,
       [
         full_name.trim(),
         normalizedEmail,
@@ -274,8 +293,13 @@ app.post('/api/auth/register', async (req, res) => {
       ]
     );
 
-    const user = result.rows[0];
+    const newId = inserted.rows[0].id;
+    const userRes = await pool.query('SELECT * FROM users WHERE id = $1', [newId]);
+    const user = { ...userRes.rows[0] };
+    delete user.password_hash;
+    delete user.reset_code_hash;
     user.has_active_sub = isSubscriptionActive(user);
+
     const token = createToken(user.id);
     res.status(201).json({
       token,
@@ -296,19 +320,15 @@ app.post('/api/auth/login', async (req, res) => {
 
   const normalizedEmail = email.trim().toLowerCase();
   try {
-    const result = await pool.query(
-      `SELECT id, full_name, email, password_hash, biz_name, biz_contact, biz_address, logo_url, currency,
-              is_paid, plan_type, subscription_expires_at, font_family, font_size, text_color
-       FROM users WHERE email = $1`,
-      [normalizedEmail]
-    );
+    const result = await pool.query('SELECT * FROM users WHERE LOWER(email) = $1', [normalizedEmail]);
 
     if (result.rows.length === 0 || result.rows[0].password_hash !== hashPassword(password)) {
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
 
-    const user = result.rows[0];
+    const user = { ...result.rows[0] };
     delete user.password_hash;
+    delete user.reset_code_hash;
     user.has_active_sub = isSubscriptionActive(user);
 
     const countRes = await pool.query('SELECT COUNT(*) AS count FROM documents WHERE user_id = $1', [user.id]);
@@ -341,6 +361,9 @@ app.post('/api/auth/forgot-password', async (req, res) => {
     const codeHash = hashPassword(code);
     const expiresAt = new Date(Date.now() + 20 * 60 * 1000).toISOString();
 
+    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_hash TEXT DEFAULT ''`);
+    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_expires TIMESTAMP NULL`);
+
     await pool.query(
       'UPDATE users SET reset_code_hash = $1, reset_code_expires = $2 WHERE id = $3',
       [codeHash, expiresAt, found.rows[0].id]
@@ -363,10 +386,7 @@ app.post('/api/auth/reset-password', async (req, res) => {
 
   const normalizedEmail = email.trim().toLowerCase();
   try {
-    const userRes = await pool.query(
-      'SELECT id, reset_code_hash, reset_code_expires FROM users WHERE LOWER(email) = $1',
-      [normalizedEmail]
-    );
+    const userRes = await pool.query('SELECT * FROM users WHERE LOWER(email) = $1', [normalizedEmail]);
     if (userRes.rows.length === 0) {
       return res.status(404).json({ error: 'Account not found.' });
     }
@@ -391,16 +411,13 @@ app.post('/api/auth/reset-password', async (req, res) => {
 
 app.get('/api/me', requireAuth, async (req, res) => {
   try {
-    const userRes = await pool.query(
-      `SELECT id, full_name, email, biz_name, biz_contact, biz_address, logo_url, currency,
-              is_paid, plan_type, subscription_expires_at, font_family, font_size, text_color
-       FROM users WHERE id = $1`,
-      [req.userId]
-    );
+    const userRes = await pool.query('SELECT * FROM users WHERE id = $1', [req.userId]);
     if (userRes.rows.length === 0) {
       return res.status(404).json({ error: 'User not found.' });
     }
-    const user = userRes.rows[0];
+    const user = { ...userRes.rows[0] };
+    delete user.password_hash;
+    delete user.reset_code_hash;
     user.has_active_sub = isSubscriptionActive(user);
 
     const countRes = await pool.query('SELECT COUNT(*) AS count FROM documents WHERE user_id = $1', [req.userId]);
@@ -419,7 +436,11 @@ app.get('/api/me', requireAuth, async (req, res) => {
 app.put('/api/profile/style', requireAuth, async (req, res) => {
   const { font_family, font_size, text_color, biz_name, biz_contact, biz_address, logo_url, currency } = req.body;
   try {
-    const updated = await pool.query(
+    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS font_family TEXT DEFAULT 'sans-serif'`);
+    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS font_size TEXT DEFAULT '13px'`);
+    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS text_color TEXT DEFAULT '#0f172a'`);
+
+    await pool.query(
       `UPDATE users
        SET font_family = COALESCE($1, font_family),
            font_size = COALESCE($2, font_size),
@@ -429,9 +450,7 @@ app.put('/api/profile/style', requireAuth, async (req, res) => {
            biz_address = COALESCE($6, biz_address),
            logo_url = COALESCE($7, logo_url),
            currency = COALESCE($8, currency)
-       WHERE id = $9
-       RETURNING id, full_name, email, biz_name, biz_contact, biz_address, logo_url, currency,
-                 is_paid, plan_type, subscription_expires_at, font_family, font_size, text_color`,
+       WHERE id = $9`,
       [
         font_family || null,
         font_size || null,
@@ -444,7 +463,10 @@ app.put('/api/profile/style', requireAuth, async (req, res) => {
         req.userId
       ]
     );
-    const user = updated.rows[0];
+    const updated = await pool.query('SELECT * FROM users WHERE id = $1', [req.userId]);
+    const user = { ...updated.rows[0] };
+    delete user.password_hash;
+    delete user.reset_code_hash;
     user.has_active_sub = isSubscriptionActive(user);
     res.json({ message: 'Style & business settings saved.', user });
   } catch (err) {
@@ -583,10 +605,7 @@ app.post('/api/documents', requireAuth, async (req, res) => {
   }
 
   try {
-    const userRes = await pool.query(
-      'SELECT full_name, biz_name, biz_contact, biz_address, logo_url, currency, is_paid, subscription_expires_at FROM users WHERE id = $1',
-      [req.userId]
-    );
+    const userRes = await pool.query('SELECT * FROM users WHERE id = $1', [req.userId]);
     if (userRes.rows.length === 0) {
       return res.status(404).json({ error: 'User account not found.' });
     }
@@ -655,6 +674,8 @@ app.get('/api/documents', requireAuth, async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+app.use(express.static(__dirname));
 
 initDatabase().then(() => {
   app.listen(PORT, () => {
