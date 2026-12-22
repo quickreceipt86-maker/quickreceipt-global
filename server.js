@@ -2,28 +2,59 @@ const express = require('express');
 const { Pool } = require('pg');
 const cors = require('cors');
 const crypto = require('crypto');
+const nodemailer = require('nodemailer');
+const path = require('path');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT || 3000);
 const FREE_DOC_LIMIT = 5;
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 
 const PLANS = {
   monthly: {
     id: 'monthly',
     label: 'Monthly Unlimited',
     amount: Number(process.env.FLW_MONTHLY_AMOUNT || 2500),
-    currency: process.env.FLW_CURRENCY || 'NGN',
+    currency: (process.env.FLW_CURRENCY || 'NGN').toUpperCase(),
     days: 30
   },
   yearly: {
     id: 'yearly',
     label: 'Yearly Unlimited',
     amount: Number(process.env.FLW_YEARLY_AMOUNT || 25000),
-    currency: process.env.FLW_CURRENCY || 'NGN',
+    currency: (process.env.FLW_CURRENCY || 'NGN').toUpperCase(),
     days: 365
   }
 };
 
+function validateProductionConfig() {
+  if (!IS_PRODUCTION) return;
+
+  const missing = [];
+  if (!process.env.DATABASE_URL) missing.push('DATABASE_URL');
+  if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
+    missing.push('SESSION_SECRET (at least 32 characters)');
+  }
+  if (!process.env.FLW_WEBHOOK_HASH) missing.push('FLW_WEBHOOK_HASH');
+  if (!process.env.FLW_SECRET_KEY) missing.push('FLW_SECRET_KEY');
+  if (!process.env.FLW_PUBLIC_KEY) missing.push('FLW_PUBLIC_KEY');
+  if (!process.env.SMTP_HOST) missing.push('SMTP_HOST');
+  if (!process.env.SMTP_USER) missing.push('SMTP_USER');
+  if (!process.env.SMTP_PASS) missing.push('SMTP_PASS');
+  if (!process.env.SMTP_FROM) missing.push('SMTP_FROM');
+
+  if (missing.length > 0) {
+    console.error('Startup failed. Missing required production environment variables:', missing.join(', '));
+    process.exit(1);
+  }
+}
+
+validateProductionConfig();
+
+const SESSION_SECRET =
+  process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+
+app.disable('x-powered-by');
 app.use(cors());
 app.use(express.json({ limit: '8mb' }));
 
@@ -32,31 +63,135 @@ const pool = new Pool({
   ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false
 });
 
-function hashPassword(password) {
-  return crypto.createHash('sha256').update(String(password)).digest('hex');
+function createMailer() {
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  if (!host || !user || !pass) return null;
+
+  const port = Number(process.env.SMTP_PORT || 587);
+  const secure = process.env.SMTP_SECURE === 'true' || port === 465;
+
+  return nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    auth: { user, pass }
+  });
+}
+
+const mailer = createMailer();
+
+// Simple in-memory rate limiter for auth endpoints
+const rateBuckets = new Map();
+function rateLimitAuth(req, res, next) {
+  const ip = req.ip || req.socket?.remoteAddress || 'unknown';
+  const key = `${ip}:${req.path}`;
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  const maxHits = 30;
+
+  const entry = rateBuckets.get(key);
+  if (!entry || entry.resetAt <= now) {
+    rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
+    return next();
+  }
+  if (entry.count >= maxHits) {
+    return res.status(429).json({ error: 'Too many requests. Please try again later.' });
+  }
+  entry.count += 1;
+  return next();
+}
+
+function hashLegacySha256(value) {
+  return crypto.createHash('sha256').update(String(value)).digest('hex');
+}
+
+function hashPasswordScrypt(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(String(password), salt, 64).toString('hex');
+  return `scrypt:${salt}:${derived}`;
+}
+
+function verifyPassword(password, storedHash) {
+  if (!storedHash || typeof storedHash !== 'string') {
+    return { valid: false, needsUpgrade: false };
+  }
+
+  if (storedHash.startsWith('scrypt:')) {
+    const parts = storedHash.split(':');
+    if (parts.length !== 3) return { valid: false, needsUpgrade: false };
+    const [, salt, expectedHex] = parts;
+    const derivedBuf = crypto.scryptSync(String(password), salt, 64);
+    const expectedBuf = Buffer.from(expectedHex, 'hex');
+    if (derivedBuf.length !== expectedBuf.length) {
+      return { valid: false, needsUpgrade: false };
+    }
+    return {
+      valid: crypto.timingSafeEqual(derivedBuf, expectedBuf),
+      needsUpgrade: false
+    };
+  }
+
+  // Legacy SHA-256 compatibility with constant-time comparison
+  const legacyHex = hashLegacySha256(password);
+  const a = Buffer.from(legacyHex, 'utf8');
+  const b = Buffer.from(storedHash, 'utf8');
+  if (a.length !== b.length) return { valid: false, needsUpgrade: false };
+  const valid = crypto.timingSafeEqual(a, b);
+  return { valid, needsUpgrade: valid };
+}
+
+function hashResetCode(code) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(String(code), salt, 32).toString('hex');
+  return `scrypt:${salt}:${derived}`;
+}
+
+function verifyResetCode(code, storedHash) {
+  if (!storedHash || typeof storedHash !== 'string') return false;
+  if (storedHash.startsWith('scrypt:')) {
+    const parts = storedHash.split(':');
+    if (parts.length !== 3) return false;
+    const [, salt, expectedHex] = parts;
+    const derivedBuf = crypto.scryptSync(String(code), salt, 32);
+    const expectedBuf = Buffer.from(expectedHex, 'hex');
+    if (derivedBuf.length !== expectedBuf.length) return false;
+    return crypto.timingSafeEqual(derivedBuf, expectedBuf);
+  }
+  const legacyHex = hashLegacySha256(code);
+  const a = Buffer.from(legacyHex, 'utf8');
+  const b = Buffer.from(storedHash, 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function constantTimeEquals(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const bufA = Buffer.from(a, 'utf8');
+  const bufB = Buffer.from(b, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
 }
 
 function createToken(userId) {
   const payload = Buffer.from(
     JSON.stringify({ userId, exp: Date.now() + 7 * 24 * 60 * 60 * 1000 })
   ).toString('base64url');
-  const secret = process.env.SESSION_SECRET || 'quickreceipt-secret-key';
-  const sig = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
   return `${payload}.${sig}`;
 }
 
 function verifyToken(authHeader) {
   if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
-  const token = authHeader.slice(7);
+  const token = authHeader.slice(7).trim();
   const parts = token.split('.');
   if (parts.length !== 2) return null;
   const [payload, sig] = parts;
-  const secret = process.env.SESSION_SECRET || 'quickreceipt-secret-key';
-  const expectedSig = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
-  if (sig !== expectedSig) return null;
+  const expectedSig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+  if (!constantTimeEquals(sig, expectedSig)) return null;
   try {
     const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
-    if (!data.userId || data.exp < Date.now()) return null;
+    if (!data.userId || typeof data.exp !== 'number' || data.exp < Date.now()) return null;
     return data.userId;
   } catch {
     return null;
@@ -77,6 +212,14 @@ function isSubscriptionActive(user) {
   if (Number(user.is_paid) !== 1) return false;
   if (!user.subscription_expires_at) return true;
   return new Date(user.subscription_expires_at).getTime() > Date.now();
+}
+
+function sanitizeUser(row) {
+  const user = { ...row };
+  delete user.password_hash;
+  delete user.reset_code_hash;
+  user.has_active_sub = isSubscriptionActive(user);
+  return user;
 }
 
 async function safeAlter(sql) {
@@ -240,7 +383,7 @@ async function verifyFlutterwaveTransaction(transactionId) {
   }
 
   const response = await fetch(
-    `https://api.flutterwave.com/v3/transactions/${encodeURIComponent(transactionId)}/verify`,
+    `https://api.flutterwave.com/v3/transactions/${encodeURIComponent(String(transactionId))}/verify`,
     {
       method: 'GET',
       headers: {
@@ -257,6 +400,10 @@ async function verifyFlutterwaveTransaction(transactionId) {
   return data.data;
 }
 
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', version: '1.1.0' });
+});
+
 app.get('/api/billing/config', (req, res) => {
   res.json({
     public_key: process.env.FLW_PUBLIC_KEY || '',
@@ -264,13 +411,16 @@ app.get('/api/billing/config', (req, res) => {
   });
 });
 
-app.post('/api/auth/register', async (req, res) => {
-  const { full_name, email, password, biz_name, biz_contact, biz_address, logo_url, currency } = req.body;
+app.post('/api/auth/register', rateLimitAuth, async (req, res) => {
+  const { full_name, email, password, biz_name, biz_contact, biz_address, logo_url, currency } = req.body || {};
   if (!full_name || !email || !password || !biz_name) {
     return res.status(400).json({ error: 'Please fill in your name, email, password, and business name.' });
   }
+  if (String(password).length < 6) {
+    return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+  }
 
-  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedEmail = String(email).trim().toLowerCase();
   try {
     const existing = await pool.query('SELECT id FROM users WHERE LOWER(email) = $1', [normalizedEmail]);
     if (existing.rows.length > 0) {
@@ -282,25 +432,22 @@ app.post('/api/auth/register', async (req, res) => {
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 0)
        RETURNING id`,
       [
-        full_name.trim(),
+        String(full_name).trim(),
         normalizedEmail,
-        hashPassword(password),
-        biz_name.trim(),
-        (biz_contact || '').trim(),
-        (biz_address || '').trim(),
-        logo_url || '',
+        hashPasswordScrypt(password),
+        String(biz_name).trim(),
+        String(biz_contact || '').trim(),
+        String(biz_address || '').trim(),
+        typeof logo_url === 'string' ? logo_url : '',
         currency || '₦'
       ]
     );
 
     const newId = inserted.rows[0].id;
     const userRes = await pool.query('SELECT * FROM users WHERE id = $1', [newId]);
-    const user = { ...userRes.rows[0] };
-    delete user.password_hash;
-    delete user.reset_code_hash;
-    user.has_active_sub = isSubscriptionActive(user);
-
+    const user = sanitizeUser(userRes.rows[0]);
     const token = createToken(user.id);
+
     res.status(201).json({
       token,
       user,
@@ -308,29 +455,36 @@ app.post('/api/auth/register', async (req, res) => {
       free_limit: FREE_DOC_LIMIT
     });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: 'Registration failed. Please try again.' });
   }
 });
 
-app.post('/api/auth/login', async (req, res) => {
-  const { email, password } = req.body;
+app.post('/api/auth/login', rateLimitAuth, async (req, res) => {
+  const { email, password } = req.body || {};
   if (!email || !password) {
     return res.status(400).json({ error: 'Email and password are required.' });
   }
 
-  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedEmail = String(email).trim().toLowerCase();
   try {
     const result = await pool.query('SELECT * FROM users WHERE LOWER(email) = $1', [normalizedEmail]);
-
-    if (result.rows.length === 0 || result.rows[0].password_hash !== hashPassword(password)) {
+    if (result.rows.length === 0) {
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
 
-    const user = { ...result.rows[0] };
-    delete user.password_hash;
-    delete user.reset_code_hash;
-    user.has_active_sub = isSubscriptionActive(user);
+    const row = result.rows[0];
+    const check = verifyPassword(password, row.password_hash);
+    if (!check.valid) {
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
 
+    if (check.needsUpgrade) {
+      const upgradedHash = hashPasswordScrypt(password);
+      await pool.query('UPDATE users SET password_hash = $1 WHERE id = $2', [upgradedHash, row.id]);
+      row.password_hash = upgradedHash;
+    }
+
+    const user = sanitizeUser(row);
     const countRes = await pool.query('SELECT COUNT(*) AS count FROM documents WHERE user_id = $1', [user.id]);
     const docsUsed = parseInt(countRes.rows[0].count, 10);
     const token = createToken(user.id);
@@ -342,57 +496,80 @@ app.post('/api/auth/login', async (req, res) => {
       free_limit: FREE_DOC_LIMIT
     });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: 'Login failed. Please try again.' });
   }
 });
 
-app.post('/api/auth/forgot-password', async (req, res) => {
-  const { email } = req.body;
+app.post('/api/auth/forgot-password', rateLimitAuth, async (req, res) => {
+  const { email } = req.body || {};
   if (!email) {
     return res.status(400).json({ error: 'Please enter your account email.' });
   }
-  const normalizedEmail = email.trim().toLowerCase();
-  try {
-    const found = await pool.query('SELECT id FROM users WHERE LOWER(email) = $1', [normalizedEmail]);
-    if (found.rows.length === 0) {
-      return res.status(404).json({ error: 'No account found with this email.' });
-    }
-    const code = String(Math.floor(100000 + Math.random() * 900000));
-    const codeHash = hashPassword(code);
-    const expiresAt = new Date(Date.now() + 20 * 60 * 1000).toISOString();
 
-    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_hash TEXT DEFAULT ''`);
-    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_expires TIMESTAMP NULL`);
+  const normalizedEmail = String(email).trim().toLowerCase();
+  try {
+    const found = await pool.query('SELECT id, email FROM users WHERE LOWER(email) = $1', [normalizedEmail]);
+    if (found.rows.length === 0) {
+      return res.status(200).json({
+        message: 'If an account with that email exists, a password reset code has been sent.'
+      });
+    }
+
+    const code = String(crypto.randomInt(100000, 1000000));
+    const codeHash = hashResetCode(code);
+    const expiresAt = new Date(Date.now() + 20 * 60 * 1000).toISOString();
 
     await pool.query(
       'UPDATE users SET reset_code_hash = $1, reset_code_expires = $2 WHERE id = $3',
       [codeHash, expiresAt, found.rows[0].id]
     );
 
-    res.json({
-      message: 'Reset code generated (valid for 20 minutes). Enter it below to set your new password.',
+    if (mailer) {
+      await mailer.sendMail({
+        from: process.env.SMTP_FROM || process.env.SMTP_USER,
+        to: found.rows[0].email,
+        subject: 'QuickReceipt Global — Password Reset Code',
+        text: `Your password reset code is ${code}. It expires in 20 minutes.`,
+        html: `<p>Your <strong>QuickReceipt Global</strong> password reset code is:</p><p style="font-size:20px;font-weight:bold;letter-spacing:3px;">${code}</p><p>This code expires in 20 minutes.</p>`
+      });
+
+      return res.json({
+        message: 'Password reset code sent to your email address.'
+      });
+    }
+
+    if (IS_PRODUCTION) {
+      return res.status(500).json({ error: 'Email service is not configured on the server.' });
+    }
+
+    return res.json({
+      message: 'Reset code generated for development (valid for 20 minutes).',
       reset_code: code
     });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Forgot password error:', err.message);
+    res.status(500).json({ error: 'Could not process password reset request.' });
   }
 });
 
-app.post('/api/auth/reset-password', async (req, res) => {
-  const { email, code, new_password } = req.body;
-  if (!email || !code || !new_password || String(new_password).length < 4) {
-    return res.status(400).json({ error: 'Provide email, reset code, and a new password (at least 4 characters).' });
+app.post('/api/auth/reset-password', rateLimitAuth, async (req, res) => {
+  const { email, code, new_password } = req.body || {};
+  if (!email || !code || !new_password || String(new_password).length < 6) {
+    return res.status(400).json({
+      error: 'Provide email, reset code, and a new password (at least 6 characters).'
+    });
   }
 
-  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedEmail = String(email).trim().toLowerCase();
   try {
     const userRes = await pool.query('SELECT * FROM users WHERE LOWER(email) = $1', [normalizedEmail]);
     if (userRes.rows.length === 0) {
-      return res.status(404).json({ error: 'Account not found.' });
+      return res.status(400).json({ error: 'Invalid or expired reset code.' });
     }
+
     const u = userRes.rows[0];
     const notExpired = u.reset_code_expires && new Date(u.reset_code_expires).getTime() > Date.now();
-    if (!u.reset_code_hash || !notExpired || u.reset_code_hash !== hashPassword(String(code).trim())) {
+    if (!u.reset_code_hash || !notExpired || !verifyResetCode(String(code).trim(), u.reset_code_hash)) {
       return res.status(400).json({ error: 'Invalid or expired reset code.' });
     }
 
@@ -400,12 +577,12 @@ app.post('/api/auth/reset-password', async (req, res) => {
       `UPDATE users
        SET password_hash = $1, reset_code_hash = '', reset_code_expires = NULL
        WHERE id = $2`,
-      [hashPassword(new_password), u.id]
+      [hashPasswordScrypt(new_password), u.id]
     );
 
     res.json({ message: 'Password updated successfully. You can now login with your new password.' });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: 'Could not reset password.' });
   }
 });
 
@@ -415,11 +592,7 @@ app.get('/api/me', requireAuth, async (req, res) => {
     if (userRes.rows.length === 0) {
       return res.status(404).json({ error: 'User not found.' });
     }
-    const user = { ...userRes.rows[0] };
-    delete user.password_hash;
-    delete user.reset_code_hash;
-    user.has_active_sub = isSubscriptionActive(user);
-
+    const user = sanitizeUser(userRes.rows[0]);
     const countRes = await pool.query('SELECT COUNT(*) AS count FROM documents WHERE user_id = $1', [req.userId]);
     const docsUsed = parseInt(countRes.rows[0].count, 10);
 
@@ -429,17 +602,13 @@ app.get('/api/me', requireAuth, async (req, res) => {
       free_limit: FREE_DOC_LIMIT
     });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: 'Could not load profile.' });
   }
 });
 
 app.put('/api/profile/style', requireAuth, async (req, res) => {
-  const { font_family, font_size, text_color, biz_name, biz_contact, biz_address, logo_url, currency } = req.body;
+  const { font_family, font_size, text_color, biz_name, biz_contact, biz_address, logo_url, currency } = req.body || {};
   try {
-    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS font_family TEXT DEFAULT 'sans-serif'`);
-    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS font_size TEXT DEFAULT '13px'`);
-    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS text_color TEXT DEFAULT '#0f172a'`);
-
     await pool.query(
       `UPDATE users
        SET font_family = COALESCE($1, font_family),
@@ -464,13 +633,10 @@ app.put('/api/profile/style', requireAuth, async (req, res) => {
       ]
     );
     const updated = await pool.query('SELECT * FROM users WHERE id = $1', [req.userId]);
-    const user = { ...updated.rows[0] };
-    delete user.password_hash;
-    delete user.reset_code_hash;
-    user.has_active_sub = isSubscriptionActive(user);
+    const user = sanitizeUser(updated.rows[0]);
     res.json({ message: 'Style & business settings saved.', user });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: 'Could not update profile settings.' });
   }
 });
 
@@ -482,12 +648,12 @@ app.get('/api/customers', requireAuth, async (req, res) => {
     );
     res.json(result.rows);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: 'Could not fetch customers.' });
   }
 });
 
 app.post('/api/customers', requireAuth, async (req, res) => {
-  const { name, contact, address } = req.body;
+  const { name, contact, address } = req.body || {};
   if (!name || !String(name).trim()) {
     return res.status(400).json({ error: 'Customer or client name is required.' });
   }
@@ -500,12 +666,12 @@ app.post('/api/customers', requireAuth, async (req, res) => {
     );
     res.status(201).json(inserted.rows[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: 'Could not save customer.' });
   }
 });
 
 app.post('/api/billing/verify', requireAuth, async (req, res) => {
-  const { transaction_id, tx_ref, plan_type } = req.body;
+  const { transaction_id, tx_ref, plan_type } = req.body || {};
   try {
     const txData = await verifyFlutterwaveTransaction(transaction_id);
     const planKey = PLANS[plan_type]
@@ -521,7 +687,7 @@ app.post('/api/billing/verify', requireAuth, async (req, res) => {
       return res.status(400).json({ error: 'Payment amount or status did not match the selected plan.' });
     }
 
-    const updatedUser = await activateUserPlan(
+    const updatedRow = await activateUserPlan(
       req.userId,
       planKey,
       txData.tx_ref || tx_ref || `FLW-${transaction_id}`,
@@ -530,13 +696,10 @@ app.post('/api/billing/verify', requireAuth, async (req, res) => {
       txData.currency
     );
 
-    if (updatedUser) {
-      updatedUser.has_active_sub = isSubscriptionActive(updatedUser);
-    }
-
+    const user = updatedRow ? sanitizeUser(updatedRow) : null;
     res.json({
       message: `${expectedPlan.label} activated successfully.`,
-      user: updatedUser
+      user
     });
   } catch (err) {
     res.status(400).json({ error: err.message || 'Verification failed.' });
@@ -548,7 +711,10 @@ app.post('/api/webhooks/flutterwave', async (req, res) => {
     const expectedHash = process.env.FLW_WEBHOOK_HASH;
     const receivedHash = req.headers['verif-hash'];
 
-    if (expectedHash && receivedHash !== expectedHash) {
+    if (IS_PRODUCTION && !expectedHash) {
+      return res.status(500).json({ error: 'Webhook hash not configured.' });
+    }
+    if (expectedHash && !constantTimeEquals(String(receivedHash || ''), String(expectedHash))) {
       return res.status(401).json({ error: 'Invalid webhook signature.' });
     }
 
@@ -593,12 +759,12 @@ app.post('/api/webhooks/flutterwave', async (req, res) => {
     return res.status(200).json({ received: true });
   } catch (err) {
     console.error('Webhook error:', err.message);
-    return res.status(200).json({ received: true, note: err.message });
+    return res.status(200).json({ received: true, note: 'Handled with warning.' });
   }
 });
 
 app.post('/api/documents', requireAuth, async (req, res) => {
-  const { doc_number, doc_type, cust_name, cust_contact, doc_date, items, grand_total, signature_data, notes } = req.body;
+  const { doc_number, doc_type, cust_name, cust_contact, doc_date, items, grand_total, signature_data, notes } = req.body || {};
 
   if (!doc_number || !doc_type || !Array.isArray(items) || items.length === 0) {
     return res.status(400).json({ error: 'Enter document details and at least one item.' });
@@ -634,21 +800,21 @@ app.post('/api/documents', requireAuth, async (req, res) => {
 
     const params = [
       req.userId,
-      doc_number,
-      doc_type,
+      String(doc_number).trim(),
+      String(doc_type).trim(),
       user.currency || '₦',
       user.full_name || '',
       user.biz_name,
       user.biz_contact || '',
       user.biz_address || '',
       user.logo_url || '',
-      (cust_name || '').trim(),
-      (cust_contact || '').trim(),
+      String(cust_name || '').trim(),
+      String(cust_contact || '').trim(),
       doc_date || new Date().toISOString().split('T')[0],
       JSON.stringify(items),
-      parseFloat(grand_total) || 0,
+      Number.isFinite(Number(grand_total)) ? Number(grand_total) : 0,
       signature_data || '',
-      (notes || '').trim()
+      String(notes || '').trim()
     ];
 
     const result = await pool.query(sql, params);
@@ -659,7 +825,7 @@ app.post('/api/documents', requireAuth, async (req, res) => {
       free_limit: FREE_DOC_LIMIT
     });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: 'Could not save document.' });
   }
 });
 
@@ -671,11 +837,11 @@ app.get('/api/documents', requireAuth, async (req, res) => {
     );
     res.json(result.rows);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: 'Could not load documents.' });
   }
 });
 
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname)));
 
 initDatabase().then(() => {
   app.listen(PORT, () => {
