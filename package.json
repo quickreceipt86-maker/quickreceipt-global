@@ -1,20 +1,17 @@
 {
   "name": "quickreceipt-global",
-  "version": "1.1.0",
-  "private": true,
-  "description": "QuickReceipt Global - professional receipts, invoices and business documents",
+  "version": "2.0.0",
+  "description": "Global Multi-Language Cash Receipt, Invoice & Document Web Application",
   "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "check": "node --check server.js"
-  },
   "engines": {
-    "node": ">=18"
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.18.2",
-    "nodemailer": "^6.9.16",
     "pg": "^8.11.3"
   }
 }
