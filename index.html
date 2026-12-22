@@ -4,1321 +4,176 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
-  <title>QuickReceipt Global | Professional Receipts, Invoices & Business Documents</title>
-  <meta name="description" content="Create professional receipts, invoices, quotations and business documents in minutes with QuickReceipt Global." />
-  <meta name="theme-color" content="#064e3b" />
+  <title>QuickReceipt Global v2.0</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #134e4a;
-      --accent: #14b8a6;
-      --gold: #d97706;
-      --bg: #f4f7fb;
+      --primary: #059669;
+      --primary-dark: #065f46;
+      --accent: #10b981;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #172033;
-      --muted: #667085;
-      --border: #e4e9f0;
-      --cell-border: #d9e1ea;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --cell-border: #94a3b8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-      line-height: 1.4;
-      letter-spacing: .005em;
-      top: 0 !important;
-      position: static !important;
-    }
-
-    .goog-te-banner-frame.skiptranslate,
-    iframe.goog-te-banner-frame,
-    .skiptranslate > iframe,
-    #goog-gt-tt,
-    .goog-te-balloon-frame,
-    .goog-te-gadget-icon,
-    .goog-te-gadget span {
-      display: none !important;
-      visibility: hidden !important;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.4; }
 
     header {
-      background: linear-gradient(120deg, #102a43 0%, #0f766e 58%, #14b8a6 100%);
-      color: #fff;
-      padding: 13px clamp(14px, 3vw, 30px);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 8px 28px rgba(15, 42, 67, 0.16);
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 50; box-shadow: 0 3px 12px rgba(0,0,0,0.18);
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 8px; }
     .brand-icon {
-      background: #fff;
-      color: var(--primary-dark);
-      font-weight: 900;
-      font-size: 14px;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
-    }
-
-    .brand h1 {
-      font-size: 18px;
-      font-weight: 800;
-      white-space: nowrap;
-      letter-spacing: -0.35px;
-    }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .globe-only-wrap {
-      position: relative;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.52);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.18s ease;
-    }
-
-    .globe-only-wrap:active {
-      transform: scale(0.9);
-    }
-
-    #google_translate_element {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.01;
-      cursor: pointer;
-      z-index: 3;
-      display: block !important;
-    }
-
-    #google_translate_element .goog-te-gadget,
-    #google_translate_element select,
-    .goog-te-combo {
-      width: 100% !important;
-      height: 100% !important;
-      opacity: 0.01 !important;
-      cursor: pointer !important;
-      display: block !important;
-    }
-
-    .quota-pill {
-      background: rgba(255, 255, 255, 0.2);
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .btn-upgrade-top {
-      background: #f59e0b;
-      color: #fff;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.15s ease;
-    }
-
-    .btn-upgrade-top:active {
-      transform: scale(0.93);
-    }
-
-    .btn-logout {
-      background: rgba(15, 23, 42, 0.28);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      padding: 5px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .btn-logout:active {
-      transform: scale(0.93);
-    }
-
-    .auth-wrapper {
-      max-width: 500px;
-      margin: 20px auto;
-      padding: 0 12px;
-    }
-
-    .panel {
-      background: var(--card);
-      border-radius: 18px;
-      padding: clamp(14px, 2vw, 22px);
-      border: 1px solid #e7edf3;
-      box-shadow: 0 10px 34px rgba(16, 42, 67, 0.055);
-      min-width: 0;
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      margin-bottom: 12px;
-      background: #e2e8f0;
-      padding: 3px;
-      border-radius: 10px;
-    }
-
-    .auth-tab {
-      padding: 8px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      background: transparent;
-      color: var(--muted);
-    }
-
-    .auth-tab.active {
-      background: #fff;
-      color: var(--primary-dark);
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-      text-decoration: underline;
-      padding: 4px 0;
-    }
-
-    .reset-box {
-      margin-top: 10px;
-      padding: 10px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      display: none;
-    }
-
-    .app-container {
-      max-width: 1480px;
-      margin: 22px auto 48px;
-      padding: 0 clamp(12px, 2.4vw, 28px);
-      display: none;
-    }
-
-    .top-nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      position: sticky;
-      top: 62px;
-      z-index: 30;
-      background: rgba(244, 247, 251, 0.92);
-      backdrop-filter: blur(12px);
-      padding: 8px 0 12px;
-      border-bottom: 1px solid #e7edf3;
-    }
-
-    .nav-tab {
-      padding: 10px 16px;
-      border-radius: 11px;
-      border: 1px solid transparent;
-      background: #fff;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .nav-tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 3px 12px rgba(15, 118, 110, 0.12);
-    }
-
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.04fr) minmax(340px, 0.96fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    .editor-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .editor-welcome {
-      padding: 13px 15px;
-      border-radius: 13px;
-      background: linear-gradient(120deg, #102a43, #0f766e);
-      color: #fff;
-    }
-
-    .editor-welcome-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-    }
-
-    .editor-welcome-sub {
-      font-size: 11px;
-      opacity: 0.88;
-      margin-top: 3px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 13px;
-      margin-bottom: 10px;
-    }
-
-    @media (max-width: 520px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.025em;
-      text-transform: uppercase;
-      color: #475467;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      min-width: 0;
-      min-height: 42px;
-      padding: 10px 12px;
-      border: 1px solid #d8e1eb;
-      border-radius: 10px;
-      font-size: 13px;
-      color: var(--text);
-      background: #fbfcfe;
-      outline: none;
-      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: #0f9b8e;
-      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12);
-      background: #fff;
-    }
-
-    .studio-box, .calc-box, .deed-form-box {
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 10px;
-      margin-bottom: 10px;
-    }
-
-    .studio-box {
-      background: linear-gradient(135deg, #f0fdfa, #f8fafc);
-    }
-
-    .studio-title {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: var(--primary-dark);
-      margin-bottom: 7px;
-    }
-
-    .color-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .color-swatch {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      box-shadow: 0 0 0 1px #94a3b8;
-      cursor: pointer;
-    }
-
-    .color-picker-input {
-      width: 38px;
-      min-height: 28px;
-      height: 28px;
-      padding: 1px;
-    }
-
-    .deed-form-box {
-      background: #fffbeb;
-      display: none;
-    }
-
-    .deed-form-title {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #92400e;
-      margin-bottom: 7px;
-    }
-
-    .logo-picker-card {
-      border: 1px dashed #94a3b8;
-      border-radius: 10px;
-      padding: 8px;
-      background: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .logo-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .logo-chip-btn {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #0f172a;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .logo-preview-thumb {
-      width: 38px;
-      height: 38px;
-      object-fit: contain;
-      border-radius: 7px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      display: none;
-    }
-
-    .hidden-input {
-      display: none;
-    }
-
-    .cells-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid #e1e7ef;
-      border-radius: 12px;
-      margin-top: 4px;
-      background: #fff;
-    }
-
-    table.input-cells-grid {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-
-    table.input-cells-grid th {
-      background: #f1f5f9;
-      color: #0f172a;
-      font-weight: 700;
-      padding: 9px 7px;
-      border: 1px solid #e1e7ef;
-      text-align: left;
-    }
-
-    table.input-cells-grid td {
-      padding: 6px;
-      border: 1px solid #e8edf3;
-      vertical-align: middle;
-    }
-
-    table.input-cells-grid td.row-num {
-      text-align: center;
-      font-weight: 700;
-      color: var(--muted);
-      width: 28px;
-      background: #f8fafc;
-    }
-
-    table.input-cells-grid td.action-cell {
-      text-align: center;
-    }
-
-    table.input-cells-grid td input {
-      padding: 5px 6px;
-      min-height: 34px;
-      font-size: 12px;
-      border-radius: 6px;
-      background: #fff;
-    }
-
-    .calc-box {
-      background: #f8fafc;
-    }
-
-    .sig-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 560px) {
-      .sig-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .sig-box {
-      border: 1px solid #e3e9f0;
-      border-radius: 12px;
-      padding: 12px;
-      background: #f8fafc;
-    }
-
-    canvas.sig-pad {
-      width: 100%;
-      height: 70px;
-      background: #fff;
-      border: 1px dashed #94a3b8;
-      border-radius: 7px;
-      touch-action: none;
-      display: block;
-      margin-top: 4px;
-    }
-
-    .btn {
-      min-height: 38px;
-      padding: 9px 15px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 750;
-      cursor: pointer;
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
-    }
-
-    .btn:hover {
-      filter: brightness(0.97);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
-    }
-
-    .btn:active {
-      transform: scale(0.94);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    .btn-add {
-      background: #d1fae5;
-      color: var(--primary-dark);
-      margin-top: 6px;
-      padding: 6px 12px;
-      font-size: 11px;
-    }
-
-    .btn-remove {
-      background: #fee2e2;
-      color: #b91c1c;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1px solid #fca5a5;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-clear {
-      background: #e2e8f0;
-      color: #334155;
-      padding: 4px 10px;
-      min-height: 30px;
-      font-size: 11px;
-      margin-top: 5px;
-    }
-
+      background: #fff; color: var(--primary-dark); font-weight: 900; font-size: 13px;
+      width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; }
+    .header-controls { display: flex; align-items: center; gap: 6px; }
+    .quota-pill { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .btn-upgrade-top { background: #f59e0b; color: #fff; border: none; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .btn-logout { background: rgba(15,23,42,0.3); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    .auth-wrapper { max-width: 500px; margin: 22px auto; padding: 0 12px; }
+    .app-container { max-width: 1260px; margin: 14px auto 34px; padding: 0 12px; display: none; }
+    .panel { background: var(--card); border-radius: 14px; padding: 15px; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+
+    .social-banner {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+    }
+    .cover-photo { height: 96px; background: linear-gradient(120deg, var(--primary-dark), var(--primary) 55%, #1d4ed8); }
+    .profile-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px;
+      padding: 0 16px 14px; margin-top: -34px;
+    }
+    .profile-left { display: flex; align-items: flex-end; gap: 12px; }
+    .profile-avatar {
+      width: 68px; height: 68px; border-radius: 16px; background: #fff; border: 3px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.14); display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 18px; color: var(--primary-dark); overflow: hidden;
+    }
+    .profile-meta h2 { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 6px; }
+    .verified-badge { background: #1877f2; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 999px; font-weight: 800; }
+    .profile-meta p { font-size: 12px; color: var(--muted); }
+    .social-stats { display: flex; gap: 12px; font-size: 12px; font-weight: 700; color: #334155; }
+
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #e2e8f0; padding: 3px; border-radius: 10px; gap: 4px; margin-bottom: 12px; }
+    .auth-tab { padding: 7px; border: none; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; background: transparent; color: var(--muted); }
+    .auth-tab.active { background: #fff; color: var(--primary-dark); }
+    .top-nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .nav-tab { padding: 7px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .nav-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .workspace-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 920px) { .workspace-grid { grid-template-columns: 1fr; } }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 3px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 11px; font-weight: 700; color: #334155; }
+    input, select { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; background: #f8fafc; }
+
+    .studio-box, .deed-form-box, .calc-box {
+      border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-top: 10px; margin-bottom: 10px;
+    }
+    .studio-box { background: #f0fdf4; }
+    .deed-form-box { background: #fffbeb; display: none; }
+    .calc-box { background: #f8fafc; }
+
+    table.input-cells-grid { width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; }
+    table.input-cells-grid th, table.input-cells-grid td { border: 1px solid var(--cell-border); padding: 5px; }
+    table.input-cells-grid th { background: #e2e8f0; text-align: left; }
+
+    .btn { padding: 8px 13px; border-radius: 999px; border: none; font-weight: 700; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-save { background: #0284c7; color: #fff; }
-    .btn-share { background: #0f766e; color: #fff; }
+    .btn-pdf { background: #0f172a; color: #fff; }
     .btn-whatsapp { background: #16a34a; color: #fff; }
-    .btn-facebook { background: #1d4ed8; color: #fff; }
-    .btn-copy { background: #475569; color: #fff; }
-    .btn-secondary { background: #334155; color: #fff; }
+    .btn-facebook { background: #1877f2; color: #fff; }
+    .btn-secondary { background: #475569; color: #fff; }
     .btn-pay { background: #d97706; color: #fff; }
-
-    .actions-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      position: sticky;
-      bottom: 8px;
-      z-index: 12;
-      padding: 10px;
-      margin: 4px -4px 0;
-      border: 1px solid #e5eaf0;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 28px rgba(16, 42, 67, 0.1);
-    }
-
-    .toast {
-      margin-top: 8px;
-      padding: 8px 11px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      display: none;
-    }
-
-    .toast.success {
-      display: block;
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .toast.error {
-      display: block;
-      background: #fee2e2;
-      color: #991b1b;
-    }
+    .btn-danger { background: #dc2626; color: #fff; padding: 5px 10px; }
+    .actions-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 
     .paywall-banner {
-      display: none;
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      padding: 10px;
-      border-radius: 9px;
-      margin-bottom: 10px;
-      font-size: 12px;
-    }
-
-    .preview-panel {
-      position: sticky;
-      top: 126px;
-      max-height: calc(100vh - 145px);
-      overflow: auto;
+      display: none; background: #fef3c7; border: 1px solid #f59e0b; color: #78350f;
+      padding: 10px; border-radius: 9px; margin-bottom: 10px; font-size: 12px;
     }
 
     .receipt-paper {
-      --template-primary: #0f766e;
-      --template-soft: #ecfdf5;
-      --template-border: #99f6e4;
-      position: relative;
-      overflow: hidden;
-      background: #fff;
-      border: 1px solid var(--template-border);
-      border-radius: 16px;
-      padding: clamp(14px, 2vw, 24px);
-      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+      position: relative; overflow: hidden; background: #fff;
+      border: 1.5px solid var(--primary); border-radius: 12px; padding: 18px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
     }
-
-    .receipt-paper.letterhead-mode {
-      border: 2px solid #065f46;
-      border-radius: 6px;
-    }
-
-    .receipt-top-ribbon {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: var(--template-primary);
-    }
+    .receipt-top-ribbon { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--primary-dark), var(--primary), #f59e0b); }
 
     .receipt-watermark {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      align-items: center;
-      justify-items: center;
-      opacity: 0.085;
-      font-size: 14px;
-      font-weight: 900;
-      color: #065f46;
-      transform: rotate(-24deg);
-      z-index: 0;
-      user-select: none;
-    }
-
-    .receipt-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .template-classic { border-radius: 4px; box-shadow: none; }
-    .template-classic .amount-hero { border-radius: 4px; }
-    .template-minimal { border: 0; box-shadow: none; }
-    .template-minimal .receipt-top-ribbon, .template-minimal .receipt-watermark { display: none; }
-    .template-minimal .amount-hero { background: transparent; border: 0; border-bottom: 1px solid #e5e7eb; border-radius: 0; }
-    .template-corporate { border-radius: 10px; }
-    .template-elegant { border-radius: 3px; }
-    .template-elegant .biz-brand h2 { font-family: Georgia, serif; letter-spacing: 0.02em; }
-    .template-bold .doc-pill { border-radius: 2px; letter-spacing: 0.08em; }
-    .template-bold .amount-hero { border-radius: 3px; }
-    .template-retail .amount-hero { text-align: left; border-left: 5px solid var(--template-primary); }
-    .template-service .receipt-top { border-bottom-style: dashed; }
-    .template-education .receipt-watermark { opacity: 0.045; }
-    .template-property { border: 2px solid var(--template-primary); border-radius: 2px; }
-    .template-property .receipt-top-ribbon { height: 8px; }
-    .template-thermal { max-width: 390px; margin: auto; padding: 12px; border: 1px dashed #9ca3af; border-radius: 0; box-shadow: none; }
-    .template-thermal .receipt-top { display: block; text-align: center; }
-    .template-thermal .doc-meta-right { text-align: center; margin-top: 8px; }
-    .template-thermal .parties-grid { grid-template-columns: 1fr; }
-    .template-thermal .party-cell:first-child { border-right: 0; border-bottom: 1px solid var(--cell-border); }
-    .template-premium { border: 2px solid #b7791f; }
-    .template-premium .receipt-top-ribbon { background: linear-gradient(90deg, #92400e, #d6a84f, #92400e); }
-
-    .template-picker-wrap {
-      background: #f8fafc;
-      border: 1px solid #e7edf3;
-      border-radius: 13px;
-      padding: 12px;
-    }
-
-    .template-hint {
-      color: #667085;
-      font-size: 11px;
-      margin-top: 1px;
-    }
-
-    .template-gallery {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .template-card {
-      appearance: none;
-      width: 100%;
-      min-width: 0;
-      border: 1px solid #dbe3ea;
-      border-radius: 11px;
-      padding: 8px;
-      background: #fff;
-      color: #0f172a;
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
-    }
-
-    .template-card:hover { border-color: #94a3b8; transform: translateY(-1px); }
-    .template-card:focus-visible { outline: 3px solid rgba(16, 185, 129, 0.28); outline-offset: 2px; }
-    .template-card[aria-pressed="true"] {
-      border-color: #059669;
-      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.13);
-      background: #f0fdf9;
-    }
-
-    .template-thumb {
-      height: 54px;
-      border: 1px solid var(--thumb-border);
-      border-radius: 6px;
-      background: var(--thumb-bg);
-      padding: 7px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      overflow: hidden;
-      margin-bottom: 7px;
-    }
-
-    .template-thumb-head { height: 8px; width: 58%; border-radius: 2px; background: var(--thumb-primary); }
-    .template-thumb-line { height: 3px; width: 100%; border-radius: 2px; background: #cbd5e1; opacity: 0.8; }
-    .template-thumb-line.short { width: 62%; }
-    .template-thumb-total { height: 7px; width: 42%; margin-left: auto; border-radius: 2px; background: var(--thumb-primary); }
-    .template-card-name { display: block; font-size: 10px; line-height: 1.25; font-weight: 750; }
-    .template-card-tag { display: block; margin-top: 3px; color: #64748b; font-size: 9px; line-height: 1.2; }
-
-    .letterhead-banner {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid var(--template-primary);
-      padding: 7px 10px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-      font-size: 11px;
-      display: none;
-    }
-
-    .deed-center-header {
-      text-align: center;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 1.5px solid #cbd5e1;
-    }
-
-    .deed-crest-img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      margin: 0 auto 4px auto;
-      display: none;
-    }
-
-    .deed-authority-title {
-      font-size: 15px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .deed-sub-meta {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 11px;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed #cbd5e1;
-    }
-
-    .deed-heading-bar {
-      text-align: center;
-      font-weight: 900;
-      font-size: 12px;
-      text-decoration: underline;
-      margin: 8px 0;
-      text-transform: uppercase;
-    }
-
-    .deed-lines-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 10px;
-      font-size: 11px;
-    }
-
-    .deed-lines-table td {
-      padding: 5px 6px;
-      border-bottom: 1px dotted #94a3b8;
-      vertical-align: bottom;
-    }
-
-    .deed-witness-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-      font-size: 10.5px;
-    }
-
-    @media (max-width: 520px) {
-      .deed-witness-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .deed-witness-card {
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 6px 8px;
-      background: rgba(248, 250, 252, 0.92);
-    }
-
-    .deed-footer-note {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1.5px solid #94a3b8;
-      text-align: center;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .receipt-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 1.5px solid var(--template-border);
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-
-    .biz-brand {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .receipt-logo {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      border-radius: 7px;
-      border: 1px solid #d1fae5;
-      background: #fff;
-      display: none;
-      flex-shrink: 0;
-    }
-
-    .biz-brand h2 {
-      font-size: 15px;
-      font-weight: 800;
-      word-break: break-word;
-    }
-
-    .biz-brand p {
-      font-size: 11px;
-      color: var(--muted);
-      word-break: break-word;
-    }
-
-    .doc-meta-right {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .doc-pill {
-      display: inline-block;
-      background: var(--template-primary);
-      color: #fff;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-
-    .doc-meta-right p {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .amount-hero {
-      text-align: center;
-      padding: 10px;
-      margin-bottom: 10px;
-      background: var(--template-soft);
-      border: 1px solid var(--template-border);
-      border-radius: 10px;
-    }
-
-    .amount-hero .big-amt {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--template-primary);
-      word-break: break-word;
-    }
-
-    .amount-hero .status-tag {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 10px;
-      font-weight: 800;
-      color: #065f46;
-      background: #ffffff;
-      border: 1px solid #6ee7b7;
-      padding: 2px 10px;
-      border-radius: 999px;
-    }
-
-    .parties-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border: 1px solid var(--cell-border);
-      border-radius: 8px;
-      margin-bottom: 10px;
-      font-size: 11px;
-      overflow: hidden;
-    }
-
-    .party-cell {
-      padding: 7px 9px;
-      background: rgba(248, 250, 252, 0.9);
-      min-width: 0;
-    }
-
-    .party-cell:first-child {
-      border-right: 1px solid var(--cell-border);
-    }
-
-    .party-cell.right {
-      text-align: right;
-    }
-
-    .party-cell .lbl {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 10px;
-    }
-
-    .party-cell .val {
-      font-weight: 800;
-      font-size: 12px;
-      word-break: break-word;
-    }
-
-    .party-sub {
-      color: var(--muted);
-    }
-
-    .receipt-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin-bottom: 10px;
-    }
-
-    table.receipt-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 10.5px;
-      table-layout: fixed;
-    }
-
-    table.receipt-table th {
-      background: var(--template-soft);
-      color: var(--template-primary);
-      text-align: left;
-      padding: 5px 5px;
-      border: 1px solid var(--template-border);
-      font-weight: 800;
-      word-break: break-word;
-    }
-
-    table.receipt-table td {
-      padding: 5px 5px;
-      border: 1px solid var(--cell-border);
-      word-break: break-word;
-      background: rgba(255, 255, 255, 0.88);
-    }
-
-    table.receipt-table th.num,
-    table.receipt-table td.num {
-      text-align: right;
-    }
-
-    .summary-cells {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 10px;
-      font-size: 11px;
-    }
-
-    .summary-cells td {
-      padding: 5px 8px;
-      border: 1px solid var(--cell-border);
-      word-break: break-word;
-      background: rgba(255, 255, 255, 0.9);
-    }
-
-    .summary-cells td.val-col {
-      text-align: right;
-      font-weight: 700;
-    }
-
-    .summary-cells tr.grand-row td {
-      background: #f0fdf4;
-      font-weight: 900;
-      font-size: 12.5px;
-      color: var(--primary-dark);
-    }
-
-    .summary-cells tr.due-row td {
-      background: #fffbeb;
-      font-weight: 900;
-      font-size: 12.5px;
-      color: #b45309;
-    }
-
-    .sig-display-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed #cbd5e1;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .sig-brand-tag {
-      margin-top: 3px;
-      font-weight: 700;
-    }
-
-    .sig-pair {
-      display: flex;
-      gap: 14px;
-      align-items: flex-end;
-    }
-
-    .sig-buyer-wrap {
-      text-align: center;
-    }
-
-    .sig-issuer-wrap {
-      text-align: right;
-    }
-
-    .sig-img {
-      max-height: 40px;
-      max-width: 115px;
-      object-fit: contain;
-      display: none;
-    }
-
-    .secondary-section {
-      display: none;
-      margin-top: 18px;
-    }
-
-    .section-heading {
-      margin-bottom: 8px;
-      font-size: 14px;
-    }
-
-    .search-row {
-      margin-bottom: 10px;
-    }
-
-    .history-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 10px;
-    }
-
-    .customers-grid {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 8px;
-    }
-
-    .history-card {
-      border: 1px solid #e7edf3;
-      background: #fff;
-      border-radius: 13px;
-      padding: 14px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .history-card:hover {
-      border-color: var(--primary);
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 100;
-      overflow-y: auto;
-    }
-
-    .modal {
-      background: #fff;
-      max-width: 430px;
-      width: 100%;
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .modal-title {
-      margin-bottom: 6px;
-      font-size: 16px;
-    }
-
-    .modal-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .plan-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .plan-card {
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px;
-      cursor: pointer;
-      background: #f8fafc;
-    }
-
-    .plan-card.selected {
-      border-color: var(--primary);
-      background: #ecfdf5;
-    }
-
-    .plan-card .p-title {
-      font-weight: 800;
-      font-size: 12px;
-    }
-
-    .plan-card .p-price {
-      font-weight: 900;
-      font-size: 14px;
-      color: var(--primary-dark);
-      margin-top: 3px;
-    }
-
-    .plan-card .p-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .view-modal-card {
-      background: #fff;
-      max-width: 560px;
-      width: 100%;
-      border-radius: 14px;
-      padding: 14px;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-
-    @media (max-width: 900px) {
-      .workspace-grid { grid-template-columns: 1fr; }
-      .preview-panel { position: static; max-height: none; order: 2; }
-      .top-nav-tabs { top: 58px; }
-    }
-
-    @media (max-width: 560px) {
-      header { padding: 10px 12px; }
-      .quota-pill { display: none; }
-      .app-container { margin-top: 10px; }
-      .panel { border-radius: 14px; }
-      .actions-bar { bottom: 4px; gap: 6px; }
-      .actions-bar .btn { flex: 1 1 calc(50% - 6px); }
-      .cells-table-wrap { overflow-x: auto; }
-      table.input-cells-grid { min-width: 460px; }
-      .receipt-paper { padding: 12px; }
-      .template-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-      .template-card { padding: 7px; }
-      .template-thumb { height: 48px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .template-card { transition: none; }
-    }
+      position: absolute; inset: 0; pointer-events: none;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+      align-items: center; justify-items: center;
+      opacity: 0.1; font-size: 14px; font-weight: 900; color: var(--primary-dark);
+      transform: rotate(-25deg); z-index: 0; user-select: none;
+    }
+    .center-seal {
+      position: absolute; right: 22px; bottom: 86px; width: 88px; height: 88px;
+      border: 3px double rgba(6, 95, 70, 0.25); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      font-size: 10px; font-weight: 900; color: rgba(6, 95, 70, 0.3);
+      transform: rotate(-16deg); pointer-events: none; z-index: 0;
+    }
+    .receipt-content { position: relative; z-index: 1; }
+    .receipt-top { display: flex; justify-content: space-between; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 10px; gap: 8px; }
+    .doc-pill { display: inline-block; background: var(--primary); color: #fff; font-weight: 800; font-size: 10.5px; padding: 3px 10px; border-radius: 6px; }
+    .amount-hero { text-align: center; padding: 10px; margin-bottom: 10px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; }
+    .amount-hero .big-amt { font-size: 22px; font-weight: 900; color: var(--primary-dark); }
+
+    table.receipt-table, table.summary-cells { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 11px; }
+    table.receipt-table th, table.receipt-table td, table.summary-cells td { border: 1px solid var(--cell-border); padding: 5px 6px; }
+    table.receipt-table th { background: #ecfdf5; color: #065f46; text-align: left; }
+    .num, .val-col { text-align: right; }
+
+    .receipt-footer-qr { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; gap: 10px; }
+    #qrcodeBox { width: 64px; height: 64px; }
+
+    .history-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .history-card { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 11px; font-size: 12px; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); align-items: center; justify-content: center; padding: 14px; z-index: 100; }
+    .modal { background: #fff; max-width: 440px; width: 100%; border-radius: 14px; padding: 18px; }
+    .plan-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .plan-card { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px; cursor: pointer; }
+    .plan-card.selected { border-color: var(--primary); background: #ecfdf5; }
+    .toast { margin-top: 8px; padding: 8px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; display: none; }
+    .toast.success { display: block; background: #dcfce7; color: #166534; }
+    .toast.error { display: block; background: #fee2e2; color: #991b1b; }
 
     @media print {
-      body { background: #fff; }
-      header, .top-nav-tabs, .editor-panel, .secondary-section, .no-print { display: none !important; }
-      .app-container, .workspace-grid { display: block; margin: 0; padding: 0; }
-      .preview-panel { position: static; max-height: none; overflow: visible; }
-      .preview-panel .receipt-paper { border: none; box-shadow: none; padding: 0; }
+      header, .social-banner, .top-nav-tabs, .editor-panel, .actions-bar { display: none !important; }
+      .workspace-grid { display: block; }
+      .receipt-paper { border: none; box-shadow: none; }
     }
   </style>
 </head>
 <body>
-
   <header class="notranslate">
     <div class="brand">
-      <div class="brand-icon" id="headerBrandLogo">QR</div>
-      <h1>QuickReceipt</h1>
+      <div class="brand-icon">QR</div>
+      <h1>QuickReceipt Global</h1>
     </div>
-
     <div class="header-controls">
-      <div class="globe-only-wrap" title="Language">
-        <span id="headerGlobeIcon">🌐</span>
-        <div id="google_translate_element"></div>
-      </div>
-      <div class="quota-pill" id="quotaPill">Free: 5/5</div>
-      <button class="btn-upgrade-top" id="upgradeTopBtn" onclick="openPaymentModal()">Upgrade</button>
-      <button class="btn-logout" id="logoutBtn" onclick="logout()">Logout</button>
+      <div class="quota-pill" id="quotaPill" style="display:none;">Free: 5/5</div>
+      <button class="btn-upgrade-top" id="upgradeTopBtn" style="display:none;" onclick="openPaymentModal()">Upgrade</button>
+      <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
     </div>
   </header>
 
@@ -1328,23 +183,13 @@
         <button class="auth-tab active" id="tabRegister" onclick="switchAuthTab('register')">Create Account</button>
         <button class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
       </div>
-
       <div id="registerForm">
         <div class="form-grid">
+          <div class="form-group"><label>Full Name</label><input type="text" id="regFullName" /></div>
+          <div class="form-group"><label>Email</label><input type="email" id="regEmail" /></div>
+          <div class="form-group"><label>Password</label><input type="password" id="regPassword" /></div>
           <div class="form-group">
-            <label for="regFullName">Your Name</label>
-            <input type="text" id="regFullName" placeholder="Full name" />
-          </div>
-          <div class="form-group">
-            <label for="regEmail">Email</label>
-            <input type="email" id="regEmail" placeholder="you@example.com" />
-          </div>
-          <div class="form-group">
-            <label for="regPassword">Password</label>
-            <input type="password" id="regPassword" placeholder="Min. 6 characters" />
-          </div>
-          <div class="form-group">
-            <label for="regCurrency">Currency</label>
+            <label>Currency (Auto-Detected)</label>
             <select id="regCurrency">
               <option value="₦">NGN (₦)</option>
               <option value="$">USD ($)</option>
@@ -1354,2412 +199,543 @@
               <option value="KSh">KES (KSh)</option>
               <option value="R">ZAR (R)</option>
               <option value="SAR">SAR</option>
-              <option value="AED">AED — UAE Dirham</option>
-              <option value="C$">CAD — Canadian Dollar (C$)</option>
-              <option value="A$">AUD — Australian Dollar (A$)</option>
-              <option value="NZ$">NZD — New Zealand Dollar (NZ$)</option>
-              <option value="S$">SGD — Singapore Dollar (S$)</option>
-              <option value="HK$">HKD — Hong Kong Dollar (HK$)</option>
-              <option value="CHF">CHF — Swiss Franc</option>
-              <option value="¥">JPY / CNY — Yen / Yuan (¥)</option>
-              <option value="₹">INR — Indian Rupee (₹)</option>
-              <option value="₨">PKR — Pakistani Rupee (₨)</option>
-              <option value="৳">BDT — Bangladeshi Taka (৳)</option>
-              <option value="R$">BRL — Brazilian Real (R$)</option>
-              <option value="MX$">MXN — Mexican Peso (MX$)</option>
-              <option value="₺">TRY — Turkish Lira (₺)</option>
-              <option value="₽">RUB — Russian Ruble (₽)</option>
-              <option value="kr">SEK / NOK / DKK — Krona / Krone</option>
-              <option value="zł">PLN — Polish Złoty (zł)</option>
-              <option value="Kč">CZK — Czech Koruna (Kč)</option>
-              <option value="Ft">HUF — Hungarian Forint (Ft)</option>
-              <option value="₫">VND — Vietnamese Dong (₫)</option>
-              <option value="₱">PHP — Philippine Peso (₱)</option>
-              <option value="฿">THB — Thai Baht (฿)</option>
-              <option value="Rp">IDR — Indonesian Rupiah (Rp)</option>
-              <option value="RM">MYR — Malaysian Ringgit (RM)</option>
-              <option value="₪">ILS — Israeli New Shekel (₪)</option>
-              <option value="CFA">XOF — West African CFA Franc (CFA)</option>
-              <option value="FCFA">XAF — Central African CFA Franc</option>
-              <option value="USh">UGX — Ugandan Shilling (USh)</option>
-              <option value="TSh">TZS — Tanzanian Shilling (TSh)</option>
-              <option value="Br">ETB — Ethiopian Birr (Br)</option>
-              <option value="E£">EGP — Egyptian Pound (E£)</option>
+              <option value="AED">AED</option>
             </select>
           </div>
-          <div class="form-group full">
-            <label for="regBizName">Business / Authority / School Name</label>
-            <input type="text" id="regBizName" placeholder="e.g. Jama'are Local Government / Shop / Farm" />
-          </div>
-          <div class="form-group">
-            <label for="regBizContact">Phone / Email / Ref</label>
-            <input type="text" id="regBizContact" placeholder="Phone, email, or file ref" />
-          </div>
-          <div class="form-group">
-            <label for="regBizAddress">Address / District Office</label>
-            <input type="text" id="regBizAddress" placeholder="e.g. District Head Office, LGA, State" />
-          </div>
-          <div class="form-group full">
-            <label>Logo / Crest / Stamp</label>
-            <div class="logo-picker-card">
-              <div class="logo-actions-row">
-                <button type="button" class="logo-chip-btn" onclick="document.getElementById('logoFileInput').click()">📁 Files</button>
-                <button type="button" class="logo-chip-btn" onclick="document.getElementById('logoCameraInput').click()">📷 Camera</button>
-                <button type="button" class="logo-chip-btn" onclick="toggleLogoUrlInput()">🔗 Link</button>
-              </div>
-              <input type="file" id="logoFileInput" accept="image/*" class="hidden-input" onchange="handleLogoFile(this)" />
-              <input type="file" id="logoCameraInput" accept="image/*" capture="environment" class="hidden-input" onchange="handleLogoFile(this)" />
-              <input type="url" id="logoUrlInput" placeholder="https://..." class="hidden-input" oninput="applyLogoUrl(this.value)" />
-              <img id="regLogoPreview" class="logo-preview-thumb" alt="Logo" />
-            </div>
-          </div>
+          <div class="form-group full"><label>Business / School / Authority Name</label><input type="text" id="regBizName" /></div>
+          <div class="form-group"><label>Phone / Email / Ref</label><input type="text" id="regBizContact" /></div>
+          <div class="form-group"><label>Address</label><input type="text" id="regBizAddress" /></div>
         </div>
-        <button class="btn btn-primary btn-full" id="registerBtn" onclick="registerUser()">Create Account</button>
+        <button class="btn btn-primary" style="width:100%;" onclick="registerUser()">Create Account</button>
       </div>
-
-      <div id="loginForm" class="hidden-input">
+      <div id="loginForm" style="display:none;">
         <div class="form-grid">
-          <div class="form-group full">
-            <label for="loginEmail">Email</label>
-            <input type="email" id="loginEmail" placeholder="you@example.com" />
-          </div>
-          <div class="form-group full">
-            <label for="loginPassword">Password</label>
-            <input type="password" id="loginPassword" placeholder="Password" />
-          </div>
+          <div class="form-group full"><label>Email</label><input type="email" id="loginEmail" /></div>
+          <div class="form-group full"><label>Password</label><input type="password" id="loginPassword" /></div>
         </div>
-        <button class="btn btn-primary btn-full" id="loginBtn" onclick="loginUser()">Login</button>
-        <div class="party-cell right" style="background:none;border:none;padding:8px 0 0;">
-          <button type="button" class="link-btn" onclick="toggleResetPanel()">Forgot Password? Reset Here</button>
-        </div>
-
-        <div class="reset-box" id="resetPasswordBox">
-          <div class="studio-title">Reset Forgotten Password</div>
-          <div class="form-grid">
-            <div class="form-group full">
-              <label for="resetEmail">Account Email</label>
-              <input type="email" id="resetEmail" placeholder="you@example.com" />
-            </div>
-          </div>
-          <button type="button" class="btn btn-secondary btn-full" onclick="requestResetCode()">Get Reset Code</button>
-          <div id="resetCodeDisplay" class="studio-title" style="margin-top:8px;"></div>
-
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="resetCodeInput">Reset Code</label>
-              <input type="text" id="resetCodeInput" placeholder="6-digit code" />
-            </div>
-            <div class="form-group">
-              <label for="resetNewPassword">New Password</label>
-              <input type="password" id="resetNewPassword" placeholder="Min. 6 characters" />
-            </div>
-          </div>
-          <button type="button" class="btn btn-primary btn-full" onclick="submitNewPassword()">Set New Password</button>
-        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="loginUser()">Login</button>
       </div>
-
       <div id="authToast" class="toast"></div>
     </div>
   </div>
 
   <main class="app-container" id="appContainer">
-    <div class="top-nav-tabs no-print notranslate">
-      <button class="nav-tab active" id="navCreate" onclick="switchView('create')">Document / Receipt</button>
+    <div class="social-banner">
+      <div class="cover-photo"></div>
+      <div class="profile-row">
+        <div class="profile-left">
+          <div class="profile-avatar" id="profileAvatarText">QR</div>
+          <div class="profile-meta">
+            <h2><span id="profileBizTitle">Business Name</span> <span class="verified-badge">✓ Verified</span></h2>
+            <p id="profileSubTitle">Global Billing & Receipt Profile</p>
+          </div>
+        </div>
+        <div class="social-stats">
+          <span id="statDocsCount">0 Receipts</span>
+          <span>•</span>
+          <span id="statCurrency">NGN</span>
+          <span>•</span>
+          <span>100 Templates</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="top-nav-tabs notranslate">
+      <button class="nav-tab active" id="navCreate" onclick="switchView('create')">Document Studio</button>
       <button class="nav-tab" id="navHistory" onclick="switchView('history')">History</button>
-      <button class="nav-tab" id="navCustomers" onclick="switchView('customers')">Customers</button>
     </div>
 
     <div class="workspace-grid" id="createView">
       <section class="panel editor-panel">
-        <div class="editor-welcome">
-          <div class="editor-welcome-title">Create a document in minutes</div>
-          <div class="editor-welcome-sub">Choose a document type, select a design, add your details, then save or share.</div>
-        </div>
-
         <div class="paywall-banner" id="paywallBanner">
-          <strong>Free limit reached.</strong> Upgrade to Monthly or Yearly to continue creating documents.
-          <div>
-            <button class="btn btn-pay" onclick="openPaymentModal()">Upgrade Plan</button>
-          </div>
+          <strong>Free quota reached.</strong> Upgrade to Monthly or Yearly to save more documents.
+          <div style="margin-top:6px;"><button class="btn btn-pay" onclick="openPaymentModal()">Upgrade Plan</button></div>
         </div>
 
         <div class="form-grid">
-          <div class="form-group">
-            <label for="docType">Document Type</label>
-            <select id="docType" onchange="handleDocTypeChange()">
-              <option value="RECEIPT">Receipt</option>
-              <option value="INVOICE">Invoice</option>
-              <option value="PROPERTY / LAND">Property / Land / Farm Deed</option>
-              <option value="LETTERHEAD">Official Letterhead</option>
-              <option value="SCHOOL SLIP">School / Admission Slip</option>
-              <option value="PAYMENT RECEIPT">Payment Receipt</option>
-              <option value="SALES RECEIPT">Sales Receipt</option>
-              <option value="PURCHASE RECEIPT">Purchase Receipt</option>
-              <option value="RENT RECEIPT">Rent / Tenancy Receipt</option>
-              <option value="DONATION RECEIPT">Donation Receipt</option>
-              <option value="REFUND RECEIPT">Refund Receipt</option>
-              <option value="SERVICE RECEIPT">Service Receipt</option>
-              <option value="QUOTATION">Quotation / Estimate</option>
-              <option value="PROFORMA INVOICE">Pro Forma Invoice</option>
-              <option value="CREDIT NOTE">Credit Note</option>
-              <option value="DEBIT NOTE">Debit Note</option>
-              <option value="PURCHASE ORDER">Purchase Order</option>
-              <option value="DELIVERY NOTE">Delivery Note</option>
-              <option value="EXPENSE CLAIM">Expense Claim</option>
-              <option value="PAYMENT VOUCHER">Payment Voucher</option>
-            </select>
+          <div class="form-group full">
+            <label>Choose Template (100 Global Business Designs)</label>
+            <select id="templateStyle" onchange="applyTemplate100(this.value)"></select>
           </div>
-
-          <div class="form-group full template-picker-wrap">
-            <label for="templateSelect">Choose a professional template</label>
-            <select id="templateSelect" onchange="selectDocumentTemplate(this.value)">
-              <option value="modern">Modern Professional</option>
-              <option value="classic">Classic Business</option>
-              <option value="minimal">Minimal Clean</option>
-              <option value="corporate">Corporate Blue</option>
-              <option value="elegant">Elegant Editorial</option>
-              <option value="bold">Bold Contrast</option>
-              <option value="retail">Retail / POS</option>
-              <option value="service">Professional Services</option>
-              <option value="education">Education</option>
-              <option value="property">Property & Real Estate</option>
-              <option value="thermal">Compact Thermal</option>
-              <option value="premium">Premium Gold</option>
-            </select>
-            <div class="template-hint">Switch designs any time. Your information stays unchanged.</div>
-            <div class="template-gallery" id="templateGallery" aria-label="Choose a document design"></div>
-          </div>
-
-          <div class="form-group">
-            <label for="docNumber">Number / Ref</label>
-            <input type="text" id="docNumber" oninput="updatePreview()" />
-          </div>
-          <div class="form-group">
-            <label for="docDate">Date</label>
-            <input type="date" id="docDate" oninput="updatePreview()" />
-          </div>
-          <div class="form-group">
-            <label for="savedCustomerSelect">Saved Customer (Quick Fill)</label>
-            <select id="savedCustomerSelect" onchange="applySavedCustomer()">
-              <option value="">-- Select saved customer --</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="custName">Customer / Buyer / Student</label>
-            <input type="text" id="custName" placeholder="Name" oninput="updatePreview()" />
-          </div>
-          <div class="form-group">
-            <label for="custContact">Phone / Email / ID</label>
-            <input type="text" id="custContact" placeholder="Phone, email, or plot/student ID" oninput="updatePreview()" />
-          </div>
-          <div class="form-group full" id="letterheadSubjectGroup">
-            <label for="letterheadTitle">Document Title / Heading</label>
-            <input type="text" id="letterheadTitle" placeholder="e.g. TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI" oninput="updatePreview()" />
-          </div>
+          <div class="form-group"><label>Document Number</label><input type="text" id="docNumber" oninput="updatePreview()" /></div>
+          <div class="form-group"><label>Date</label><input type="date" id="docDate" oninput="updatePreview()" /></div>
+          <div class="form-group"><label>Client / Buyer / Student</label><input type="text" id="custName" oninput="updatePreview()" /></div>
+          <div class="form-group"><label>Heading / Subject</label><input type="text" id="docHeading" placeholder="e.g. Official Payment Receipt" oninput="updatePreview()" /></div>
         </div>
 
         <div class="deed-form-box" id="deedFieldsBox">
-          <div class="deed-form-title">Property / Land / Farm Deed Details</div>
           <div class="form-grid">
-            <div class="form-group">
-              <label for="deedSeller">Seller</label>
-              <input type="text" id="deedSeller" placeholder="Seller full name" oninput="updatePreview()" />
-            </div>
-            <div class="form-group">
-              <label for="deedPropertyDesc">Property / Plot / Farm Desc (Da Ke)</label>
-              <input type="text" id="deedPropertyDesc" placeholder="Plot / house / farm details" oninput="updatePreview()" />
-            </div>
-            <div class="form-group full">
-              <label for="deedLocation">Location / Ward / Layout</label>
-              <input type="text" id="deedLocation" placeholder="Ward, layout, or village" oninput="updatePreview()" />
-            </div>
-            <div class="form-group">
-              <label for="deedBuyerWitnesses">Buyer Witnesses (Shaidun Mai Saye)</label>
-              <input type="text" id="deedBuyerWitnesses" placeholder="1. Name, 2. Name, 3. Name" oninput="updatePreview()" />
-            </div>
-            <div class="form-group">
-              <label for="deedSellerWitnesses">Seller Witnesses (Shaidun Mai Sayarwa)</label>
-              <input type="text" id="deedSellerWitnesses" placeholder="1. Name, 2. Name, 3. Name" oninput="updatePreview()" />
-            </div>
-            <div class="form-group">
-              <label for="deedOfficials">Chairman / Secretary Note</label>
-              <input type="text" id="deedOfficials" placeholder="Chairman / Secretary sign ref" oninput="updatePreview()" />
-            </div>
-            <div class="form-group">
-              <label for="deedTraditionalHead">Mai Unguwa / Jauro / Dagaci / Hakimi</label>
-              <input type="text" id="deedTraditionalHead" placeholder="Ward/District head name" oninput="updatePreview()" />
-            </div>
+            <div class="form-group"><label>Seller Name</label><input type="text" id="deedSeller" oninput="updatePreview()" /></div>
+            <div class="form-group"><label>Property / Plot / Farm</label><input type="text" id="deedProperty" oninput="updatePreview()" /></div>
+            <div class="form-group full"><label>Location / Ward / Layout</label><input type="text" id="deedLocation" oninput="updatePreview()" /></div>
+            <div class="form-group"><label>Buyer Witnesses</label><input type="text" id="deedBuyerWit" oninput="updatePreview()" /></div>
+            <div class="form-group"><label>Seller Witnesses</label><input type="text" id="deedSellerWit" oninput="updatePreview()" /></div>
           </div>
         </div>
 
         <div class="studio-box">
-          <div class="studio-title">Typography & Colour</div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="fontFamilySelect">Font Name</label>
-              <select id="fontFamilySelect" onchange="applyStyleChanges()">
-                <option value="Arial, Helvetica, sans-serif">Arial</option>
-                <option value="'Times New Roman', Times, serif">Times New Roman</option>
-                <option value="Cambria, Georgia, serif">Cambria</option>
-                <option value="Calibri, 'Segoe UI', sans-serif">Calibri</option>
-                <option value="Georgia, serif">Georgia</option>
-                <option value="'Arial Black', Arial, sans-serif">Arial Black</option>
-                <option value="'Algerian', 'Times New Roman', serif">Algerian</option>
-                <option value="Corbel, 'Segoe UI', sans-serif">Corbel</option>
-                <option value="Tahoma, Geneva, sans-serif">Tahoma</option>
-                <option value="'Courier New', monospace">Courier New</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="fontSizeSelect">Font Size</label>
-              <select id="fontSizeSelect" onchange="applyStyleChanges()">
-                <option value="10px">8 / Small</option>
-                <option value="11px">9</option>
-                <option value="12px">10</option>
-                <option value="12.5px">11</option>
-                <option value="13px">12</option>
-                <option value="14px" selected>14 (Standard)</option>
-                <option value="15px">16</option>
-                <option value="16px">18</option>
-                <option value="18px">20 / Large</option>
-              </select>
-            </div>
-          </div>
-          <div class="color-row">
-            <label for="textColorPicker">Color:</label>
-            <button type="button" class="color-swatch" data-color="#0f172a" title="Black / Automatic" onclick="setTextColor('#0f172a')"></button>
-            <button type="button" class="color-swatch" data-color="#065f46" title="Green" onclick="setTextColor('#065f46')"></button>
-            <button type="button" class="color-swatch" data-color="#1e3a8a" title="Blue" onclick="setTextColor('#1e3a8a')"></button>
-            <button type="button" class="color-swatch" data-color="#b91c1c" title="Red" onclick="setTextColor('#b91c1c')"></button>
-            <button type="button" class="color-swatch" data-color="#92400e" title="Brown" onclick="setTextColor('#92400e')"></button>
-            <button type="button" class="color-swatch" data-color="#581c87" title="Purple" onclick="setTextColor('#581c87')"></button>
-            <input type="color" id="textColorPicker" value="#0f172a" class="color-picker-input" onchange="applyStyleChanges()" />
+          <div class="form-group">
+            <label>Custom Watermark Text</label>
+            <input type="text" id="watermarkText" placeholder="OFFICIAL COPY" oninput="updatePreview()" />
           </div>
         </div>
 
-        <label>Items / Plot / Fee Lines (Row & Column)</label>
-        <div class="cells-table-wrap">
-          <table class="input-cells-grid">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Item / Description</th>
-                <th>Qty</th>
-                <th>Unit Price</th>
-                <th class="notranslate">Action</th>
-              </tr>
-            </thead>
-            <tbody id="itemsCellsBody"></tbody>
-          </table>
-        </div>
-        <div>
-          <button type="button" class="btn btn-add" id="addRowBtn" onclick="addItemAndFocus()">+ Row</button>
-        </div>
+        <table class="input-cells-grid">
+          <thead><tr><th>Item / Description</th><th>Qty</th><th>Price</th><th>Action</th></tr></thead>
+          <tbody id="itemsCellsBody"></tbody>
+        </table>
+        <button type="button" class="btn btn-primary" style="margin-top:6px;" onclick="addItemRow()">+ Add Line</button>
 
         <div class="calc-box">
           <div class="form-grid">
-            <div class="form-group">
-              <label for="discountPct">Discount (%)</label>
-              <input type="text" inputmode="decimal" id="discountPct" placeholder="0" oninput="handlePercentInput(this, 'discountPct')" />
-            </div>
-            <div class="form-group">
-              <label for="taxPct">Tax / VAT (%)</label>
-              <input type="text" inputmode="decimal" id="taxPct" placeholder="0" oninput="handlePercentInput(this, 'taxPct')" />
-            </div>
-            <div class="form-group">
-              <label for="paymentMode">Payment Option</label>
-              <select id="paymentMode" onchange="handlePaymentModeChange()">
-                <option value="FULL">Full Payment</option>
-                <option value="HALF">Half Payment (50%)</option>
-                <option value="CREDIT">Credit / Installment (0%)</option>
-                <option value="CUSTOM">Custom Amount</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="amountPaidInput">Amount Paid</label>
-              <input type="text" inputmode="decimal" id="amountPaidInput" placeholder="0.00" oninput="handleAmountPaidInput(this)" />
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group full">
-          <label for="notes">Terms / Agreement / Footer Note</label>
-          <input type="text" id="notes" placeholder="e.g. District Head Office / Terms / Remarks" oninput="updatePreview()" />
-        </div>
-
-        <div class="sig-grid">
-          <div class="sig-box">
-            <label for="sigCanvas">Issuer / Seller Signature</label>
-            <canvas id="sigCanvas" class="sig-pad"></canvas>
-            <button type="button" class="btn btn-clear" onclick="clearSignature()">Clear</button>
-          </div>
-          <div class="sig-box">
-            <label for="buyerSigCanvas">Buyer / Customer Signature</label>
-            <canvas id="buyerSigCanvas" class="sig-pad"></canvas>
-            <button type="button" class="btn btn-clear" onclick="clearBuyerSignature()">Clear</button>
+            <div class="form-group"><label>Discount (%)</label><input type="number" id="discountPct" value="0" oninput="updatePreview()" /></div>
+            <div class="form-group"><label>Tax / VAT (%)</label><input type="number" id="taxPct" value="0" oninput="updatePreview()" /></div>
           </div>
         </div>
 
         <div class="actions-bar notranslate">
-          <button type="button" class="btn btn-save" id="saveBtn" onclick="saveAndGoHistory()">Save</button>
-          <button type="button" class="btn btn-share" id="shareBtn" onclick="shareCurrentReceipt()">Share</button>
-          <button type="button" class="btn btn-primary" onclick="window.print()">Print / PDF</button>
-          <button type="button" class="btn btn-pay" onclick="openPaymentModal()">Upgrade Plan</button>
-          <button type="button" class="btn btn-secondary" onclick="resetDocumentForm()">New</button>
+          <button type="button" class="btn btn-save" id="saveBtn" onclick="saveDocument()">Save</button>
+          <button type="button" class="btn btn-pdf" onclick="downloadPDF()">Download PDF</button>
+          <button type="button" class="btn btn-whatsapp" onclick="shareText('whatsapp')">WhatsApp</button>
+          <button type="button" class="btn btn-facebook" onclick="shareText('facebook')">Facebook</button>
+          <button type="button" class="btn btn-secondary" onclick="resetDoc()">New</button>
         </div>
-
         <div id="appToast" class="toast"></div>
       </section>
 
-      <section class="panel preview-panel">
+      <section class="panel">
         <div class="receipt-paper" id="receiptPaper">
           <div class="receipt-top-ribbon"></div>
           <div class="receipt-watermark" id="receiptWatermark"></div>
-
-          <div class="receipt-content" id="receiptStyledArea">
-            <div id="standardDocPreview">
-              <div class="letterhead-banner" id="prevLetterheadBanner">
-                <strong>Subject / Ref:</strong> <span id="prevLetterheadTitle"></span>
-              </div>
-
-              <div class="receipt-top">
-                <div class="biz-brand">
-                  <img id="prevLogo" class="receipt-logo" alt="Logo" crossorigin="anonymous" />
-                  <div>
-                    <h2 id="prevBizName"></h2>
-                    <p id="prevBizAddress"></p>
-                    <p id="prevBizContact"></p>
-                  </div>
-                </div>
-                <div class="doc-meta-right">
-                  <span class="doc-pill" id="prevDocType">RECEIPT</span>
-                  <p><strong>#:</strong> <span id="prevDocNumber"></span></p>
-                  <p><strong>Date:</strong> <span id="prevDocDate"></span></p>
-                </div>
-              </div>
-
-              <div class="amount-hero">
-                <div class="big-amt" id="prevHeroTotal">0.00</div>
-                <div class="status-tag" id="prevStatus">FULL PAYMENT</div>
-              </div>
-
-              <div class="parties-grid">
-                <div class="party-cell">
-                  <div class="lbl">Customer / Second Party</div>
-                  <div class="val" id="prevCustName">-</div>
-                  <div id="prevCustContact" class="party-sub"></div>
-                </div>
-                <div class="party-cell right">
-                  <div class="lbl">Issued By</div>
-                  <div class="val" id="prevSellerName">-</div>
-                  <div id="prevBizNameSmall" class="party-sub"></div>
-                </div>
-              </div>
-
-              <div class="receipt-table-wrap">
-                <table class="receipt-table">
-                  <thead>
-                    <tr>
-                      <th style="width: 8%;">#</th>
-                      <th style="width: 28%;">Item</th>
-                      <th class="num" style="width: 17%;">Qty</th>
-                      <th class="num" style="width: 22%;">Unit Price</th>
-                      <th class="num" style="width: 25%;">Total</th>
-                    </tr>
-                  </thead>
-                  <tbody id="prevItemsBody"></tbody>
-                </table>
-              </div>
-
-              <table class="summary-cells">
-                <tbody>
-                  <tr>
-                    <td>Subtotal</td>
-                    <td class="val-col" id="prevSubtotal">0.00</td>
-                  </tr>
-                  <tr>
-                    <td>Discount (<span id="prevDiscountPctLbl">0</span>%)</td>
-                    <td class="val-col" id="prevDiscountAmt">0.00</td>
-                  </tr>
-                  <tr>
-                    <td>Tax / VAT (<span id="prevTaxPctLbl">0</span>%)</td>
-                    <td class="val-col" id="prevTaxAmt">0.00</td>
-                  </tr>
-                  <tr class="grand-row">
-                    <td>Grand Total</td>
-                    <td class="val-col" id="prevGrandTotal">0.00</td>
-                  </tr>
-                  <tr>
-                    <td>Amount Paid</td>
-                    <td class="val-col" id="prevPaidAmt">0.00</td>
-                  </tr>
-                  <tr class="due-row">
-                    <td>Balance Due</td>
-                    <td class="val-col" id="prevBalanceDue">0.00</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div id="deedDocPreview" class="hidden-input">
-              <div class="deed-center-header">
-                <img id="deedCrestImg" class="deed-crest-img" alt="Crest" crossorigin="anonymous" />
-                <div class="deed-authority-title" id="deedBizTitle"></div>
-                <div class="party-sub" id="deedBizSub"></div>
-                <div class="deed-sub-meta">
-                  <span><strong>Receipt NO:</strong> <span id="deedDocNo"></span></span>
-                  <span><strong>Date:</strong> <span id="deedDocDate"></span></span>
-                </div>
-              </div>
-
-              <div class="deed-heading-bar" id="deedHeadingText">TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI</div>
-
-              <table class="deed-lines-table">
-                <tbody>
-                  <tr><td style="width:36%;"><strong>BUYER:</strong></td><td id="deedValBuyer"></td></tr>
-                  <tr><td><strong>SELLER:</strong></td><td id="deedValSeller"></td></tr>
-                  <tr><td><strong>PROPERTY DETAILS:</strong></td><td id="deedValDesc"></td></tr>
-                  <tr><td><strong>LOCATION:</strong></td><td id="deedValLocation"></td></tr>
-                  <tr><td><strong>AGREED AMOUNT:</strong></td><td id="deedValAmount" style="font-weight:900;"></td></tr>
-                </tbody>
-              </table>
-
-              <div class="deed-witness-grid">
-                <div class="deed-witness-card">
-                  <div class="studio-title">BUYER WITNESSES</div>
-                  <div id="deedValBuyerWit">-</div>
-                </div>
-                <div class="deed-witness-card">
-                  <div class="studio-title">SELLER WITNESSES</div>
-                  <div id="deedValSellerWit">-</div>
-                </div>
-              </div>
-
-              <div class="letterhead-banner" style="display:block;background:none;border:none;padding:8px 0 0;margin:0;">
-                <strong>LOCAL AUTHORITY / COMMUNITY LEADER:</strong> <span id="deedValTradHead"></span>
-              </div>
-              <div id="deedValOfficials" class="party-sub" style="margin-top:3px;"></div>
-
-              <div class="deed-footer-note" id="deedFooterOffice"></div>
-            </div>
-
-            <div class="sig-display-row">
+          <div class="center-seal" id="centerSeal">OFFICIAL</div>
+          <div class="receipt-content">
+            <div class="receipt-top">
               <div>
-                <div id="prevNotes"></div>
-                <div class="sig-brand-tag notranslate">QuickReceipt</div>
+                <h2 id="prevBizName">Business Name</h2>
+                <p id="prevBizMeta" style="font-size:11px;color:var(--muted);"></p>
               </div>
-              <div class="sig-pair">
-                <div class="sig-buyer-wrap">
-                  <img id="prevBuyerSigImg" class="sig-img" alt="Buyer Signature" />
-                  <div id="prevBuyerSigCaption"></div>
-                </div>
-                <div class="sig-issuer-wrap">
-                  <img id="prevSigImg" class="sig-img" alt="Issuer Signature" />
-                  <div id="prevSigCaption"></div>
-                </div>
+              <div style="text-align:right;">
+                <span class="doc-pill" id="prevDocBadge">RECEIPT</span>
+                <p style="font-size:11px;margin-top:4px;">#<span id="prevDocNumber"></span> • <span id="prevDocDate"></span></p>
               </div>
+            </div>
+            <div id="prevHeadingBar" style="font-weight:800;font-size:12px;margin-bottom:8px;"></div>
+            <div class="amount-hero">
+              <div class="big-amt" id="prevHeroTotal">0.00</div>
+              <div style="font-size:10px;font-weight:800;">CLIENT: <span id="prevCustName">-</span></div>
+            </div>
+            <div id="prevDeedBlock" style="display:none;font-size:11.5px;margin-bottom:10px;border:1px solid #cbd5e1;padding:8px;border-radius:8px;"></div>
+            <table class="receipt-table">
+              <thead><tr><th>#</th><th>Item</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Total</th></tr></thead>
+              <tbody id="prevItemsBody"></tbody>
+            </table>
+            <table class="summary-cells">
+              <tbody>
+                <tr><td>Subtotal</td><td class="val-col" id="prevSubtotal">0.00</td></tr>
+                <tr><td>Grand Total</td><td class="val-col" id="prevGrandTotal" style="font-weight:900;">0.00</td></tr>
+              </tbody>
+            </table>
+            <div class="receipt-footer-qr">
+              <div style="font-size:10.5px;color:var(--muted);">
+                <strong>Scan to Verify</strong><br/>
+                Powered by QuickReceipt Global
+              </div>
+              <div id="qrcodeBox"></div>
             </div>
           </div>
         </div>
       </section>
     </div>
 
-    <section class="panel secondary-section" id="historyView">
-      <div class="search-row">
-        <input type="text" id="historySearch" placeholder="Search customer, phone, number, type, or date..." oninput="renderHistoryList()" />
-      </div>
+    <section class="panel" id="historyView" style="display:none;">
       <div class="history-list" id="historyList"></div>
-    </section>
-
-    <section class="panel secondary-section" id="customersView">
-      <h3 class="section-heading">Save Customer / Buyer / Student</h3>
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="newCustName">Name</label>
-          <input type="text" id="newCustName" placeholder="Full name" />
-        </div>
-        <div class="form-group">
-          <label for="newCustContact">Phone / Email / ID</label>
-          <input type="text" id="newCustContact" placeholder="Phone or email" />
-        </div>
-        <div class="form-group full">
-          <label for="newCustAddress">Address</label>
-          <input type="text" id="newCustAddress" placeholder="Address" />
-        </div>
-      </div>
-      <button type="button" class="btn btn-primary" onclick="saveCustomer()">Add Customer</button>
-      <div id="customersList" class="customers-grid"></div>
     </section>
   </main>
 
-  <div class="modal-backdrop" id="historyViewModal">
-    <div class="view-modal-card">
-      <div id="historyModalReceiptContainer"></div>
-      <div class="actions-bar notranslate">
-        <button type="button" class="btn btn-whatsapp" onclick="sendHistoryDocVia('whatsapp')">WhatsApp</button>
-        <button type="button" class="btn btn-facebook" onclick="sendHistoryDocVia('facebook')">Facebook</button>
-        <button type="button" class="btn btn-share" onclick="shareHistoryDocImage()">Share</button>
-        <button type="button" class="btn btn-copy" onclick="copyHistoryDocSummary()">Copy</button>
-        <button type="button" class="btn btn-primary" onclick="window.print()">Print / PDF</button>
-        <button type="button" class="btn btn-secondary" onclick="closeHistoryModal()">Close</button>
-      </div>
-    </div>
-  </div>
-
   <div class="modal-backdrop" id="paymentModal">
     <div class="modal">
-      <h3 class="modal-title">QuickReceipt Global Unlimited</h3>
-      <p class="modal-sub">
-        Choose a Monthly or Yearly plan. Global cards, bank transfers, and mobile money supported via Flutterwave.
-      </p>
-
+      <h3>Upgrade QuickReceipt Global</h3>
       <div class="plan-options">
-        <div class="plan-card selected" id="planCardMonthly" onclick="selectPlan('monthly')">
-          <div class="p-title">Monthly</div>
-          <div class="p-price" id="monthlyPriceText">₦2,500</div>
-          <div class="p-sub">30 days • Unlimited</div>
+        <div class="plan-card selected" id="planMonthly" onclick="selectPlan('monthly')">
+          <strong>Monthly</strong><div id="monthlyPriceLbl">₦2,500</div>
         </div>
-        <div class="plan-card" id="planCardYearly" onclick="selectPlan('yearly')">
-          <div class="p-title">Yearly</div>
-          <div class="p-price" id="yearlyPriceText">₦25,000</div>
-          <div class="p-sub">365 days • Best value</div>
+        <div class="plan-card" id="planYearly" onclick="selectPlan('yearly')">
+          <strong>Yearly (Best Value)</strong><div id="yearlyPriceLbl">₦25,000</div>
         </div>
       </div>
-
-      <div id="flwStatusHint" class="modal-sub"></div>
-
-      <div class="modal-actions">
-        <button class="btn btn-pay" id="payNowBtn" style="flex:1;" onclick="startFlutterwavePayment()">Pay Monthly Plan</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-pay" style="flex:1;" onclick="startFlutterwave()">Pay Now</button>
         <button class="btn btn-secondary" onclick="closePaymentModal()">Close</button>
       </div>
       <div id="paymentToast" class="toast"></div>
     </div>
   </div>
 
-  <script src="https://checkout.flutterwave.com/v3.js"></script>
-
-  <script type="text/javascript">
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement(
-        { pageLanguage: 'en', autoDisplay: false },
-        'google_translate_element'
-      );
-    }
-
-    function cleanTranslateArtifacts() {
-      document.body.style.top = '0px';
-      document.documentElement.style.top = '0px';
-      document.querySelectorAll('.goog-te-banner-frame, iframe.goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame').forEach(el => {
-        el.style.display = 'none';
-        el.style.visibility = 'hidden';
-      });
-    }
-    setInterval(cleanTranslateArtifacts, 350);
-  </script>
-  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
   <script>
+    const TEMPLATE_CATEGORIES = [
+      { key: 'retail', label: 'Retail & Shops', primary: '#059669', dark: '#065f46', radius: '12px', border: '1.5px solid #059669', items: ['Modern POS', 'Supermarket', 'Mini-Mart', 'Boutique', 'Cosmetics', 'Phone & Gadgets', 'Electronics', 'Spare Parts', 'Furniture', 'Wholesale'] },
+      { key: 'corporate', label: 'Corporate & Agencies', primary: '#1d4ed8', dark: '#1e3a8a', radius: '4px', border: '2px solid #1e3a8a', items: ['Executive Invoice', 'Consulting Bill', 'Agency Retainer', 'Tech & SaaS', 'Marketing Firm', 'Architecture', 'Engineering', 'Logistics', 'Import/Export', 'Legal Fee'] },
+      { key: 'school', label: 'Schools & Education', primary: '#0f766e', dark: '#115e59', radius: '6px', border: '4px double #0f766e', items: ['Tuition Receipt', 'Admission Slip', 'Exam Fee', 'Hostel Fee', 'Library Fine', 'Uniform & Books', 'Private Tutor', 'Training Center', 'Nursery & Primary', 'Clearance Slip'] },
+      { key: 'deed', label: 'Real Estate & Land', primary: '#b45309', dark: '#78350f', radius: '4px', border: '2px solid #92400e', items: ['Land Sale Deed', 'House Sale Agreement', 'Plot Allocation', 'Farm Sale Deed', 'Rent Receipt', 'Lease Agreement', 'Estate Agency Fee', 'Surveyor Bill', 'Renovation Quote', 'Property Deposit'] },
+      { key: 'health', label: 'Health & Wellness', primary: '#0284c7', dark: '#075985', radius: '12px', border: '1.5px solid #0284c7', items: ['Pharmacy Receipt', 'Clinic Bill', 'Dental Invoice', 'Optical Shop', 'Lab Test Slip', 'Hospital Bill', 'Maternity Fee', 'Gym Membership', 'Spa & Salon', 'Veterinary Bill'] },
+      { key: 'food', label: 'Food & Hospitality', primary: '#ea580c', dark: '#9a3412', radius: '14px', border: '1.5px solid #ea580c', items: ['Restaurant Bill', 'Fast Food', 'Bakery', 'Catering Invoice', 'Hotel Folio', 'Short-Let Stay', 'Event Hall', 'Coffee Shop', 'Bar & Lounge', 'Food Delivery'] },
+      { key: 'auto', label: 'Auto & Transport', primary: '#334155', dark: '#0f172a', radius: '6px', border: '2px solid #334155', items: ['Mechanic Workshop', 'Car Wash', 'Car Dealership', 'Fuel Station', 'Taxi / Ride', 'Freight & Cargo', 'Dispatch Rider', 'Bus Ticketing', 'Towing Service', 'Bike Shop'] },
+      { key: 'artisan', label: 'Artisans & Trades', primary: '#7c3aed', dark: '#5b21b6', radius: '10px', border: '1.5px solid #7c3aed', items: ['Tailoring / Fashion', 'Plumbing', 'Electrical', 'Solar Install', 'Painting', 'Carpentry', 'Welding', 'Cleaning Service', 'Laundry', 'Photography'] },
+      { key: 'ngo', label: 'NGO & Community', primary: '#15803d', dark: '#14532d', radius: '8px', border: '2px dashed #15803d', items: ['Donation Receipt', 'Charity Pledge', 'Association Dues', 'Cooperative', 'Sponsorship', 'Scholarship Grant', 'Community Levy', 'Youth Club', 'Sports Club', 'Cultural Group'] },
+      { key: 'luxury', label: 'Minimal & Luxury', primary: '#b91c1c', dark: '#7f1d1d', radius: '2px', border: '3px double #7f1d1d', items: ['Ultra Minimal', 'Swiss Grid', 'Classic Serif', 'Bold Stripe', 'Gold Luxury', 'Emerald Official', 'Royal Crest', 'Midnight Header', 'Double Border', 'Stamp-Ready Blank'] }
+    ];
+
+    const TEMPLATES_100 = [];
+    TEMPLATE_CATEGORIES.forEach((cat) => {
+      cat.items.forEach((name, idx) => {
+        const num = String(TEMPLATES_100.length + 1).padStart(2, '0');
+        TEMPLATES_100.push({
+          id: `${cat.key}_${idx + 1}`,
+          name: `${num}. ${name}`,
+          category: cat.key,
+          primary: cat.primary,
+          dark: cat.dark,
+          radius: cat.radius,
+          border: cat.border,
+          watermark: name.toUpperCase()
+        });
+      });
+    });
+
     let authToken = localStorage.getItem('qr_token') || '';
     let currentUser = null;
-    let docsUsed = 0;
-    let freeLimit = 5;
-    let selectedPlan = 'monthly';
-    let billingConfig = {
-      public_key: '',
-      plans: {
-        monthly: { id: 'monthly', label: 'Monthly Unlimited', amount: 2500, currency: 'NGN', days: 30 },
-        yearly: { id: 'yearly', label: 'Yearly Unlimited', amount: 25000, currency: 'NGN', days: 365 }
-      }
-    };
-    let uploadedLogoData = '';
+    let docsUsed = 0, freeLimit = 5, selectedPlan = 'monthly';
+    let billingConfig = { public_key: '', plans: { monthly: { amount: 2500, currency: 'NGN' }, yearly: { amount: 25000, currency: 'NGN' } } };
     let items = [{ desc: '', qty: '', price: '' }];
-    let calcSummary = {
-      subtotal: 0,
-      discountPct: 0,
-      discountAmt: 0,
-      taxPct: 0,
-      taxAmt: 0,
-      grandTotal: 0,
-      amountPaid: 0,
-      balanceDue: 0
-    };
-    let historyCache = [];
-    let customersCache = [];
-    let selectedHistoryDoc = null;
-    let activePad = null;
-    let activeDocumentTemplate = localStorage.getItem('qr_template') || 'modern';
+    let lastGrandTotal = 0;
 
-    const DOCUMENT_TEMPLATES = {
-      modern: { label: 'Modern Professional', primary: '#0f766e', soft: '#ecfdf5', border: '#99f6e4' },
-      classic: { label: 'Classic Business', primary: '#334155', soft: '#f1f5f9', border: '#cbd5e1' },
-      minimal: { label: 'Minimal Clean', primary: '#475569', soft: '#ffffff', border: '#e2e8f0' },
-      corporate: { label: 'Corporate Blue', primary: '#1d4ed8', soft: '#eff6ff', border: '#bfdbfe' },
-      elegant: { label: 'Elegant Editorial', primary: '#7c3aed', soft: '#f5f3ff', border: '#ddd6fe' },
-      bold: { label: 'Bold Contrast', primary: '#111827', soft: '#f3f4f6', border: '#9ca3af' },
-      retail: { label: 'Retail / POS', primary: '#ea580c', soft: '#fff7ed', border: '#fed7aa' },
-      service: { label: 'Professional Services', primary: '#0369a1', soft: '#f0f9ff', border: '#bae6fd' },
-      education: { label: 'Education', primary: '#0e7490', soft: '#ecfeff', border: '#a5f3fc' },
-      property: { label: 'Property & Real Estate', primary: '#854d0e', soft: '#fefce8', border: '#fde68a' },
-      thermal: { label: 'Compact Thermal', primary: '#111827', soft: '#ffffff', border: '#d1d5db' },
-      premium: { label: 'Premium Gold', primary: '#92400e', soft: '#fffbeb', border: '#fcd34d' }
-    };
-
-    function escapeHtml(value) {
-      return String(value ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function initSwatches() {
-      document.querySelectorAll('.color-swatch[data-color]').forEach(btn => {
-        btn.style.backgroundColor = btn.dataset.color;
+    function initTemplates100() {
+      const sel = document.getElementById('templateStyle');
+      sel.innerHTML = '';
+      TEMPLATE_CATEGORIES.forEach((cat) => {
+        const og = document.createElement('optgroup');
+        og.label = cat.label;
+        TEMPLATES_100.filter((t) => t.category === cat.key).forEach((t) => {
+          const opt = document.createElement('option');
+          opt.value = t.id;
+          opt.textContent = t.name;
+          og.appendChild(opt);
+        });
+        sel.appendChild(og);
       });
     }
 
-    function selectDocumentTemplate(templateKey) {
-      const key = DOCUMENT_TEMPLATES[templateKey] ? templateKey : 'modern';
-      activeDocumentTemplate = key;
-      localStorage.setItem('qr_template', key);
-      const paper = document.getElementById('receiptPaper');
-      if (paper) {
-        paper.className = `receipt-paper template-${key}`;
-        paper.style.setProperty('--template-primary', DOCUMENT_TEMPLATES[key].primary);
-        paper.style.setProperty('--template-soft', DOCUMENT_TEMPLATES[key].soft);
-        paper.style.setProperty('--template-border', DOCUMENT_TEMPLATES[key].border);
-      }
-      const picker = document.getElementById('templateSelect');
-      if (picker && picker.value !== key) picker.value = key;
-      document.querySelectorAll('.template-card').forEach(card => {
-        const selected = card.dataset.template === key;
-        card.setAttribute('aria-pressed', selected ? 'true' : 'false');
-      });
+    function applyTemplate100(templateId) {
+      const tpl = TEMPLATES_100.find((t) => t.id === templateId) || TEMPLATES_100[0];
+      document.documentElement.style.setProperty('--primary', tpl.primary);
+      document.documentElement.style.setProperty('--primary-dark', tpl.dark);
+      receiptPaper.style.border = tpl.border;
+      receiptPaper.style.borderRadius = tpl.radius;
+      receiptPaper.style.background = tpl.category === 'deed' ? '#fffdf7' : '#ffffff';
+      if (!watermarkText.value.trim()) watermarkText.placeholder = tpl.watermark;
+      const isDeed = tpl.category === 'deed';
+      deedFieldsBox.style.display = isDeed ? 'block' : 'none';
+      prevDeedBlock.style.display = isDeed ? 'block' : 'none';
+      centerSeal.textContent = tpl.category === 'school' ? 'SCHOOL SEAL' : isDeed ? 'LAND DEED' : 'OFFICIAL';
       updatePreview();
     }
 
-    function renderTemplateGallery() {
-      const gallery = document.getElementById('templateGallery');
-      if (!gallery) return;
-      const descriptions = {
-        modern: 'Clean, contemporary', classic: 'Traditional business', minimal: 'Simple and spacious',
-        corporate: 'Formal and confident', elegant: 'Refined editorial', bold: 'Strong contrast',
-        retail: 'Shop and point of sale', service: 'Consultants and services', education: 'Schools and training',
-        property: 'Property transactions', thermal: 'Compact print layout', premium: 'Premium gold finish'
-      };
-      gallery.innerHTML = Object.entries(DOCUMENT_TEMPLATES).map(([key, item]) => `
-        <button type="button" class="template-card" data-template="${key}" aria-pressed="false"
-          aria-label="Use ${escapeHtml(item.label)} template" onclick="selectDocumentTemplate('${key}')">
-          <span class="template-thumb" style="--thumb-primary:${item.primary};--thumb-bg:${item.soft};--thumb-border:${item.border}">
-            <span class="template-thumb-head"></span>
-            <span class="template-thumb-line"></span>
-            <span class="template-thumb-line short"></span>
-            <span class="template-thumb-total"></span>
-          </span>
-          <span class="template-card-name">${escapeHtml(item.label)}</span>
-          <span class="template-card-tag">${escapeHtml(descriptions[key] || 'Professional layout')}</span>
-        </button>
-      `).join('');
-    }
-
-    function handleDocTypeChange() {
-      const type = document.getElementById('docType').value;
-      const isDeed = type === 'PROPERTY / LAND';
-      document.getElementById('deedFieldsBox').style.display = isDeed ? 'block' : 'none';
-      document.getElementById('standardDocPreview').style.display = isDeed ? 'none' : 'block';
-      document.getElementById('deedDocPreview').style.display = isDeed ? 'block' : 'none';
-
-      if (isDeed && !document.getElementById('letterheadTitle').value.trim()) {
-        document.getElementById('letterheadTitle').value = 'TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI';
-      }
-      updatePreview();
-    }
-
-    function toggleResetPanel() {
-      const box = document.getElementById('resetPasswordBox');
-      box.style.display = box.style.display === 'none' || !box.style.display ? 'block' : 'none';
-      const loginEmail = document.getElementById('loginEmail').value.trim();
-      if (loginEmail && !document.getElementById('resetEmail').value) {
-        document.getElementById('resetEmail').value = loginEmail;
-      }
-    }
-
-    async function requestResetCode() {
-      const email = document.getElementById('resetEmail').value.trim();
-      if (!email) return showAuthToast('Enter your account email first.', true);
-      const res = await fetch('/api/auth/forgot-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
-      });
-      const data = await res.json();
-      if (!res.ok) return showAuthToast(data.error || 'Could not process reset request.', true);
-      if (data.reset_code) {
-        document.getElementById('resetCodeDisplay').textContent = `Development reset code: ${data.reset_code}`;
-        document.getElementById('resetCodeInput').value = data.reset_code;
-      } else {
-        document.getElementById('resetCodeDisplay').textContent = 'Check your email for the reset code.';
-        document.getElementById('resetCodeInput').value = '';
-      }
-      showAuthToast(data.message);
-    }
-
-    async function submitNewPassword() {
-      const email = document.getElementById('resetEmail').value.trim();
-      const code = document.getElementById('resetCodeInput').value.trim();
-      const new_password = document.getElementById('resetNewPassword').value;
-      const res = await fetch('/api/auth/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, code, new_password })
-      });
-      const data = await res.json();
-      if (!res.ok) return showAuthToast(data.error || 'Password reset failed.', true);
-      showAuthToast(data.message);
-      document.getElementById('loginEmail').value = email;
-      document.getElementById('resetPasswordBox').style.display = 'none';
-    }
-
-    async function loadBillingConfig() {
-      try {
-        const res = await fetch('/api/billing/config');
-        if (res.ok) {
-          const data = await res.json();
-          billingConfig = data;
-          const mPlan = data.plans && data.plans.monthly;
-          const yPlan = data.plans && data.plans.yearly;
-          if (mPlan) {
-            const sym = mPlan.currency === 'NGN' ? '₦' : (mPlan.currency + ' ');
-            document.getElementById('monthlyPriceText').textContent = sym + Number(mPlan.amount).toLocaleString();
-          }
-          if (yPlan) {
-            const sym = yPlan.currency === 'NGN' ? '₦' : (yPlan.currency + ' ');
-            document.getElementById('yearlyPriceText').textContent = sym + Number(yPlan.amount).toLocaleString();
-          }
-          const hint = document.getElementById('flwStatusHint');
-          if (hint) {
-            hint.textContent = data.public_key
-              ? 'Flutterwave checkout ready.'
-              : 'Set FLW_PUBLIC_KEY and FLW_SECRET_KEY in hosting environment variables to accept payments.';
-          }
-        }
-      } catch {}
-    }
-
-    function selectPlan(planKey) {
-      selectedPlan = planKey;
-      document.getElementById('planCardMonthly').classList.toggle('selected', planKey === 'monthly');
-      document.getElementById('planCardYearly').classList.toggle('selected', planKey === 'yearly');
-      document.getElementById('payNowBtn').textContent = planKey === 'yearly' ? 'Pay Yearly Plan' : 'Pay Monthly Plan';
-    }
-
-    function showPaymentToast(msg, isError = false) {
-      const el = document.getElementById('paymentToast');
-      el.textContent = msg;
-      el.className = 'toast ' + (isError ? 'error' : 'success');
-    }
-
-    function toggleLogoUrlInput() {
-      const el = document.getElementById('logoUrlInput');
-      const isHidden = el.classList.contains('hidden-input');
-      el.classList.toggle('hidden-input', !isHidden);
-      if (isHidden) el.focus();
-    }
-
-    function applyLogoUrl(url) {
-      uploadedLogoData = (url || '').trim();
-      const thumb = document.getElementById('regLogoPreview');
-      if (uploadedLogoData) {
-        thumb.src = uploadedLogoData;
-        thumb.style.display = 'block';
-      } else {
-        thumb.style.display = 'none';
-      }
-    }
-
-    function handleLogoFile(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const maxDim = 200;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          const c = document.createElement('canvas');
-          c.width = w;
-          c.height = h;
-          const ctx = c.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          uploadedLogoData = c.toDataURL('image/jpeg', 0.72);
-          const thumb = document.getElementById('regLogoPreview');
-          thumb.src = uploadedLogoData;
-          thumb.style.display = 'block';
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function formatCommaInput(raw) {
-      const cleaned = String(raw || '').replace(/[^0-9.]/g, '');
-      if (!cleaned) return '';
-      const parts = cleaned.split('.');
-      const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-      return parts.length > 1 ? `${intPart}.${parts[1].slice(0, 2)}` : intPart;
-    }
-
-    function parseCommaNumber(val) {
-      const num = parseFloat(String(val || '').replace(/,/g, ''));
-      return Number.isFinite(num) ? num : 0;
-    }
-
-    function handlePercentInput(inputEl, id) {
-      const formatted = formatCommaInput(inputEl.value);
-      inputEl.value = formatted;
-      document.getElementById(id).value = formatted;
-      updatePreview();
-    }
-
-    function handlePaymentModeChange() {
-      const mode = document.getElementById('paymentMode').value;
-      const paidInput = document.getElementById('amountPaidInput');
-      paidInput.readOnly = mode !== 'CUSTOM';
-      updatePreview();
-    }
-
-    function handleAmountPaidInput(inputEl) {
-      const formatted = formatCommaInput(inputEl.value);
-      inputEl.value = formatted;
-      updatePreview();
-    }
-
-    function setupSinglePad(canvasId) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-
-      function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        const saved = canvas.toDataURL();
-        canvas.width = rect.width || 220;
-        canvas.height = rect.height || 70;
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2;
-        ctx.lineCap = 'round';
-        if (saved && saved.length > 100) {
-          const img = new Image();
-          img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          img.src = saved;
-        }
-      }
-
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
-
-      function getPos(e) {
-        const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - rect.left, y: clientY - rect.top };
-      }
-
-      canvas.addEventListener('mousedown', (e) => {
-        e.preventDefault();
-        activePad = { canvasId, ctx };
-        const p = getPos(e);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-      });
-
-      canvas.addEventListener('mousemove', (e) => {
-        if (!activePad || activePad.canvasId !== canvasId) return;
-        e.preventDefault();
-        const p = getPos(e);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-        updatePreview();
-      });
-
-      canvas.addEventListener('touchstart', (e) => {
-        e.preventDefault();
-        activePad = { canvasId, ctx };
-        const p = getPos(e);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-      }, { passive: false });
-
-      canvas.addEventListener('touchmove', (e) => {
-        if (!activePad || activePad.canvasId !== canvasId) return;
-        e.preventDefault();
-        const p = getPos(e);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-        updatePreview();
-      }, { passive: false });
-    }
-
-    function initSignaturePad() {
-      setupSinglePad('sigCanvas');
-      setupSinglePad('buyerSigCanvas');
-      window.addEventListener('mouseup', () => { activePad = null; });
-      window.addEventListener('touchend', () => { activePad = null; });
-    }
-
-    function clearPad(canvasId) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
-      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-      updatePreview();
-    }
-
-    function clearSignature() { clearPad('sigCanvas'); }
-    function clearBuyerSignature() { clearPad('buyerSigCanvas'); }
-
-    function readPadData(canvasId) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return '';
-      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
-      for (let i = 3; i < pixels.length; i += 4) {
-        if (pixels[i] > 0) return canvas.toDataURL('image/png');
-      }
-      return '';
-    }
-
-    function getSignatureData() { return readPadData('sigCanvas'); }
-    function getBuyerSignatureData() { return readPadData('buyerSigCanvas'); }
-
-    function setTextColor(hex) {
-      document.getElementById('textColorPicker').value = hex;
-      applyStyleChanges();
-    }
-
-    async function applyStyleChanges() {
-      const font_family = document.getElementById('fontFamilySelect').value;
-      const font_size = document.getElementById('fontSizeSelect').value;
-      const text_color = document.getElementById('textColorPicker').value;
-
-      const area = document.getElementById('receiptStyledArea');
-      if (area) {
-        area.style.fontFamily = font_family;
-        area.style.fontSize = font_size;
-        area.style.color = text_color;
-      }
-
-      if (currentUser) {
-        currentUser.font_family = font_family;
-        currentUser.font_size = font_size;
-        currentUser.text_color = text_color;
-        if (authToken) {
-          fetch('/api/profile/style', {
-            method: 'PUT',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${authToken}`
-            },
-            body: JSON.stringify({ font_family, font_size, text_color })
-          }).catch(() => {});
-        }
-      }
-      updatePreview();
+    function autoDetectCurrency() {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      const lang = navigator.language || '';
+      if (tz.includes('Lagos') || lang.includes('NG')) regCurrency.value = '₦';
+      else if (tz.includes('London') || lang.includes('GB')) regCurrency.value = '£';
+      else if (tz.includes('Accra')) regCurrency.value = '₵';
+      else if (tz.includes('Nairobi')) regCurrency.value = 'KSh';
+      else if (tz.includes('Johannesburg')) regCurrency.value = 'R';
+      else if (tz.includes('Riyadh')) regCurrency.value = 'SAR';
+      else if (tz.includes('Dubai')) regCurrency.value = 'AED';
+      else if (lang.includes('DE') || lang.includes('FR') || tz.includes('Europe')) regCurrency.value = '€';
+      else regCurrency.value = '$';
     }
 
     function switchAuthTab(tab) {
-      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
-      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
-      document.getElementById('registerForm').classList.toggle('hidden-input', tab !== 'register');
-      document.getElementById('loginForm').classList.toggle('hidden-input', tab !== 'login');
-      document.getElementById('authToast').className = 'toast';
+      tabRegister.classList.toggle('active', tab === 'register');
+      tabLogin.classList.toggle('active', tab === 'login');
+      registerForm.style.display = tab === 'register' ? 'block' : 'none';
+      loginForm.style.display = tab === 'login' ? 'block' : 'none';
     }
 
-    function showAuthToast(msg, isError = false) {
-      const el = document.getElementById('authToast');
+    function showToast(id, msg, isErr = false) {
+      const el = document.getElementById(id);
       el.textContent = msg;
-      el.className = 'toast ' + (isError ? 'error' : 'success');
-    }
-
-    function showAppToast(msg, isError = false) {
-      const el = document.getElementById('appToast');
-      el.textContent = msg;
-      el.className = 'toast ' + (isError ? 'error' : 'success');
-      setTimeout(() => { el.className = 'toast'; }, 3500);
+      el.className = 'toast ' + (isErr ? 'error' : 'success');
     }
 
     async function registerUser() {
-      const btn = document.getElementById('registerBtn');
-      btn.disabled = true;
-      btn.textContent = 'Creating...';
-      try {
-        const payload = {
-          full_name: document.getElementById('regFullName').value.trim(),
-          email: document.getElementById('regEmail').value.trim(),
-          password: document.getElementById('regPassword').value,
-          currency: document.getElementById('regCurrency').value,
-          biz_name: document.getElementById('regBizName').value.trim(),
-          biz_contact: document.getElementById('regBizContact').value.trim(),
-          biz_address: document.getElementById('regBizAddress').value.trim(),
-          logo_url: uploadedLogoData
-        };
-
-        const res = await fetch('/api/auth/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (!res.ok) return showAuthToast(data.error || 'Registration failed.', true);
-
-        onAuthenticated(data);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Create Account';
-      }
+      const res = await fetch('/api/auth/register', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: regFullName.value.trim(), email: regEmail.value.trim(), password: regPassword.value,
+          currency: regCurrency.value, biz_name: regBizName.value.trim(),
+          biz_contact: regBizContact.value.trim(), biz_address: regBizAddress.value.trim()
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) return showToast('authToast', data.error || 'Registration failed', true);
+      onAuth(data);
     }
 
     async function loginUser() {
-      const btn = document.getElementById('loginBtn');
-      btn.disabled = true;
-      btn.textContent = 'Logging in...';
-      try {
-        const payload = {
-          email: document.getElementById('loginEmail').value.trim(),
-          password: document.getElementById('loginPassword').value
-        };
-
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (!res.ok) return showAuthToast(data.error || 'Login failed.', true);
-
-        onAuthenticated(data);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Login';
-      }
+      const res = await fetch('/api/auth/login', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: loginEmail.value.trim(), password: loginPassword.value })
+      });
+      const data = await res.json();
+      if (!res.ok) return showToast('authToast', data.error || 'Login failed', true);
+      onAuth(data);
     }
 
-    function onAuthenticated(data) {
+    function onAuth(data) {
       authToken = data.token;
       localStorage.setItem('qr_token', authToken);
       currentUser = data.user;
-      docsUsed = data.docs_used;
-      freeLimit = data.free_limit;
-
-      if (currentUser.font_family) {
-        document.getElementById('fontFamilySelect').value = currentUser.font_family;
-      }
-      if (currentUser.font_size) {
-        document.getElementById('fontSizeSelect').value = currentUser.font_size;
-      }
-      if (currentUser.text_color) {
-        document.getElementById('textColorPicker').value = currentUser.text_color;
-      }
-
-      document.getElementById('authWrapper').style.display = 'none';
-      document.getElementById('appContainer').style.display = 'block';
-      document.getElementById('logoutBtn').style.display = 'inline-block';
-      document.getElementById('quotaPill').style.display = 'inline-block';
-      document.getElementById('upgradeTopBtn').style.display = 'inline-block';
-
-      loadBillingConfig();
-      initSignaturePad();
-      prepareNewDocument();
-      applyStyleChanges();
+      docsUsed = Number(data.docs_used || 0);
+      freeLimit = Number(data.free_limit || 5);
+      authWrapper.style.display = 'none';
+      appContainer.style.display = 'block';
+      logoutBtn.style.display = quotaPill.style.display = upgradeTopBtn.style.display = 'inline-block';
+      profileBizTitle.textContent = currentUser.biz_name || 'Business';
+      profileSubTitle.textContent = `${currentUser.full_name || ''} • ${currentUser.biz_address || ''}`;
+      profileAvatarText.textContent = (currentUser.biz_name || 'QR').slice(0, 2).toUpperCase();
+      statCurrency.textContent = currentUser.currency || '₦';
+      resetDoc();
       updateQuotaUI();
+      loadBillingConfig();
       loadHistory();
-      loadCustomers();
     }
 
     function logout() {
-      authToken = '';
-      currentUser = null;
-      localStorage.removeItem('qr_token');
-      document.getElementById('appContainer').style.display = 'none';
-      document.getElementById('logoutBtn').style.display = 'none';
-      document.getElementById('quotaPill').style.display = 'none';
-      document.getElementById('upgradeTopBtn').style.display = 'none';
-      document.getElementById('authWrapper').style.display = 'block';
+      authToken = ''; localStorage.removeItem('qr_token');
+      appContainer.style.display = 'none'; authWrapper.style.display = 'block';
+      logoutBtn.style.display = quotaPill.style.display = upgradeTopBtn.style.display = 'none';
+    }
+
+    async function refreshQuotaFromServer() {
+      if (!authToken) return;
+      const res = await fetch('/api/me', { headers: { Authorization: `Bearer ${authToken}` } });
+      if (!res.ok) return;
+      const me = await res.json();
+      currentUser = me.user;
+      docsUsed = Number(me.docs_used || 0);
+      freeLimit = Number(me.free_limit || 5);
+      updateQuotaUI();
     }
 
     function updateQuotaUI() {
-      const pill = document.getElementById('quotaPill');
-      const paywall = document.getElementById('paywallBanner');
-      const saveBtn = document.getElementById('saveBtn');
-      const topUpBtn = document.getElementById('upgradeTopBtn');
+      const paid = Boolean(currentUser && (currentUser.has_active_sub || Number(currentUser.is_paid) === 1));
+      const remaining = Math.max(0, freeLimit - docsUsed);
+      quotaPill.textContent = paid ? 'PRO UNLIMITED' : `Free: ${remaining}/${freeLimit}`;
+      statDocsCount.textContent = `${docsUsed} Receipts`;
+      paywallBanner.style.display = (!paid && remaining === 0) ? 'block' : 'none';
+      saveBtn.disabled = (!paid && remaining === 0);
+    }
 
-      const hasSub = Boolean(currentUser && (currentUser.has_active_sub || Number(currentUser.is_paid) === 1));
+    function resetDoc() {
+      docNumber.value = 'QR-' + Math.floor(100000 + Math.random() * 900000);
+      docDate.value = new Date().toISOString().split('T')[0];
+      custName.value = docHeading.value = watermarkText.value = '';
+      items = [{ desc: '', qty: '', price: '' }];
+      renderItems();
+      applyTemplate100(templateStyle.value);
+    }
 
-      if (hasSub) {
-        const planLbl = currentUser.plan_type === 'yearly' ? 'Yearly Pro' : 'Monthly Pro';
-        pill.textContent = planLbl;
-        paywall.style.display = 'none';
-        saveBtn.disabled = false;
-        if (topUpBtn) topUpBtn.textContent = 'Renew';
-      } else {
-        const left = Math.max(0, freeLimit - docsUsed);
-        pill.textContent = `Free: ${left}/${freeLimit}`;
-        if (topUpBtn) topUpBtn.textContent = 'Upgrade';
-        if (left === 0) {
-          paywall.style.display = 'block';
-          saveBtn.disabled = true;
-        } else {
-          paywall.style.display = 'none';
-          saveBtn.disabled = false;
-        }
+    function renderItems() {
+      itemsCellsBody.innerHTML = items.map((it, i) => `
+        <tr>
+          <td><input value="${it.desc}" oninput="items[${i}].desc=this.value;updatePreview()" placeholder="Item / Service" /></td>
+          <td><input type="number" value="${it.qty}" oninput="items[${i}].qty=this.value;updatePreview()" placeholder="1" /></td>
+          <td><input type="number" value="${it.price}" oninput="items[${i}].price=this.value;updatePreview()" placeholder="0" /></td>
+          <td><button type="button" class="btn btn-danger" onclick="removeItem(${i})">X</button></td>
+        </tr>
+      `).join('');
+    }
+    function addItemRow() { items.push({ desc: '', qty: '', price: '' }); renderItems(); }
+    function removeItem(i) { if (items.length > 1) { items.splice(i, 1); renderItems(); updatePreview(); } }
+
+    function fmtMoney(n, sym) {
+      const s = sym || (currentUser && currentUser.currency) || '₦';
+      return s + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function updateQR() {
+      qrcodeBox.innerHTML = '';
+      if (typeof QRCode !== 'function') return;
+      const text = `QR:${docNumber.value}|${(currentUser && currentUser.biz_name) || ''}|${custName.value || '-'}|${fmtMoney(lastGrandTotal)}`;
+      new QRCode(qrcodeBox, { text, width: 64, height: 64, colorDark: '#0f172a', colorLight: '#ffffff' });
+    }
+
+    function updatePreview() {
+      const tpl = TEMPLATES_100.find(t => t.id === templateStyle.value) || TEMPLATES_100[0];
+      prevBizName.textContent = (currentUser && currentUser.biz_name) || 'QuickReceipt Global';
+      prevBizMeta.textContent = [currentUser && currentUser.biz_address, currentUser && currentUser.biz_contact].filter(Boolean).join(' • ');
+      prevDocBadge.textContent = tpl.name.replace(/^\d+\.\s*/, '').toUpperCase();
+      prevDocNumber.textContent = docNumber.value;
+      prevDocDate.textContent = docDate.value;
+      prevCustName.textContent = custName.value || '-';
+      prevHeadingBar.textContent = docHeading.value || '';
+
+      const wm = (watermarkText.value || tpl.watermark || 'QUICKRECEIPT').toUpperCase();
+      receiptWatermark.innerHTML = Array.from({ length: 12 }, () => `<span>${wm}</span>`).join('');
+
+      let subtotal = 0;
+      prevItemsBody.innerHTML = items.map((it, i) => {
+        const q = Number(it.qty || 0), p = Number(it.price || 0), t = q * p;
+        subtotal += t;
+        return `<tr><td>${i+1}</td><td>${it.desc||'-'}</td><td class="num">${q}</td><td class="num">${fmtMoney(p)}</td><td class="num">${fmtMoney(t)}</td></tr>`;
+      }).join('');
+
+      const disc = Math.min(100, Math.max(0, Number(discountPct.value || 0)));
+      const tax = Math.max(0, Number(taxPct.value || 0));
+      const grand = (subtotal * (1 - disc / 100)) * (1 + tax / 100);
+      lastGrandTotal = grand;
+      prevSubtotal.textContent = fmtMoney(subtotal);
+      prevGrandTotal.textContent = prevHeroTotal.textContent = fmtMoney(grand);
+
+      if (tpl.category === 'deed') {
+        prevDeedBlock.innerHTML = `
+          <div><strong>Seller:</strong> ${deedSeller.value || '-'}</div>
+          <div><strong>Property:</strong> ${deedProperty.value || '-'}</div>
+          <div><strong>Location:</strong> ${deedLocation.value || '-'}</div>
+          <div><strong>Buyer Witnesses:</strong> ${deedBuyerWit.value || '-'}</div>
+          <div><strong>Seller Witnesses:</strong> ${deedSellerWit.value || '-'}</div>
+        `;
       }
+      updateQR();
     }
 
-    async function openPaymentModal() {
-      document.getElementById('paymentToast').className = 'toast';
-      document.getElementById('paymentModal').style.display = 'flex';
-      await loadBillingConfig();
+    async function downloadPDF() {
+      if (typeof html2canvas !== 'function' || !window.jspdf) return window.print();
+      const canvas = await html2canvas(receiptPaper, { scale: 2, useCORS: true });
+      const imgData = canvas.toDataURL('image/png');
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfW = pdf.internal.pageSize.getWidth() - 20;
+      const pdfH = (canvas.height * pdfW) / canvas.width;
+      pdf.addImage(imgData, 'PNG', 10, 10, pdfW, pdfH);
+      pdf.save(`${docNumber.value || 'receipt'}.pdf`);
     }
 
-    function closePaymentModal() {
-      document.getElementById('paymentModal').style.display = 'none';
-    }
-
-    function startFlutterwavePayment() {
-      if (!currentUser) {
-        return showPaymentToast('Please login again first.', true);
-      }
-      const publicKey = (billingConfig.public_key || '').trim();
-      if (!publicKey) {
-        return showPaymentToast('FLW_PUBLIC_KEY is not set in hosting environment variables yet.', true);
-      }
-      if (typeof FlutterwaveCheckout !== 'function') {
-        return showPaymentToast('Flutterwave checkout script did not load. Check internet/ad-blocker.', true);
-      }
-
-      const plan = (billingConfig.plans && billingConfig.plans[selectedPlan]) || {
-        id: selectedPlan,
-        label: selectedPlan === 'yearly' ? 'Yearly Unlimited' : 'Monthly Unlimited',
-        amount: selectedPlan === 'yearly' ? 25000 : 2500,
-        currency: 'NGN'
-      };
-
-      const txRef = `QR-${currentUser.id}-${selectedPlan.toUpperCase()}-${Date.now()}`;
-
-      try {
-        FlutterwaveCheckout({
-          public_key: publicKey,
-          tx_ref: txRef,
-          amount: Number(plan.amount),
-          currency: plan.currency || 'NGN',
-          payment_options: 'card,banktransfer,ussd,mobilemoneyghana,mobilemoneyuganda,mobilemoneyrwanda,mobilemoneyzambia,mpesa,account',
-          customer: {
-            email: currentUser.email,
-            name: currentUser.full_name || currentUser.biz_name || 'QuickReceipt User',
-            phonenumber: currentUser.biz_contact || ''
-          },
-          meta: {
-            user_id: currentUser.id,
-            plan_type: plan.id
-          },
-          customizations: {
-            title: 'QuickReceipt Global',
-            description: plan.label,
-            logo: currentUser.logo_url && currentUser.logo_url.startsWith('http') ? currentUser.logo_url : ''
-          },
-          callback: async function(paymentData) {
-            showPaymentToast('Verifying payment with server...');
-            try {
-              const res = await fetch('/api/billing/verify', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  Authorization: `Bearer ${authToken}`
-                },
-                body: JSON.stringify({
-                  transaction_id: paymentData.transaction_id,
-                  tx_ref: paymentData.tx_ref || txRef,
-                  plan_type: plan.id
-                })
-              });
-              const data = await res.json();
-              if (!res.ok) {
-                return showPaymentToast(data.error || 'Could not verify payment.', true);
-              }
-              if (data.user) currentUser = data.user;
-              closePaymentModal();
-              updateQuotaUI();
-              showAppToast(data.message || 'Plan activated!');
-            } catch {
-              showPaymentToast('Network error while verifying payment.', true);
-            }
-          },
-          onclose: function() {
-            showPaymentToast('Payment window closed.', true);
-          }
-        });
-      } catch (err) {
-        showPaymentToast('Checkout error: ' + (err.message || 'Check Flutterwave keys.'), true);
-      }
-    }
-
-    function switchView(view) {
-      document.getElementById('navCreate').classList.toggle('active', view === 'create');
-      document.getElementById('navHistory').classList.toggle('active', view === 'history');
-      document.getElementById('navCustomers').classList.toggle('active', view === 'customers');
-
-      document.getElementById('createView').style.display = view === 'create' ? 'grid' : 'none';
-      document.getElementById('historyView').style.display = view === 'history' ? 'block' : 'none';
-      document.getElementById('customersView').style.display = view === 'customers' ? 'block' : 'none';
-
-      if (view === 'history') renderHistoryList();
-      if (view === 'customers') renderCustomersList();
-    }
-
-    async function loadCustomers() {
-      const res = await fetch('/api/customers', {
-        headers: { Authorization: `Bearer ${authToken}` }
-      });
-      if (!res.ok) return;
-      customersCache = await res.json();
-      populateCustomerDropdown();
-      renderCustomersList();
-    }
-
-    function populateCustomerDropdown() {
-      const sel = document.getElementById('savedCustomerSelect');
-      if (!sel) return;
-      sel.innerHTML = '<option value="">-- Select saved customer --</option>';
-      customersCache.forEach((c, idx) => {
-        const opt = document.createElement('option');
-        opt.value = String(idx);
-        opt.textContent = `${c.name}${c.contact ? ' (' + c.contact + ')' : ''}`;
-        sel.appendChild(opt);
-      });
-    }
-
-    function applySavedCustomer() {
-      const idx = document.getElementById('savedCustomerSelect').value;
-      if (idx === '') return;
-      const c = customersCache[Number(idx)];
-      if (!c) return;
-      document.getElementById('custName').value = c.name || '';
-      document.getElementById('custContact').value = c.contact || '';
-      if (c.address && !document.getElementById('deedLocation').value) {
-        document.getElementById('deedLocation').value = c.address;
-      }
-      updatePreview();
-    }
-
-    async function saveCustomer() {
-      const name = document.getElementById('newCustName').value.trim();
-      const contact = document.getElementById('newCustContact').value.trim();
-      const address = document.getElementById('newCustAddress').value.trim();
-      if (!name) return showAppToast('Enter customer name first.', true);
-
-      const res = await fetch('/api/customers', {
+    async function saveDocument() {
+      const cleanItems = items.filter(x => x.desc || Number(x.qty) > 0 || Number(x.price) > 0);
+      const res = await fetch('/api/documents', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${authToken}`
-        },
-        body: JSON.stringify({ name, contact, address })
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
+        body: JSON.stringify({
+          doc_number: docNumber.value.trim(),
+          doc_type: templateStyle.value,
+          cust_name: custName.value.trim(),
+          doc_date: docDate.value,
+          items: cleanItems.length ? cleanItems : [{ desc: docHeading.value || 'Document Entry', qty: 1, price: lastGrandTotal }],
+          grand_total: lastGrandTotal,
+          notes: JSON.stringify({ heading: docHeading.value, watermark: watermarkText.value })
+        })
       });
       const data = await res.json();
-      if (!res.ok) return showAppToast(data.error || 'Could not save customer.', true);
-
-      customersCache.unshift(data);
-      populateCustomerDropdown();
-      renderCustomersList();
-      document.getElementById('newCustName').value = '';
-      document.getElementById('newCustContact').value = '';
-      document.getElementById('newCustAddress').value = '';
-      showAppToast('Customer saved.');
+      if (res.status === 402) {
+        docsUsed = Number(data.docs_used ?? docsUsed);
+        updateQuotaUI();
+        return openPaymentModal();
+      }
+      if (!res.ok) return showToast('appToast', data.error || 'Save failed', true);
+      docsUsed = Number(data.docs_used ?? (docsUsed + 1));
+      updateQuotaUI();
+      showToast('appToast', 'Saved to History.');
+      loadHistory();
     }
 
-    function renderCustomersList() {
-      const wrap = document.getElementById('customersList');
-      if (!wrap) return;
-      if (!customersCache.length) {
-        wrap.innerHTML = '<p class="modal-sub">No saved customers yet.</p>';
-        return;
-      }
-      wrap.innerHTML = customersCache.map((c, idx) => `
-        <div class="history-card" onclick="useCustomerFromCard(${idx})">
-          <div class="plan-card .p-title"><strong>${escapeHtml(c.name)}</strong></div>
-          <div class="party-sub">${escapeHtml(c.contact || '')}</div>
-          <div class="template-hint">${escapeHtml(c.address || '')}</div>
-          <div class="studio-title" style="margin-top:4px;">Tap to use in document</div>
+    async function loadHistory() {
+      const res = await fetch('/api/documents', { headers: { Authorization: `Bearer ${authToken}` } });
+      if (!res.ok) return;
+      const list = await res.json();
+      historyList.innerHTML = list.map(d => `
+        <div class="history-card">
+          <strong>${d.doc_number}</strong> • ${d.doc_type}<br/>
+          Client: ${d.cust_name || '-'}<br/>
+          Total: <strong>${fmtMoney(d.grand_total, d.currency)}</strong>
+          <div style="margin-top:8px;">
+            <button class="btn btn-danger" onclick="deleteDoc(${d.id})">Delete</button>
+          </div>
         </div>
       `).join('');
     }
 
-    function useCustomerFromCard(idx) {
-      const c = customersCache[idx];
-      if (!c) return;
-      document.getElementById('custName').value = c.name || '';
-      document.getElementById('custContact').value = c.contact || '';
-      if (c.address) document.getElementById('deedLocation').value = c.address;
-      switchView('create');
-      updatePreview();
-    }
-
-    function generateDocNumber() {
-      const type = document.getElementById('docType').value;
-      const prefixMap = {
-        INVOICE: 'INV',
-        LETTERHEAD: 'LTH',
-        'PROPERTY / LAND': 'PRP',
-        'SCHOOL SLIP': 'SCH',
-        RECEIPT: 'RCT'
-      };
-      const prefix = prefixMap[type] || 'DOC';
-      return `${prefix}-${Math.floor(100000 + Math.random() * 900000)}`;
-    }
-
-    function prepareNewDocument() {
-      document.getElementById('docType').value = 'RECEIPT';
-      document.getElementById('docNumber').value = generateDocNumber();
-      document.getElementById('docDate').value = new Date().toISOString().split('T')[0];
-      document.getElementById('savedCustomerSelect').value = '';
-      document.getElementById('custName').value = '';
-      document.getElementById('custContact').value = '';
-      document.getElementById('letterheadTitle').value = '';
-      document.getElementById('deedSeller').value = '';
-      document.getElementById('deedPropertyDesc').value = '';
-      document.getElementById('deedLocation').value = '';
-      document.getElementById('deedBuyerWitnesses').value = '';
-      document.getElementById('deedSellerWitnesses').value = '';
-      document.getElementById('deedOfficials').value = '';
-      document.getElementById('deedTraditionalHead').value = '';
-      document.getElementById('discountPct').value = '';
-      document.getElementById('taxPct').value = '';
-      document.getElementById('paymentMode').value = 'FULL';
-      document.getElementById('amountPaidInput').value = '';
-      document.getElementById('amountPaidInput').readOnly = true;
-      document.getElementById('notes').value = '';
-      items = [{ desc: '', qty: '', price: '' }];
-      clearSignature();
-      clearBuyerSignature();
-      handleDocTypeChange();
-      renderItems();
-      updatePreview();
-    }
-
-    function resetDocumentForm() {
-      prepareNewDocument();
-    }
-
-    function renderItems(focusRowIdx = null, focusField = 'desc') {
-      const tbody = document.getElementById('itemsCellsBody');
-      tbody.innerHTML = '';
-      items.forEach((item, idx) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="row-num">${idx + 1}</td>
-          <td><input type="text" data-row="${idx}" data-col="desc" placeholder="Item / plot / fee" value="${escapeHtml(item.desc)}" oninput="setDesc(${idx}, this.value)" /></td>
-          <td><input type="text" data-row="${idx}" data-col="qty" inputmode="decimal" placeholder="Qty" value="${escapeHtml(item.qty)}" oninput="setNumeric(${idx}, 'qty', this)" /></td>
-          <td><input type="text" data-row="${idx}" data-col="price" inputmode="decimal" placeholder="Price" value="${escapeHtml(item.price)}" oninput="setNumeric(${idx}, 'price', this)" /></td>
-          <td class="action-cell">
-            <button type="button" class="btn-remove" title="Remove row" onclick="removeItem(${idx})">✕</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      if (focusRowIdx !== null) {
-        const target = tbody.querySelector(`input[data-row="${focusRowIdx}"][data-col="${focusField}"]`);
-        if (target) {
-          target.focus();
-          target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }
-    }
-
-    function addItemAndFocus() {
-      items.push({ desc: '', qty: '', price: '' });
-      const newIdx = items.length - 1;
-      renderItems(newIdx, 'desc');
-      updatePreview();
-    }
-
-    function removeItem(idx) {
-      if (items.length > 1) {
-        items.splice(idx, 1);
-        const nextIdx = Math.max(0, Math.min(idx, items.length - 1));
-        renderItems(nextIdx, 'desc');
-        updatePreview();
-      }
-    }
-
-    function setDesc(idx, val) {
-      items[idx].desc = val;
-      updatePreview();
-    }
-
-    function setNumeric(idx, field, inputEl) {
-      const formatted = formatCommaInput(inputEl.value);
-      inputEl.value = formatted;
-      items[idx][field] = formatted;
-      updatePreview();
-    }
-
-    function formatMoney(amount, customCurrency) {
-      const sym = customCurrency || (currentUser && currentUser.currency) || '₦';
-      return sym + Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function getStatusBadgeLabel(docType, grandTotal, amountPaid, balanceDue) {
-      if (grandTotal <= 0) return docType || 'DOCUMENT';
-      if (balanceDue <= 0.009) return 'PAID IN FULL';
-      if (amountPaid <= 0.009) return 'CREDIT / UNPAID';
-      return 'PARTIAL PAYMENT';
-    }
-
-    function renderWatermarkInto(containerEl, labelText) {
-      if (!containerEl) return;
-      const txt = labelText || 'QuickReceipt';
-      containerEl.innerHTML = '';
-      for (let i = 0; i < 12; i++) {
-        const span = document.createElement('span');
-        span.textContent = txt;
-        containerEl.appendChild(span);
-      }
-    }
-
-    function updatePreview() {
-      const bizName = (currentUser && currentUser.biz_name) || '';
-      const bizAddress = (currentUser && currentUser.biz_address) || '';
-      const bizContact = (currentUser && currentUser.biz_contact) || '';
-      const sellerName = (currentUser && currentUser.full_name) || '';
-      const logoSrc = (currentUser && currentUser.logo_url) || '';
-
-      document.getElementById('prevBizName').textContent = bizName;
-      document.getElementById('prevBizNameSmall').textContent = bizName;
-      document.getElementById('prevBizAddress').textContent = bizAddress;
-      document.getElementById('prevBizContact').textContent = bizContact;
-      document.getElementById('prevSellerName').textContent = sellerName;
-
-      const logoEl = document.getElementById('prevLogo');
-      if (logoSrc) {
-        logoEl.src = logoSrc;
-        logoEl.style.display = 'block';
-      } else {
-        logoEl.style.display = 'none';
-      }
-
-      renderWatermarkInto(document.getElementById('receiptWatermark'), bizName || 'QuickReceipt');
-
-      const docType = document.getElementById('docType').value;
-      const lhTitle = document.getElementById('letterheadTitle').value.trim();
-      const paperEl = document.getElementById('receiptPaper');
-      const bannerEl = document.getElementById('prevLetterheadBanner');
-
-      const isSpecialDoc = docType === 'LETTERHEAD' || docType === 'PROPERTY / LAND' || docType === 'SCHOOL SLIP';
-      paperEl.classList.toggle('letterhead-mode', isSpecialDoc);
-      if (lhTitle || isSpecialDoc) {
-        bannerEl.style.display = 'block';
-        document.getElementById('prevLetterheadTitle').textContent = lhTitle || docType;
-      } else {
-        bannerEl.style.display = 'none';
-      }
-
-      document.getElementById('prevDocType').textContent = docType;
-      document.getElementById('prevDocNumber').textContent = document.getElementById('docNumber').value;
-      document.getElementById('prevDocDate').textContent = document.getElementById('docDate').value;
-      document.getElementById('prevCustName').textContent = document.getElementById('custName').value || '-';
-      document.getElementById('prevCustContact').textContent = document.getElementById('custContact').value || '';
-      document.getElementById('prevNotes').textContent = document.getElementById('notes').value || '';
-
-      const tbody = document.getElementById('prevItemsBody');
-      tbody.innerHTML = '';
-      let subtotal = 0;
-
-      items.forEach((item, idx) => {
-        const qtyNum = parseCommaNumber(item.qty);
-        const priceNum = parseCommaNumber(item.price);
-        const lineTotal = qtyNum * priceNum;
-        subtotal += lineTotal;
-
-        const hasQty = String(item.qty || '').trim() !== '';
-        const hasPrice = String(item.price || '').trim() !== '';
-
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${idx + 1}</td>
-          <td>${escapeHtml(item.desc || '')}</td>
-          <td class="num">${hasQty ? qtyNum.toLocaleString() : ''}</td>
-          <td class="num">${hasPrice ? formatMoney(priceNum) : ''}</td>
-          <td class="num">${(hasQty || hasPrice) ? formatMoney(lineTotal) : ''}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      const discountPct = Math.min(100, Math.max(0, parseCommaNumber(document.getElementById('discountPct').value)));
-      const taxPct = Math.max(0, parseCommaNumber(document.getElementById('taxPct').value));
-      const discountAmt = subtotal * (discountPct / 100);
-      const afterDiscount = Math.max(0, subtotal - discountAmt);
-      const taxAmt = afterDiscount * (taxPct / 100);
-      const grandTotal = afterDiscount + taxAmt;
-
-      const mode = document.getElementById('paymentMode').value;
-      const paidInputEl = document.getElementById('amountPaidInput');
-      let amountPaid = 0;
-
-      if (mode === 'FULL') {
-        amountPaid = grandTotal;
-        paidInputEl.value = amountPaid ? formatCommaInput(amountPaid.toFixed(2)) : '';
-      } else if (mode === 'HALF') {
-        amountPaid = grandTotal * 0.5;
-        paidInputEl.value = amountPaid ? formatCommaInput(amountPaid.toFixed(2)) : '';
-      } else if (mode === 'CREDIT') {
-        amountPaid = 0;
-        paidInputEl.value = '0';
-      } else {
-        amountPaid = parseCommaNumber(paidInputEl.value);
-      }
-
-      const balanceDue = Math.max(0, grandTotal - amountPaid);
-
-      calcSummary = {
-        subtotal,
-        discountPct,
-        discountAmt,
-        taxPct,
-        taxAmt,
-        grandTotal,
-        amountPaid,
-        balanceDue
-      };
-
-      const statusLabel = getStatusBadgeLabel(docType, grandTotal, amountPaid, balanceDue);
-      document.getElementById('prevStatus').textContent = statusLabel;
-      document.getElementById('prevHeroTotal').textContent = formatMoney(grandTotal);
-      document.getElementById('prevSubtotal').textContent = formatMoney(subtotal);
-      document.getElementById('prevDiscountPctLbl').textContent = discountPct;
-      document.getElementById('prevDiscountAmt').textContent = '- ' + formatMoney(discountAmt);
-      document.getElementById('prevTaxPctLbl').textContent = taxPct;
-      document.getElementById('prevTaxAmt').textContent = '+ ' + formatMoney(taxAmt);
-      document.getElementById('prevGrandTotal').textContent = formatMoney(grandTotal);
-      document.getElementById('prevPaidAmt').textContent = formatMoney(amountPaid);
-      document.getElementById('prevBalanceDue').textContent = formatMoney(balanceDue);
-
-      const crestImg = document.getElementById('deedCrestImg');
-      if (logoSrc) {
-        crestImg.src = logoSrc;
-        crestImg.style.display = 'block';
-      } else {
-        crestImg.style.display = 'none';
-      }
-      document.getElementById('deedBizTitle').textContent = bizName || 'OFFICIAL AUTHORITY / PROPERTY OFFICE';
-      document.getElementById('deedBizSub').textContent = [bizContact, bizAddress].filter(Boolean).join(' • ');
-      document.getElementById('deedDocNo').textContent = document.getElementById('docNumber').value;
-      document.getElementById('deedDocDate').textContent = document.getElementById('docDate').value;
-      document.getElementById('deedHeadingText').textContent = lhTitle || 'TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI';
-      document.getElementById('deedValBuyer').textContent = document.getElementById('custName').value || '............................';
-      document.getElementById('deedValSeller').textContent = document.getElementById('deedSeller').value || sellerName || '............................';
-      document.getElementById('deedValDesc').textContent = document.getElementById('deedPropertyDesc').value || '............................';
-      document.getElementById('deedValLocation').textContent = document.getElementById('deedLocation').value || '............................';
-      document.getElementById('deedValAmount').textContent = formatMoney(grandTotal);
-      document.getElementById('deedValBuyerWit').textContent = document.getElementById('deedBuyerWitnesses').value || '1. Suna: ............... Sahannu: ........';
-      document.getElementById('deedValSellerWit').textContent = document.getElementById('deedSellerWitnesses').value || '1. Suna: ............... Sahannu: ........';
-      document.getElementById('deedValTradHead').textContent = document.getElementById('deedTraditionalHead').value || '............................';
-      document.getElementById('deedValOfficials').textContent = document.getElementById('deedOfficials').value || '';
-      document.getElementById('deedFooterOffice').textContent = document.getElementById('notes').value || bizAddress || 'DISTRICT / LOCAL AUTHORITY OFFICE';
-
-      const sigData = getSignatureData();
-      const sigImg = document.getElementById('prevSigImg');
-      const sigCap = document.getElementById('prevSigCaption');
-      if (sigData) {
-        sigImg.src = sigData;
-        sigImg.style.display = 'inline-block';
-        sigCap.textContent = sellerName ? `Issuer: ${sellerName}` : 'Issuer Signed';
-      } else {
-        sigImg.style.display = 'none';
-        sigCap.textContent = '';
-      }
-
-      const buyerSigData = getBuyerSignatureData();
-      const buyerSigImg = document.getElementById('prevBuyerSigImg');
-      const buyerSigCap = document.getElementById('prevBuyerSigCaption');
-      if (buyerSigData) {
-        buyerSigImg.src = buyerSigData;
-        buyerSigImg.style.display = 'inline-block';
-        buyerSigCap.textContent = document.getElementById('custName').value ? `Client: ${document.getElementById('custName').value}` : 'Client Signed';
-      } else {
-        buyerSigImg.style.display = 'none';
-        buyerSigCap.textContent = '';
-      }
-    }
-
-    function buildCurrentDocObject() {
-      const cleanItems = items
-        .map(it => ({
-          desc: (it.desc || '').trim(),
-          qty: parseCommaNumber(it.qty),
-          price: parseCommaNumber(it.price)
-        }))
-        .filter(it => it.desc || it.qty > 0 || it.price > 0);
-
-      const metaObj = {
-        note: document.getElementById('notes').value.trim(),
-        letterheadTitle: document.getElementById('letterheadTitle').value.trim(),
-        deedSeller: document.getElementById('deedSeller').value.trim(),
-        deedPropertyDesc: document.getElementById('deedPropertyDesc').value.trim(),
-        deedLocation: document.getElementById('deedLocation').value.trim(),
-        deedBuyerWitnesses: document.getElementById('deedBuyerWitnesses').value.trim(),
-        deedSellerWitnesses: document.getElementById('deedSellerWitnesses').value.trim(),
-        deedOfficials: document.getElementById('deedOfficials').value.trim(),
-        deedTraditionalHead: document.getElementById('deedTraditionalHead').value.trim(),
-        fontFamily: document.getElementById('fontFamilySelect').value,
-        fontSize: document.getElementById('fontSizeSelect').value,
-        textColor: document.getElementById('textColorPicker').value,
-        documentTemplate: activeDocumentTemplate,
-        buyerSig: getBuyerSignatureData(),
-        subtotal: calcSummary.subtotal,
-        discountPct: calcSummary.discountPct,
-        discountAmt: calcSummary.discountAmt,
-        taxPct: calcSummary.taxPct,
-        taxAmt: calcSummary.taxAmt,
-        paymentMode: document.getElementById('paymentMode').value,
-        amountPaid: calcSummary.amountPaid,
-        balanceDue: calcSummary.balanceDue
-      };
-
-      return {
-        doc_number: document.getElementById('docNumber').value.trim(),
-        doc_type: document.getElementById('docType').value,
-        cust_name: document.getElementById('custName').value.trim(),
-        cust_contact: document.getElementById('custContact').value.trim(),
-        doc_date: document.getElementById('docDate').value,
-        items_json: JSON.stringify(cleanItems),
-        grand_total: calcSummary.grandTotal,
-        currency: (currentUser && currentUser.currency) || '₦',
-        signature_data: getSignatureData(),
-        notes: JSON.stringify(metaObj)
-      };
-    }
-
-    async function persistDocumentSilently() {
-      const cleanItems = items
-        .map(it => ({
-          desc: (it.desc || '').trim(),
-          qty: parseCommaNumber(it.qty),
-          price: parseCommaNumber(it.price)
-        }))
-        .filter(it => it.desc || it.qty > 0 || it.price > 0);
-
-      const docType = document.getElementById('docType').value;
-      const hasDeedInfo = Boolean(
-        document.getElementById('deedPropertyDesc').value.trim() ||
-        document.getElementById('deedLocation').value.trim() ||
-        document.getElementById('custName').value.trim()
-      );
-
-      if (cleanItems.length === 0 && !(docType === 'PROPERTY / LAND' && hasDeedInfo)) {
-        return { ok: false, error: 'Enter item/qty/price or property details first.' };
-      }
-
-      const docObj = buildCurrentDocObject();
-      const payload = { ...docObj, items: cleanItems };
-
-      const res = await fetch('/api/documents', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${authToken}`
-        },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-
-      if (res.status === 402 || data.payment_required) {
-        docsUsed = data.docs_used ?? docsUsed;
-        updateQuotaUI();
-        openPaymentModal();
-        return { ok: false, paymentRequired: true };
-      }
-
-      if (!res.ok) {
-        return { ok: false, error: data.error || 'Could not save.' };
-      }
-
-      docsUsed = data.docs_used;
-      updateQuotaUI();
-      historyCache.unshift(docObj);
-      renderHistoryList();
-      return { ok: true, message: data.message || 'Saved to History.', doc: docObj };
-    }
-
-    async function saveAndGoHistory() {
-      const btn = document.getElementById('saveBtn');
-      btn.disabled = true;
-      btn.textContent = 'Saving...';
-      try {
-        const result = await persistDocumentSilently();
-        if (!result.ok) {
-          if (result.error) showAppToast(result.error, true);
-          return;
-        }
-        prepareNewDocument();
-        switchView('history');
-        loadHistory();
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Save';
-        updateQuotaUI();
-      }
-    }
-
-    function drawFittedText(ctx, text, x, y, maxWidth, align = 'left', baseSize = 10.5, fontFamily = 'Arial, sans-serif') {
-      const str = String(text || '');
-      let size = baseSize;
-      ctx.font = `700 ${size}px ${fontFamily}`;
-      while (size > 7.5 && ctx.measureText(str).width > maxWidth) {
-        size -= 0.5;
-        ctx.font = `700 ${size}px ${fontFamily}`;
-      }
-      ctx.save();
-      ctx.textAlign = align;
-      ctx.beginPath();
-      const clipX = align === 'right' ? x - maxWidth : x;
-      ctx.rect(clipX, y - 14, maxWidth, 20);
-      ctx.clip();
-      ctx.fillText(str, x, y);
-      ctx.restore();
-    }
-
-    function drawCanvasWatermark(ctx, width, height, labelText) {
-      const wmText = labelText || 'QuickReceipt';
-      ctx.save();
-      ctx.fillStyle = 'rgba(6, 95, 70, 0.065)';
-      ctx.font = '900 15px Arial, sans-serif';
-      ctx.textAlign = 'center';
-      for (let y = 70; y < height - 40; y += 115) {
-        for (let x = 110; x < width - 60; x += 200) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(-0.4);
-          ctx.fillText(wmText, 0, 0);
-          ctx.restore();
-        }
-      }
-      ctx.restore();
-    }
-
-    async function renderDocImageBlob(docObj) {
-      const bizName = (currentUser && currentUser.biz_name) || 'QuickReceipt';
-      const bizAddress = (currentUser && currentUser.biz_address) || '';
-      const bizContact = (currentUser && currentUser.biz_contact) || '';
-      const sellerName = (currentUser && currentUser.full_name) || '';
-      const sym = docObj.currency || (currentUser && currentUser.currency) || '₦';
-      const meta = parseStoredNotes(docObj.notes);
-      const parsedItems = JSON.parse(docObj.items_json || '[]');
-      const sigData = docObj.signature_data || '';
-      const buyerSig = meta.buyerSig || '';
-      const fontFamily = meta.fontFamily || (currentUser && currentUser.font_family) || 'Arial, sans-serif';
-      const inkColor = meta.textColor || (currentUser && currentUser.text_color) || '#0f172a';
-      const tpl = DOCUMENT_TEMPLATES[meta.documentTemplate] || DOCUMENT_TEMPLATES.modern;
-
-      const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-      const scale = 1.5;
-      const width = 620;
-      const height = 620 + Math.max(1, parsedItems.length) * 28;
-
-      const c = document.createElement('canvas');
-      c.width = width * scale;
-      c.height = height * scale;
-      const ctx = c.getContext('2d');
-      ctx.scale(scale, scale);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, width, height);
-
-      drawCanvasWatermark(ctx, width, height, bizName || 'QuickReceipt');
-
-      ctx.fillStyle = tpl.primary;
-      ctx.fillRect(0, 0, width, 7);
-
-      ctx.fillStyle = inkColor;
-      drawFittedText(ctx, bizName, 24, 34, 340, 'left', 17, fontFamily);
-
-      ctx.fillStyle = '#64748b';
-      if (bizAddress) drawFittedText(ctx, bizAddress, 24, 50, 340, 'left', 11, fontFamily);
-      if (bizContact) drawFittedText(ctx, bizContact, 24, 64, 340, 'left', 11, fontFamily);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = tpl.primary;
-      ctx.font = `800 12px ${fontFamily}`;
-      ctx.fillText(docObj.doc_type || 'RECEIPT', width - 24, 32);
-      ctx.fillStyle = '#64748b';
-      ctx.font = `600 11px ${fontFamily}`;
-      ctx.fillText(`#: ${docObj.doc_number || ''}`, width - 24, 48);
-      ctx.fillText(`Date: ${docObj.doc_date || ''}`, width - 24, 62);
-
-      let topOffset = 74;
-      if (meta.letterheadTitle) {
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(24, topOffset, width - 48, 22);
-        ctx.strokeStyle = '#cbd5e1';
-        ctx.strokeRect(24, topOffset, width - 48, 22);
-        ctx.fillStyle = inkColor;
-        drawFittedText(ctx, meta.letterheadTitle, 32, topOffset + 14, width - 64, 'left', 10.5, fontFamily);
-        topOffset += 28;
-      }
-
-      if (docObj.doc_type === 'PROPERTY / LAND') {
-        const deedLines = [
-          ['Buyer / Mai Saye:', docObj.cust_name || '-'],
-          ['Seller / Na Sayarwa:', meta.deedSeller || sellerName || '-'],
-          ['Property / Da Ke:', meta.deedPropertyDesc || '-'],
-          ['Location / Wuri:', meta.deedLocation || '-'],
-          ['Amount / Kudi:', fmt(docObj.grand_total)],
-          ['Buyer Witnesses:', meta.deedBuyerWitnesses || '-'],
-          ['Seller Witnesses:', meta.deedSellerWitnesses || '-'],
-          ['District / Ward Head:', meta.deedTraditionalHead || '-']
-        ];
-
-        let dy = topOffset;
-        deedLines.forEach(([k, v]) => {
-          ctx.strokeStyle = '#cbd5e1';
-          ctx.strokeRect(24, dy, width - 48, 26);
-          ctx.fillStyle = '#475569';
-          drawFittedText(ctx, k, 32, dy + 17, 175, 'left', 10.5, fontFamily);
-          ctx.fillStyle = inkColor;
-          drawFittedText(ctx, v, 215, dy + 17, 370, 'left', 10.5, fontFamily);
-          dy += 26;
-        });
-
-        dy += 18;
-        ctx.fillStyle = '#64748b';
-        if (meta.note) drawFittedText(ctx, meta.note, 28, dy, 340, 'left', 11, fontFamily);
-        ctx.fillStyle = tpl.primary;
-        ctx.font = `800 11px ${fontFamily}`;
-        ctx.fillText('QuickReceipt', 28, dy + 18);
-
-        if (buyerSig) {
-          await new Promise(resolve => {
-            const img = new Image();
-            img.onload = () => {
-              ctx.drawImage(img, width - 305, dy - 14, 115, 34);
-              ctx.textAlign = 'center';
-              ctx.fillStyle = '#475569';
-              ctx.font = `700 10px ${fontFamily}`;
-              ctx.fillText('Client Signed', width - 247, dy + 34);
-              resolve();
-            };
-            img.onerror = resolve;
-            img.src = buyerSig;
-          });
-        }
-
-        if (sigData) {
-          await new Promise(resolve => {
-            const img = new Image();
-            img.onload = () => {
-              ctx.drawImage(img, width - 155, dy - 14, 120, 34);
-              ctx.textAlign = 'right';
-              ctx.fillStyle = '#475569';
-              ctx.font = `700 10px ${fontFamily}`;
-              ctx.fillText(sellerName ? `Signed: ${sellerName}` : 'Signed', width - 28, dy + 34);
-              resolve();
-            };
-            img.onerror = resolve;
-            img.src = sigData;
-          });
-        }
-
-        return new Promise(resolve => c.toBlob(resolve, 'image/png', 0.85));
-      }
-
-      const paidVal = meta.amountPaid ?? docObj.grand_total;
-      const dueVal = meta.balanceDue ?? 0;
-      const statusTxt = getStatusBadgeLabel(docObj.doc_type || 'RECEIPT', Number(docObj.grand_total || 0), Number(paidVal), Number(dueVal));
-      ctx.fillStyle = tpl.soft;
-      ctx.fillRect(24, topOffset, width - 48, 22);
-      ctx.strokeStyle = tpl.border;
-      ctx.strokeRect(24, topOffset, width - 48, 22);
-      ctx.fillStyle = tpl.primary;
-      ctx.font = `800 10px ${fontFamily}`;
-      ctx.textAlign = 'center';
-      ctx.fillText(`STATUS: ${statusTxt}`, width / 2, topOffset + 14);
-      topOffset += 30;
-
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(24, topOffset, width - 48, 46);
-      ctx.strokeStyle = '#94a3b8';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(24, topOffset, width - 48, 46);
-
-      ctx.fillStyle = '#64748b';
-      ctx.font = `700 10px ${fontFamily}`;
-      ctx.fillText('Customer / Second Party', 34, topOffset + 15);
-      ctx.fillStyle = inkColor;
-      drawFittedText(ctx, docObj.cust_name || '-', 34, topOffset + 34, 240, 'left', 12, fontFamily);
-
-      ctx.fillStyle = '#64748b';
-      ctx.font = `700 10px ${fontFamily}`;
-      ctx.textAlign = 'right';
-      ctx.fillText('Issued By', width - 34, topOffset + 15);
-      ctx.fillStyle = inkColor;
-      drawFittedText(ctx, sellerName || '-', width - 34, topOffset + 34, 240, 'right', 12, fontFamily);
-
-      let y = topOffset + 60;
-      const cols = [24, 54, 174, 264, 424, 596];
-
-      ctx.fillStyle = tpl.soft;
-      ctx.fillRect(24, y, 572, 26);
-      ctx.strokeStyle = '#94a3b8';
-      ctx.strokeRect(24, y, 572, 26);
-
-      cols.forEach(xLine => {
-        ctx.beginPath();
-        ctx.moveTo(xLine, y);
-        ctx.lineTo(xLine, y + 26);
-        ctx.stroke();
-      });
-
-      ctx.fillStyle = tpl.primary;
-      ctx.font = `800 10.5px ${fontFamily}`;
-      ctx.textAlign = 'left';
-      ctx.fillText('#', 32, y + 17);
-      ctx.fillText('Item', 60, y + 17);
-      ctx.textAlign = 'right';
-      ctx.fillText('Qty', 258, y + 17);
-      ctx.fillText('Unit Price', 418, y + 17);
-      ctx.fillText('Total', 590, y + 17);
-
-      y += 26;
-      parsedItems.forEach((it, i) => {
-        const q = Number(it.qty || 0);
-        const p = Number(it.price || 0);
-        const rowH = 26;
-
-        ctx.strokeStyle = '#94a3b8';
-        ctx.strokeRect(24, y, 572, rowH);
-        cols.forEach(xLine => {
-          ctx.beginPath();
-          ctx.moveTo(xLine, y);
-          ctx.lineTo(xLine, y + rowH);
-          ctx.stroke();
-        });
-
-        ctx.fillStyle = inkColor;
-        drawFittedText(ctx, String(i + 1), 32, y + 17, 18, 'left', 10, fontFamily);
-        drawFittedText(ctx, it.desc || '-', 60, y + 17, 108, 'left', 10, fontFamily);
-        drawFittedText(ctx, q.toLocaleString(), 258, y + 17, 82, 'right', 10, fontFamily);
-        drawFittedText(ctx, fmt(p), 418, y + 17, 150, 'right', 10, fontFamily);
-        drawFittedText(ctx, fmt(q * p), 590, y + 17, 162, 'right', 10, fontFamily);
-        y += rowH;
-      });
-
-      const subVal = meta.subtotal ?? docObj.grand_total;
-      const discPct = meta.discountPct ?? 0;
-      const discAmt = meta.discountAmt ?? 0;
-      const taxPct = meta.taxPct ?? 0;
-      const taxAmt = meta.taxAmt ?? 0;
-
-      const sumRows = [
-        ['Subtotal', fmt(subVal), '#ffffff', inkColor, false],
-        [`Discount (${discPct}%)`, '- ' + fmt(discAmt), '#ffffff', inkColor, false],
-        [`Tax / VAT (${taxPct}%)`, '+ ' + fmt(taxAmt), '#ffffff', inkColor, false],
-        ['Grand Total', fmt(docObj.grand_total), tpl.soft, tpl.primary, true],
-        ['Amount Paid', fmt(paidVal), '#ffffff', inkColor, true],
-        ['Balance Due', fmt(dueVal), '#fffbeb', '#b45309', true]
-      ];
-
-      y += 10;
-      sumRows.forEach(([lbl, val, bg, col, bold]) => {
-        ctx.fillStyle = bg;
-        ctx.fillRect(24, y, 572, 26);
-        ctx.strokeStyle = '#94a3b8';
-        ctx.strokeRect(24, y, 572, 26);
-
-        ctx.fillStyle = col;
-        drawFittedText(ctx, lbl, 34, y + 17, 210, 'left', bold ? 12 : 11, fontFamily);
-        drawFittedText(ctx, val, 586, y + 17, 330, 'right', bold ? 12 : 11, fontFamily);
-        y += 26;
-      });
-
-      y += 16;
-      ctx.fillStyle = '#64748b';
-      if (meta.note) drawFittedText(ctx, meta.note, 28, y, 320, 'left', 11, fontFamily);
-      ctx.font = `800 11px ${fontFamily}`;
-      ctx.textAlign = 'left';
-      ctx.fillStyle = tpl.primary;
-      ctx.fillText('QuickReceipt', 28, y + 18);
-
-      if (buyerSig) {
-        await new Promise(resolve => {
-          const img = new Image();
-          img.onload = () => {
-            ctx.drawImage(img, width - 305, y - 14, 115, 34);
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#475569';
-            ctx.font = `700 10px ${fontFamily}`;
-            ctx.fillText('Client Signed', width - 247, y + 34);
-            resolve();
-          };
-          img.onerror = resolve;
-          img.src = buyerSig;
-        });
-      }
-
-      if (sigData) {
-        await new Promise(resolve => {
-          const img = new Image();
-          img.onload = () => {
-            ctx.drawImage(img, width - 155, y - 14, 120, 34);
-            ctx.textAlign = 'right';
-            ctx.fillStyle = '#475569';
-            ctx.font = `700 10px ${fontFamily}`;
-            ctx.fillText(sellerName ? `Signed: ${sellerName}` : 'Signed', width - 28, y + 34);
-            resolve();
-          };
-          img.onerror = resolve;
-          img.src = sigData;
-        });
-      }
-
-      return new Promise(resolve => c.toBlob(resolve, 'image/png', 0.85));
-    }
-
-    async function shareDocBlobOrText(docObj) {
-      const blob = await renderDocImageBlob(docObj);
-      const fileName = `${docObj.doc_number || 'receipt'}.png`;
-      const file = new File([blob], fileName, { type: 'image/png' });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: fileName });
-          return;
-        } catch {}
-      }
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    async function shareCurrentReceipt() {
-      const btn = document.getElementById('shareBtn');
-      btn.disabled = true;
-      btn.textContent = 'Sharing...';
-      try {
-        const saved = await persistDocumentSilently();
-        if (!saved.ok) {
-          if (saved.error) showAppToast(saved.error, true);
-          return;
-        }
-        await shareDocBlobOrText(saved.doc);
-        showAppToast('Saved & shared.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Share';
-      }
-    }
-
-    function buildDocSummaryText(docObj) {
-      const bizName = (currentUser && currentUser.biz_name) || 'QuickReceipt';
-      const sym = docObj.currency || (currentUser && currentUser.currency) || '₦';
-      const meta = parseStoredNotes(docObj.notes);
-      const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const lines = [
-        `${bizName} - ${docObj.doc_type || 'RECEIPT'} #${docObj.doc_number || ''}`,
-        `Date: ${docObj.doc_date || ''}`
-      ];
-      if (meta.letterheadTitle) lines.push(`Title: ${meta.letterheadTitle}`);
-      lines.push(
-        `Buyer / Customer: ${docObj.cust_name || '-'}`,
-        `Total / Amount: ${fmt(docObj.grand_total)}`
-      );
-      if (docObj.doc_type !== 'PROPERTY / LAND') {
-        lines.push(
-          `Amount Paid: ${fmt(meta.amountPaid ?? docObj.grand_total)}`,
-          `Balance Due: ${fmt(meta.balanceDue ?? 0)}`
-        );
-      }
-      return lines.join('\n');
-    }
-
-    async function sendHistoryDocVia(channel) {
-      if (!selectedHistoryDoc) return;
-      await shareDocBlobOrText(selectedHistoryDoc);
-      const text = encodeURIComponent(buildDocSummaryText(selectedHistoryDoc));
-      if (channel === 'whatsapp') {
-        window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
-      } else if (channel === 'facebook') {
-        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${text}`, '_blank', 'noopener,noreferrer');
-      }
-    }
-
-    async function copyHistoryDocSummary() {
-      if (!selectedHistoryDoc) return;
-      const summary = buildDocSummaryText(selectedHistoryDoc);
-      try {
-        await navigator.clipboard.writeText(summary);
-        showAppToast('Copied summary.');
-      } catch {
-        showAppToast('Could not copy summary.', true);
-      }
-    }
-
-    async function shareHistoryDocImage() {
-      if (!selectedHistoryDoc) return;
-      await shareDocBlobOrText(selectedHistoryDoc);
-    }
-
-    function openHistoryReadOnlyModal(doc) {
-      selectedHistoryDoc = doc;
-      const bizName = (currentUser && currentUser.biz_name) || 'QuickReceipt';
-      const bizAddress = (currentUser && currentUser.biz_address) || '';
-      const bizContact = (currentUser && currentUser.biz_contact) || '';
-      const sellerName = (currentUser && currentUser.full_name) || '';
-      const sym = doc.currency || (currentUser && currentUser.currency) || '₦';
-      const meta = parseStoredNotes(doc.notes);
-      const parsedItems = JSON.parse(doc.items_json || '[]');
-      const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const tplKey = DOCUMENT_TEMPLATES[meta.documentTemplate] ? meta.documentTemplate : 'modern';
-      const tpl = DOCUMENT_TEMPLATES[tplKey];
-      const fontStyle = `font-family:${meta.fontFamily || 'inherit'};font-size:${meta.fontSize || '14px'};color:${meta.textColor || '#0f172a'};`;
-
-      let innerHtml = '';
-      if (doc.doc_type === 'PROPERTY / LAND') {
-        innerHtml = `
-          <div class="deed-center-header">
-            <div class="deed-authority-title">${escapeHtml(bizName)}</div>
-            <div class="party-sub">${escapeHtml([bizContact, bizAddress].filter(Boolean).join(' • '))}</div>
-            <div class="deed-sub-meta">
-              <span><strong>Receipt NO:</strong> ${escapeHtml(doc.doc_number || '')}</span>
-              <span><strong>Date:</strong> ${escapeHtml(doc.doc_date || '')}</span>
-            </div>
-          </div>
-          <div class="deed-heading-bar">${escapeHtml(meta.letterheadTitle || 'TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI')}</div>
-          <table class="deed-lines-table">
-            <tbody>
-              <tr><td style="width:36%;"><strong>BUYER:</strong></td><td>${escapeHtml(doc.cust_name || '-')}</td></tr>
-              <tr><td><strong>SELLER:</strong></td><td>${escapeHtml(meta.deedSeller || sellerName || '-')}</td></tr>
-              <tr><td><strong>PROPERTY DETAILS:</strong></td><td>${escapeHtml(meta.deedPropertyDesc || '-')}</td></tr>
-              <tr><td><strong>LOCATION:</strong></td><td>${escapeHtml(meta.deedLocation || '-')}</td></tr>
-              <tr><td><strong>AGREED AMOUNT:</strong></td><td style="font-weight:900;">${escapeHtml(fmt(doc.grand_total))}</td></tr>
-            </tbody>
-          </table>
-          <div class="deed-witness-grid">
-            <div class="deed-witness-card"><div class="studio-title">BUYER WITNESSES</div><div>${escapeHtml(meta.deedBuyerWitnesses || '-')}</div></div>
-            <div class="deed-witness-card"><div class="studio-title">SELLER WITNESSES</div><div>${escapeHtml(meta.deedSellerWitnesses || '-')}</div></div>
-          </div>
-          <div class="letterhead-banner" style="display:block;background:none;border:none;padding:8px 0 0;margin:0;"><strong>LOCAL AUTHORITY / COMMUNITY LEADER:</strong> ${escapeHtml(meta.deedTraditionalHead || '-')}</div>
-          <div class="deed-footer-note">${escapeHtml(meta.note || bizAddress || 'DISTRICT / LOCAL AUTHORITY OFFICE')}</div>
-        `;
-      } else {
-        const paidVal = meta.amountPaid ?? doc.grand_total;
-        const dueVal = meta.balanceDue ?? 0;
-        const statusBadge = getStatusBadgeLabel(doc.doc_type || 'RECEIPT', Number(doc.grand_total || 0), Number(paidVal), Number(dueVal));
-        const rowsHtml = parsedItems.map((it, i) => {
-          const q = Number(it.qty || 0);
-          const p = Number(it.price || 0);
-          return `
-            <tr>
-              <td>${i + 1}</td>
-              <td>${escapeHtml(it.desc || '-')}</td>
-              <td class="num">${q.toLocaleString()}</td>
-              <td class="num">${escapeHtml(fmt(p))}</td>
-              <td class="num">${escapeHtml(fmt(q * p))}</td>
-            </tr>
-          `;
-        }).join('');
-
-        innerHtml = `
-          ${meta.letterheadTitle ? `<div class="letterhead-banner" style="display:block;"><strong>Subject / Ref:</strong> ${escapeHtml(meta.letterheadTitle)}</div>` : ''}
-          <div class="receipt-top">
-            <div class="biz-brand">
-              <div>
-                <h2>${escapeHtml(bizName)}</h2>
-                <p>${escapeHtml(bizAddress)}</p>
-                <p>${escapeHtml(bizContact)}</p>
-              </div>
-            </div>
-            <div class="doc-meta-right">
-              <span class="doc-pill">${escapeHtml(doc.doc_type || 'RECEIPT')}</span>
-              <p><strong>#:</strong> ${escapeHtml(doc.doc_number || '')}</p>
-              <p><strong>Date:</strong> ${escapeHtml(doc.doc_date || '')}</p>
-            </div>
-          </div>
-
-          <div class="amount-hero">
-            <div class="big-amt">${escapeHtml(fmt(doc.grand_total))}</div>
-            <div class="status-tag">${escapeHtml(statusBadge)}</div>
-          </div>
-
-          <div class="parties-grid">
-            <div class="party-cell">
-              <div class="lbl">Customer / Second Party</div>
-              <div class="val">${escapeHtml(doc.cust_name || '-')}</div>
-              <div class="party-sub">${escapeHtml(doc.cust_contact || '')}</div>
-            </div>
-            <div class="party-cell right">
-              <div class="lbl">Issued By</div>
-              <div class="val">${escapeHtml(sellerName || '-')}</div>
-              <div class="party-sub">${escapeHtml(bizName)}</div>
-            </div>
-          </div>
-
-          <div class="receipt-table-wrap">
-            <table class="receipt-table">
-              <thead>
-                <tr>
-                  <th style="width: 8%;">#</th>
-                  <th style="width: 28%;">Item</th>
-                  <th class="num" style="width: 17%;">Qty</th>
-                  <th class="num" style="width: 22%;">Unit Price</th>
-                  <th class="num" style="width: 25%;">Total</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>
-
-          <table class="summary-cells">
-            <tbody>
-              <tr><td>Subtotal</td><td class="val-col">${escapeHtml(fmt(meta.subtotal ?? doc.grand_total))}</td></tr>
-              <tr><td>Discount (${escapeHtml(meta.discountPct ?? 0)}%)</td><td class="val-col">- ${escapeHtml(fmt(meta.discountAmt ?? 0))}</td></tr>
-              <tr><td>Tax / VAT (${escapeHtml(meta.taxPct ?? 0)}%)</td><td class="val-col">+ ${escapeHtml(fmt(meta.taxAmt ?? 0))}</td></tr>
-              <tr class="grand-row"><td>Grand Total</td><td class="val-col">${escapeHtml(fmt(doc.grand_total))}</td></tr>
-              <tr><td>Amount Paid</td><td class="val-col">${escapeHtml(fmt(paidVal))}</td></tr>
-              <tr class="due-row"><td>Balance Due</td><td class="val-col">${escapeHtml(fmt(dueVal))}</td></tr>
-            </tbody>
-          </table>
-        `;
-      }
-
-      document.getElementById('historyModalReceiptContainer').innerHTML = `
-        <div class="receipt-paper template-${tplKey}" style="--template-primary:${tpl.primary};--template-soft:${tpl.soft};--template-border:${tpl.border};">
-          <div class="receipt-top-ribbon"></div>
-          <div class="receipt-watermark" id="modalWatermark"></div>
-          <div class="receipt-content" style="${fontStyle}">
-            ${innerHtml}
-            <div class="sig-display-row">
-              <div>
-                ${meta.note && doc.doc_type !== 'PROPERTY / LAND' ? `<div>${escapeHtml(meta.note)}</div>` : ''}
-                <div class="sig-brand-tag notranslate">QuickReceipt</div>
-              </div>
-              <div class="sig-pair">
-                ${meta.buyerSig ? `<div class="sig-buyer-wrap"><img src="${meta.buyerSig}" class="sig-img" style="display:inline-block;" alt="Client Signature" /><div>Client Signed</div></div>` : ''}
-                <div class="sig-issuer-wrap">
-                  ${doc.signature_data ? `<img src="${doc.signature_data}" class="sig-img" style="display:inline-block;" alt="Signature" />` : ''}
-                  <div>${sellerName ? `Signed: ${escapeHtml(sellerName)}` : ''}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      renderWatermarkInto(document.getElementById('modalWatermark'), bizName || 'QuickReceipt');
-      document.getElementById('historyViewModal').style.display = 'flex';
-    }
-
-    function closeHistoryModal() {
-      document.getElementById('historyViewModal').style.display = 'none';
-      selectedHistoryDoc = null;
-    }
-
-    async function loadHistory() {
-      const res = await fetch('/api/documents', {
-        headers: { Authorization: `Bearer ${authToken}` }
-      });
-      if (!res.ok) return;
-      historyCache = await res.json();
-      renderHistoryList();
-    }
-
-    function parseStoredNotes(raw) {
-      if (!raw) return { note: '', discountPct: 0, taxPct: 0, paymentMode: 'FULL', amountPaid: null, balanceDue: null };
-      try {
-        const obj = JSON.parse(raw);
-        if (obj && typeof obj === 'object' && ('amountPaid' in obj || 'balanceDue' in obj || 'note' in obj)) {
-          return obj;
-        }
-      } catch {}
-      return { note: raw, discountPct: 0, taxPct: 0, paymentMode: 'FULL', amountPaid: null, balanceDue: null };
-    }
-
-    function renderHistoryList() {
-      const list = document.getElementById('historyList');
-      const query = (document.getElementById('historySearch').value || '').trim().toLowerCase();
-
-      const filtered = historyCache.filter(doc => {
-        if (!query) return true;
-        return (
-          (doc.doc_number || '').toLowerCase().includes(query) ||
-          (doc.cust_name || '').toLowerCase().includes(query) ||
-          (doc.cust_contact || '').toLowerCase().includes(query) ||
-          (doc.doc_date || '').toLowerCase().includes(query) ||
-          (doc.doc_type || '').toLowerCase().includes(query)
-        );
-      });
-
-      if (!filtered.length) {
-        list.innerHTML = '<p class="modal-sub">No records found.</p>';
-        return;
-      }
-
-      list.innerHTML = '';
-      filtered.forEach(doc => {
-        const meta = parseStoredNotes(doc.notes);
-        const dueText = meta.balanceDue !== null && meta.balanceDue > 0
-          ? `<div class="template-hint" style="color:#b45309;font-weight:700;">Due: ${escapeHtml(formatMoney(meta.balanceDue, doc.currency))}</div>`
-          : '';
-        const card = document.createElement('div');
-        card.className = 'history-card';
-        card.innerHTML = `
-          <div><strong>${escapeHtml(doc.doc_number)}</strong> • <span class="studio-title">${escapeHtml(doc.doc_type)}</span></div>
-          <div class="party-sub">Date: ${escapeHtml(doc.doc_date)}</div>
-          <div>Customer: ${escapeHtml(doc.cust_name || '-')}</div>
-          ${meta.letterheadTitle ? `<div class="template-hint">Ref: ${escapeHtml(meta.letterheadTitle)}</div>` : ''}
-          <div class="plan-card .p-price" style="margin-top:5px;">Total: ${escapeHtml(formatMoney(doc.grand_total, doc.currency))}</div>
-          ${dueText}
-        `;
-        card.onclick = () => openHistoryReadOnlyModal(doc);
-        list.appendChild(card);
-      });
-    }
-
-    async function checkExistingSession() {
-      if (!authToken) return;
-      const res = await fetch('/api/me', {
-        headers: { Authorization: `Bearer ${authToken}` }
-      });
+    async function deleteDoc(id) {
+      const res = await fetch(`/api/documents/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${authToken}` } });
       if (res.ok) {
-        const data = await res.json();
-        onAuthenticated({
-          token: authToken,
-          user: data.user,
-          docs_used: data.docs_used,
-          free_limit: data.free_limit
-        });
-      } else {
-        logout();
+        await refreshQuotaFromServer();
+        loadHistory();
       }
     }
 
-    initSwatches();
-    renderTemplateGallery();
-    selectDocumentTemplate(activeDocumentTemplate);
-    checkExistingSession();
+    function shareText(channel) {
+      const txt = encodeURIComponent(`${prevBizName.textContent} - ${prevDocBadge.textContent} #${docNumber.value} | Client: ${custName.value || '-'} | Total: ${fmtMoney(lastGrandTotal)}`);
+      const url = channel === 'whatsapp'
+        ? `https://wa.me/?text=${txt}`
+        : `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}&quote=${txt}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function switchView(v) {
+      navCreate.classList.toggle('active', v === 'create');
+      navHistory.classList.toggle('active', v === 'history');
+      createView.style.display = v === 'create' ? 'grid' : 'none';
+      historyView.style.display = v === 'history' ? 'block' : 'none';
+    }
+
+    async function loadBillingConfig() {
+      const res = await fetch('/api/billing/config');
+      if (!res.ok) return;
+      billingConfig = await res.json();
+      const m = billingConfig.plans.monthly, y = billingConfig.plans.yearly;
+      monthlyPriceLbl.textContent = `${m.currency} ${Number(m.amount).toLocaleString()}`;
+      yearlyPriceLbl.textContent = `${y.currency} ${Number(y.amount).toLocaleString()}`;
+    }
+
+    function openPaymentModal() { paymentModal.style.display = 'flex'; loadBillingConfig(); }
+    function closePaymentModal() { paymentModal.style.display = 'none'; }
+    function selectPlan(p) {
+      selectedPlan = p;
+      planMonthly.classList.toggle('selected', p === 'monthly');
+      planYearly.classList.toggle('selected', p === 'yearly');
+    }
+
+    function startFlutterwave() {
+      if (!billingConfig.public_key) return showToast('paymentToast', 'FLW_PUBLIC_KEY not configured.', true);
+      const plan = billingConfig.plans[selectedPlan];
+      FlutterwaveCheckout({
+        public_key: billingConfig.public_key,
+        tx_ref: `QR-${currentUser.id}-${selectedPlan.toUpperCase()}-${Date.now()}`,
+        amount: Number(plan.amount),
+        currency: plan.currency || 'NGN',
+        customer: { email: currentUser.email, name: currentUser.full_name },
+        meta: { user_id: currentUser.id, plan_type: selectedPlan },
+        callback: async (resData) => {
+          const r = await fetch('/api/billing/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
+            body: JSON.stringify({ transaction_id: resData.transaction_id, plan_type: selectedPlan })
+          });
+          const out = await r.json();
+          if (r.ok) { currentUser = out.user; updateQuotaUI(); closePaymentModal(); }
+          else showToast('paymentToast', out.error || 'Verification failed', true);
+        }
+      });
+    }
+
+    autoDetectCurrency();
+    initTemplates100();
+    if (authToken) {
+      fetch('/api/me', { headers: { Authorization: `Bearer ${authToken}` } })
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(onAuth)
+        .catch(logout);
+    }
   </script>
 </body>
 </html>
