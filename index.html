@@ -4,26 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
-  <title>QuickReceipt</title>
+  <title>QuickReceipt Global | Professional Receipts, Invoices & Business Documents</title>
+  <meta name="description" content="Create professional receipts, invoices, quotations and business documents in minutes with QuickReceipt Global." />
+  <meta name="theme-color" content="#064e3b" />
   <style>
     :root {
-      --primary: #059669;
-      --primary-dark: #065f46;
-      --accent: #10b981;
+      --primary: #0f766e;
+      --primary-dark: #134e4a;
+      --accent: #14b8a6;
       --gold: #d97706;
-      --bg: #f1f5f9;
+      --bg: #f4f7fb;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --cell-border: #94a3b8;
+      --text: #172033;
+      --muted: #667085;
+      --border: #e4e9f0;
+      --cell-border: #d9e1ea;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     html, body {
@@ -33,6 +35,7 @@
       color: var(--text);
       font-size: 14px;
       line-height: 1.4;
+      letter-spacing: .005em;
       top: 0 !important;
       position: static !important;
     }
@@ -49,9 +52,9 @@
     }
 
     header {
-      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      background: linear-gradient(120deg, #102a43 0%, #0f766e 58%, #14b8a6 100%);
       color: #fff;
-      padding: 10px 14px;
+      padding: 13px clamp(14px, 3vw, 30px);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -59,7 +62,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 3px 12px rgba(6, 78, 59, 0.22);
+      box-shadow: 0 8px 28px rgba(15, 42, 67, 0.16);
     }
 
     .brand {
@@ -74,9 +77,9 @@
       color: var(--primary-dark);
       font-weight: 900;
       font-size: 14px;
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -85,10 +88,10 @@
     }
 
     .brand h1 {
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 800;
       white-space: nowrap;
-      letter-spacing: 0.2px;
+      letter-spacing: -0.35px;
     }
 
     .header-controls {
@@ -129,12 +132,7 @@
       display: block !important;
     }
 
-    #google_translate_element .goog-te-gadget {
-      width: 100%;
-      height: 100%;
-      display: block !important;
-    }
-
+    #google_translate_element .goog-te-gadget,
     #google_translate_element select,
     .goog-te-combo {
       width: 100% !important;
@@ -187,17 +185,17 @@
     }
 
     .auth-wrapper {
-      max-width: 480px;
-      margin: 16px auto;
+      max-width: 500px;
+      margin: 20px auto;
       padding: 0 12px;
     }
 
     .panel {
       background: var(--card);
-      border-radius: 14px;
-      padding: 14px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      border-radius: 18px;
+      padding: clamp(14px, 2vw, 22px);
+      border: 1px solid #e7edf3;
+      box-shadow: 0 10px 34px rgba(16, 42, 67, 0.055);
       min-width: 0;
     }
 
@@ -212,7 +210,7 @@
     }
 
     .auth-tab {
-      padding: 7px;
+      padding: 8px;
       border: none;
       border-radius: 8px;
       font-weight: 700;
@@ -248,9 +246,9 @@
     }
 
     .app-container {
-      max-width: 1220px;
-      margin: 12px auto 28px auto;
-      padding: 0 12px;
+      max-width: 1480px;
+      margin: 22px auto 48px;
+      padding: 0 clamp(12px, 2.4vw, 28px);
       display: none;
     }
 
@@ -259,16 +257,23 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
+      position: sticky;
+      top: 62px;
+      z-index: 30;
+      background: rgba(244, 247, 251, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 8px 0 12px;
+      border-bottom: 1px solid #e7edf3;
     }
 
     .nav-tab {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid transparent;
       background: #fff;
       color: var(--text);
       font-weight: 700;
-      font-size: 12px;
+      font-size: 13px;
       cursor: pointer;
     }
 
@@ -276,25 +281,45 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+      box-shadow: 0 3px 12px rgba(15, 118, 110, 0.12);
     }
 
     .workspace-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      grid-template-columns: minmax(0, 1.04fr) minmax(340px, 0.96fr);
+      gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
+    .editor-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .editor-welcome {
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: linear-gradient(120deg, #102a43, #0f766e);
+      color: #fff;
+    }
+
+    .editor-welcome-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .editor-welcome-sub {
+      font-size: 11px;
+      opacity: 0.88;
+      margin-top: 3px;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      gap: 13px;
       margin-bottom: 10px;
     }
 
@@ -307,7 +332,7 @@
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 6px;
       min-width: 0;
     }
 
@@ -318,38 +343,47 @@
     label {
       font-size: 11px;
       font-weight: 700;
-      color: #334155;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      color: #475467;
     }
 
     input, select, textarea {
       width: 100%;
       min-width: 0;
-      padding: 7px 9px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 1px solid #d8e1eb;
+      border-radius: 10px;
       font-size: 13px;
       color: var(--text);
-      background: #f8fafc;
+      background: #fbfcfe;
       outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
     }
 
     input:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
+      border-color: #0f9b8e;
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12);
       background: #fff;
     }
 
-    .studio-box {
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px;
-      background: #f0fdf4;
+    .studio-box, .calc-box, .deed-form-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
       margin-top: 10px;
       margin-bottom: 10px;
     }
 
+    .studio-box {
+      background: linear-gradient(135deg, #f0fdfa, #f8fafc);
+    }
+
     .studio-title {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
+      letter-spacing: 0.02em;
       color: var(--primary-dark);
       margin-bottom: 7px;
     }
@@ -362,27 +396,30 @@
     }
 
     .color-swatch {
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       border: 2px solid #fff;
       box-shadow: 0 0 0 1px #94a3b8;
       cursor: pointer;
     }
 
+    .color-picker-input {
+      width: 38px;
+      min-height: 28px;
+      height: 28px;
+      padding: 1px;
+    }
+
     .deed-form-box {
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px;
       background: #fffbeb;
-      margin-top: 10px;
-      margin-bottom: 10px;
       display: none;
     }
 
     .deed-form-title {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
+      letter-spacing: 0.02em;
       color: #92400e;
       margin-bottom: 7px;
     }
@@ -424,11 +461,15 @@
       display: none;
     }
 
+    .hidden-input {
+      display: none;
+    }
+
     .cells-table-wrap {
       width: 100%;
       overflow-x: auto;
-      border: 1px solid var(--cell-border);
-      border-radius: 8px;
+      border: 1px solid #e1e7ef;
+      border-radius: 12px;
       margin-top: 4px;
       background: #fff;
     }
@@ -440,17 +481,17 @@
     }
 
     table.input-cells-grid th {
-      background: #e2e8f0;
+      background: #f1f5f9;
       color: #0f172a;
       font-weight: 700;
-      padding: 6px;
-      border: 1px solid var(--cell-border);
+      padding: 9px 7px;
+      border: 1px solid #e1e7ef;
       text-align: left;
     }
 
     table.input-cells-grid td {
-      padding: 4px;
-      border: 1px solid var(--cell-border);
+      padding: 6px;
+      border: 1px solid #e8edf3;
       vertical-align: middle;
     }
 
@@ -462,19 +503,20 @@
       background: #f8fafc;
     }
 
+    table.input-cells-grid td.action-cell {
+      text-align: center;
+    }
+
     table.input-cells-grid td input {
       padding: 5px 6px;
+      min-height: 34px;
       font-size: 12px;
-      border-radius: 5px;
+      border-radius: 6px;
       background: #fff;
     }
 
     .calc-box {
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px;
       background: #f8fafc;
-      margin-top: 10px;
     }
 
     .sig-grid {
@@ -491,9 +533,9 @@
     }
 
     .sig-box {
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 8px;
+      border: 1px solid #e3e9f0;
+      border-radius: 12px;
+      padding: 12px;
       background: #f8fafc;
     }
 
@@ -509,16 +551,23 @@
     }
 
     .btn {
-      padding: 8px 14px;
-      border-radius: 999px;
+      min-height: 38px;
+      padding: 9px 15px;
+      border-radius: 10px;
       border: none;
-      font-weight: 700;
+      font-weight: 750;
       cursor: pointer;
       font-size: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
+      transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover {
+      filter: brightness(0.97);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
     }
 
     .btn:active {
@@ -528,6 +577,10 @@
     .btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
+    }
+
+    .btn-full {
+      width: 100%;
     }
 
     .btn-add {
@@ -557,6 +610,7 @@
       background: #e2e8f0;
       color: #334155;
       padding: 4px 10px;
+      min-height: 30px;
       font-size: 11px;
       margin-top: 5px;
     }
@@ -574,7 +628,16 @@
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin-top: 12px;
+      position: sticky;
+      bottom: 8px;
+      z-index: 12;
+      padding: 10px;
+      margin: 4px -4px 0;
+      border: 1px solid #e5eaf0;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 28px rgba(16, 42, 67, 0.1);
     }
 
     .toast {
@@ -609,14 +672,24 @@
       font-size: 12px;
     }
 
+    .preview-panel {
+      position: sticky;
+      top: 126px;
+      max-height: calc(100vh - 145px);
+      overflow: auto;
+    }
+
     .receipt-paper {
+      --template-primary: #0f766e;
+      --template-soft: #ecfdf5;
+      --template-border: #99f6e4;
       position: relative;
       overflow: hidden;
       background: #fff;
-      border: 1.5px solid #a7f3d0;
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.08);
+      border: 1px solid var(--template-border);
+      border-radius: 16px;
+      padding: clamp(14px, 2vw, 24px);
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
     }
 
     .receipt-paper.letterhead-mode {
@@ -630,7 +703,7 @@
       left: 0;
       right: 0;
       height: 5px;
-      background: linear-gradient(90deg, #059669, #10b981, #f59e0b);
+      background: var(--template-primary);
     }
 
     .receipt-watermark {
@@ -656,14 +729,100 @@
       z-index: 1;
     }
 
+    .template-classic { border-radius: 4px; box-shadow: none; }
+    .template-classic .amount-hero { border-radius: 4px; }
+    .template-minimal { border: 0; box-shadow: none; }
+    .template-minimal .receipt-top-ribbon, .template-minimal .receipt-watermark { display: none; }
+    .template-minimal .amount-hero { background: transparent; border: 0; border-bottom: 1px solid #e5e7eb; border-radius: 0; }
+    .template-corporate { border-radius: 10px; }
+    .template-elegant { border-radius: 3px; }
+    .template-elegant .biz-brand h2 { font-family: Georgia, serif; letter-spacing: 0.02em; }
+    .template-bold .doc-pill { border-radius: 2px; letter-spacing: 0.08em; }
+    .template-bold .amount-hero { border-radius: 3px; }
+    .template-retail .amount-hero { text-align: left; border-left: 5px solid var(--template-primary); }
+    .template-service .receipt-top { border-bottom-style: dashed; }
+    .template-education .receipt-watermark { opacity: 0.045; }
+    .template-property { border: 2px solid var(--template-primary); border-radius: 2px; }
+    .template-property .receipt-top-ribbon { height: 8px; }
+    .template-thermal { max-width: 390px; margin: auto; padding: 12px; border: 1px dashed #9ca3af; border-radius: 0; box-shadow: none; }
+    .template-thermal .receipt-top { display: block; text-align: center; }
+    .template-thermal .doc-meta-right { text-align: center; margin-top: 8px; }
+    .template-thermal .parties-grid { grid-template-columns: 1fr; }
+    .template-thermal .party-cell:first-child { border-right: 0; border-bottom: 1px solid var(--cell-border); }
+    .template-premium { border: 2px solid #b7791f; }
+    .template-premium .receipt-top-ribbon { background: linear-gradient(90deg, #92400e, #d6a84f, #92400e); }
+
+    .template-picker-wrap {
+      background: #f8fafc;
+      border: 1px solid #e7edf3;
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    .template-hint {
+      color: #667085;
+      font-size: 11px;
+      margin-top: 1px;
+    }
+
+    .template-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .template-card {
+      appearance: none;
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #dbe3ea;
+      border-radius: 11px;
+      padding: 8px;
+      background: #fff;
+      color: #0f172a;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+
+    .template-card:hover { border-color: #94a3b8; transform: translateY(-1px); }
+    .template-card:focus-visible { outline: 3px solid rgba(16, 185, 129, 0.28); outline-offset: 2px; }
+    .template-card[aria-pressed="true"] {
+      border-color: #059669;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.13);
+      background: #f0fdf9;
+    }
+
+    .template-thumb {
+      height: 54px;
+      border: 1px solid var(--thumb-border);
+      border-radius: 6px;
+      background: var(--thumb-bg);
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+      margin-bottom: 7px;
+    }
+
+    .template-thumb-head { height: 8px; width: 58%; border-radius: 2px; background: var(--thumb-primary); }
+    .template-thumb-line { height: 3px; width: 100%; border-radius: 2px; background: #cbd5e1; opacity: 0.8; }
+    .template-thumb-line.short { width: 62%; }
+    .template-thumb-total { height: 7px; width: 42%; margin-left: auto; border-radius: 2px; background: var(--thumb-primary); }
+    .template-card-name { display: block; font-size: 10px; line-height: 1.25; font-weight: 750; }
+    .template-card-tag { display: block; margin-top: 3px; color: #64748b; font-size: 9px; line-height: 1.2; }
+
     .letterhead-banner {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-left: 4px solid var(--primary);
+      border-left: 4px solid var(--template-primary);
       padding: 7px 10px;
       border-radius: 6px;
       margin-bottom: 10px;
       font-size: 11px;
+      display: none;
     }
 
     .deed-center-header {
@@ -756,7 +915,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      border-bottom: 1.5px solid #d1fae5;
+      border-bottom: 1.5px solid var(--template-border);
       padding-bottom: 10px;
       margin-bottom: 10px;
       gap: 8px;
@@ -799,7 +958,7 @@
 
     .doc-pill {
       display: inline-block;
-      background: var(--primary);
+      background: var(--template-primary);
       color: #fff;
       font-weight: 800;
       font-size: 11px;
@@ -817,15 +976,15 @@
       text-align: center;
       padding: 10px;
       margin-bottom: 10px;
-      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
-      border: 1px solid #86efac;
+      background: var(--template-soft);
+      border: 1px solid var(--template-border);
       border-radius: 10px;
     }
 
     .amount-hero .big-amt {
       font-size: 20px;
       font-weight: 900;
-      color: var(--primary-dark);
+      color: var(--template-primary);
       word-break: break-word;
     }
 
@@ -861,6 +1020,10 @@
       border-right: 1px solid var(--cell-border);
     }
 
+    .party-cell.right {
+      text-align: right;
+    }
+
     .party-cell .lbl {
       color: var(--muted);
       font-weight: 700;
@@ -871,6 +1034,10 @@
       font-weight: 800;
       font-size: 12px;
       word-break: break-word;
+    }
+
+    .party-sub {
+      color: var(--muted);
     }
 
     .receipt-table-wrap {
@@ -887,11 +1054,11 @@
     }
 
     table.receipt-table th {
-      background: #ecfdf5;
-      color: #065f46;
+      background: var(--template-soft);
+      color: var(--template-primary);
       text-align: left;
       padding: 5px 5px;
-      border: 1px solid var(--cell-border);
+      border: 1px solid var(--template-border);
       font-weight: 800;
       word-break: break-word;
     }
@@ -952,6 +1119,25 @@
       color: var(--muted);
     }
 
+    .sig-brand-tag {
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    .sig-pair {
+      display: flex;
+      gap: 14px;
+      align-items: flex-end;
+    }
+
+    .sig-buyer-wrap {
+      text-align: center;
+    }
+
+    .sig-issuer-wrap {
+      text-align: right;
+    }
+
     .sig-img {
       max-height: 40px;
       max-width: 115px;
@@ -961,6 +1147,12 @@
 
     .secondary-section {
       display: none;
+      margin-top: 18px;
+    }
+
+    .section-heading {
+      margin-bottom: 8px;
+      font-size: 14px;
     }
 
     .search-row {
@@ -973,11 +1165,18 @@
       gap: 10px;
     }
 
+    .customers-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
     .history-card {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      border-radius: 10px;
-      padding: 11px;
+      border: 1px solid #e7edf3;
+      background: #fff;
+      border-radius: 13px;
+      padding: 14px;
       font-size: 12px;
       cursor: pointer;
     }
@@ -1004,6 +1203,22 @@
       width: 100%;
       border-radius: 14px;
       padding: 18px;
+    }
+
+    .modal-title {
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
     }
 
     .plan-options {
@@ -1054,11 +1269,37 @@
       overflow-y: auto;
     }
 
+    @media (max-width: 900px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .preview-panel { position: static; max-height: none; order: 2; }
+      .top-nav-tabs { top: 58px; }
+    }
+
+    @media (max-width: 560px) {
+      header { padding: 10px 12px; }
+      .quota-pill { display: none; }
+      .app-container { margin-top: 10px; }
+      .panel { border-radius: 14px; }
+      .actions-bar { bottom: 4px; gap: 6px; }
+      .actions-bar .btn { flex: 1 1 calc(50% - 6px); }
+      .cells-table-wrap { overflow-x: auto; }
+      table.input-cells-grid { min-width: 460px; }
+      .receipt-paper { padding: 12px; }
+      .template-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .template-card { padding: 7px; }
+      .template-thumb { height: 48px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .template-card { transition: none; }
+    }
+
     @media print {
       body { background: #fff; }
       header, .top-nav-tabs, .editor-panel, .secondary-section, .no-print { display: none !important; }
       .app-container, .workspace-grid { display: block; margin: 0; padding: 0; }
-      .preview-panel, .receipt-paper { border: none; box-shadow: none; padding: 0; }
+      .preview-panel { position: static; max-height: none; overflow: visible; }
+      .preview-panel .receipt-paper { border: none; box-shadow: none; padding: 0; }
     }
   </style>
 </head>
@@ -1075,9 +1316,9 @@
         <span id="headerGlobeIcon">🌐</span>
         <div id="google_translate_element"></div>
       </div>
-      <div class="quota-pill" id="quotaPill" style="display: none;">Free: 5/5</div>
-      <button class="btn-upgrade-top" id="upgradeTopBtn" style="display: none;" onclick="openPaymentModal()">Upgrade</button>
-      <button class="btn-logout" id="logoutBtn" style="display: none;" onclick="logout()">Logout</button>
+      <div class="quota-pill" id="quotaPill">Free: 5/5</div>
+      <button class="btn-upgrade-top" id="upgradeTopBtn" onclick="openPaymentModal()">Upgrade</button>
+      <button class="btn-logout" id="logoutBtn" onclick="logout()">Logout</button>
     </div>
   </header>
 
@@ -1091,19 +1332,19 @@
       <div id="registerForm">
         <div class="form-grid">
           <div class="form-group">
-            <label>Your Name</label>
+            <label for="regFullName">Your Name</label>
             <input type="text" id="regFullName" placeholder="Full name" />
           </div>
           <div class="form-group">
-            <label>Email</label>
+            <label for="regEmail">Email</label>
             <input type="email" id="regEmail" placeholder="you@example.com" />
           </div>
           <div class="form-group">
-            <label>Password</label>
-            <input type="password" id="regPassword" placeholder="Password" />
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Min. 6 characters" />
           </div>
           <div class="form-group">
-            <label>Currency</label>
+            <label for="regCurrency">Currency</label>
             <select id="regCurrency">
               <option value="₦">NGN (₦)</option>
               <option value="$">USD ($)</option>
@@ -1113,19 +1354,49 @@
               <option value="KSh">KES (KSh)</option>
               <option value="R">ZAR (R)</option>
               <option value="SAR">SAR</option>
-              <option value="AED">AED</option>
+              <option value="AED">AED — UAE Dirham</option>
+              <option value="C$">CAD — Canadian Dollar (C$)</option>
+              <option value="A$">AUD — Australian Dollar (A$)</option>
+              <option value="NZ$">NZD — New Zealand Dollar (NZ$)</option>
+              <option value="S$">SGD — Singapore Dollar (S$)</option>
+              <option value="HK$">HKD — Hong Kong Dollar (HK$)</option>
+              <option value="CHF">CHF — Swiss Franc</option>
+              <option value="¥">JPY / CNY — Yen / Yuan (¥)</option>
+              <option value="₹">INR — Indian Rupee (₹)</option>
+              <option value="₨">PKR — Pakistani Rupee (₨)</option>
+              <option value="৳">BDT — Bangladeshi Taka (৳)</option>
+              <option value="R$">BRL — Brazilian Real (R$)</option>
+              <option value="MX$">MXN — Mexican Peso (MX$)</option>
+              <option value="₺">TRY — Turkish Lira (₺)</option>
+              <option value="₽">RUB — Russian Ruble (₽)</option>
+              <option value="kr">SEK / NOK / DKK — Krona / Krone</option>
+              <option value="zł">PLN — Polish Złoty (zł)</option>
+              <option value="Kč">CZK — Czech Koruna (Kč)</option>
+              <option value="Ft">HUF — Hungarian Forint (Ft)</option>
+              <option value="₫">VND — Vietnamese Dong (₫)</option>
+              <option value="₱">PHP — Philippine Peso (₱)</option>
+              <option value="฿">THB — Thai Baht (฿)</option>
+              <option value="Rp">IDR — Indonesian Rupiah (Rp)</option>
+              <option value="RM">MYR — Malaysian Ringgit (RM)</option>
+              <option value="₪">ILS — Israeli New Shekel (₪)</option>
+              <option value="CFA">XOF — West African CFA Franc (CFA)</option>
+              <option value="FCFA">XAF — Central African CFA Franc</option>
+              <option value="USh">UGX — Ugandan Shilling (USh)</option>
+              <option value="TSh">TZS — Tanzanian Shilling (TSh)</option>
+              <option value="Br">ETB — Ethiopian Birr (Br)</option>
+              <option value="E£">EGP — Egyptian Pound (E£)</option>
             </select>
           </div>
           <div class="form-group full">
-            <label>Business / Authority / School Name</label>
+            <label for="regBizName">Business / Authority / School Name</label>
             <input type="text" id="regBizName" placeholder="e.g. Jama'are Local Government / Shop / Farm" />
           </div>
           <div class="form-group">
-            <label>Phone / Email / Ref</label>
+            <label for="regBizContact">Phone / Email / Ref</label>
             <input type="text" id="regBizContact" placeholder="Phone, email, or file ref" />
           </div>
           <div class="form-group">
-            <label>Address / District Office</label>
+            <label for="regBizAddress">Address / District Office</label>
             <input type="text" id="regBizAddress" placeholder="e.g. District Head Office, LGA, State" />
           </div>
           <div class="form-group full">
@@ -1136,54 +1407,54 @@
                 <button type="button" class="logo-chip-btn" onclick="document.getElementById('logoCameraInput').click()">📷 Camera</button>
                 <button type="button" class="logo-chip-btn" onclick="toggleLogoUrlInput()">🔗 Link</button>
               </div>
-              <input type="file" id="logoFileInput" accept="image/*" style="display: none;" onchange="handleLogoFile(this)" />
-              <input type="file" id="logoCameraInput" accept="image/*" capture="environment" style="display: none;" onchange="handleLogoFile(this)" />
-              <input type="url" id="logoUrlInput" placeholder="https://..." style="display: none;" oninput="applyLogoUrl(this.value)" />
+              <input type="file" id="logoFileInput" accept="image/*" class="hidden-input" onchange="handleLogoFile(this)" />
+              <input type="file" id="logoCameraInput" accept="image/*" capture="environment" class="hidden-input" onchange="handleLogoFile(this)" />
+              <input type="url" id="logoUrlInput" placeholder="https://..." class="hidden-input" oninput="applyLogoUrl(this.value)" />
               <img id="regLogoPreview" class="logo-preview-thumb" alt="Logo" />
             </div>
           </div>
         </div>
-        <button class="btn btn-primary" id="registerBtn" style="width: 100%;" onclick="registerUser()">Create Account</button>
+        <button class="btn btn-primary btn-full" id="registerBtn" onclick="registerUser()">Create Account</button>
       </div>
 
-      <div id="loginForm" style="display: none;">
+      <div id="loginForm" class="hidden-input">
         <div class="form-grid">
           <div class="form-group full">
-            <label>Email</label>
+            <label for="loginEmail">Email</label>
             <input type="email" id="loginEmail" placeholder="you@example.com" />
           </div>
           <div class="form-group full">
-            <label>Password</label>
+            <label for="loginPassword">Password</label>
             <input type="password" id="loginPassword" placeholder="Password" />
           </div>
         </div>
-        <button class="btn btn-primary" id="loginBtn" style="width: 100%;" onclick="loginUser()">Login</button>
-        <div style="margin-top: 8px; text-align: right;">
+        <button class="btn btn-primary btn-full" id="loginBtn" onclick="loginUser()">Login</button>
+        <div class="party-cell right" style="background:none;border:none;padding:8px 0 0;">
           <button type="button" class="link-btn" onclick="toggleResetPanel()">Forgot Password? Reset Here</button>
         </div>
 
         <div class="reset-box" id="resetPasswordBox">
-          <div style="font-weight: 800; font-size: 12px; margin-bottom: 6px;">Reset Forgotten Password</div>
-          <div class="form-grid" style="margin-bottom: 6px;">
+          <div class="studio-title">Reset Forgotten Password</div>
+          <div class="form-grid">
             <div class="form-group full">
-              <label>Account Email</label>
+              <label for="resetEmail">Account Email</label>
               <input type="email" id="resetEmail" placeholder="you@example.com" />
             </div>
           </div>
-          <button type="button" class="btn btn-secondary" style="width: 100%; margin-bottom: 8px;" onclick="requestResetCode()">Get Reset Code</button>
-          <div id="resetCodeDisplay" style="font-size: 12px; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px;"></div>
+          <button type="button" class="btn btn-secondary btn-full" onclick="requestResetCode()">Get Reset Code</button>
+          <div id="resetCodeDisplay" class="studio-title" style="margin-top:8px;"></div>
 
-          <div class="form-grid" style="margin-bottom: 6px;">
+          <div class="form-grid">
             <div class="form-group">
-              <label>Reset Code</label>
+              <label for="resetCodeInput">Reset Code</label>
               <input type="text" id="resetCodeInput" placeholder="6-digit code" />
             </div>
             <div class="form-group">
-              <label>New Password</label>
-              <input type="password" id="resetNewPassword" placeholder="New password" />
+              <label for="resetNewPassword">New Password</label>
+              <input type="password" id="resetNewPassword" placeholder="Min. 6 characters" />
             </div>
           </div>
-          <button type="button" class="btn btn-primary" style="width: 100%;" onclick="submitNewPassword()">Set New Password</button>
+          <button type="button" class="btn btn-primary btn-full" onclick="submitNewPassword()">Set New Password</button>
         </div>
       </div>
 
@@ -1200,91 +1471,132 @@
 
     <div class="workspace-grid" id="createView">
       <section class="panel editor-panel">
+        <div class="editor-welcome">
+          <div class="editor-welcome-title">Create a document in minutes</div>
+          <div class="editor-welcome-sub">Choose a document type, select a design, add your details, then save or share.</div>
+        </div>
+
         <div class="paywall-banner" id="paywallBanner">
           <strong>Free limit reached.</strong> Upgrade to Monthly or Yearly to continue creating documents.
-          <div style="margin-top: 6px;">
+          <div>
             <button class="btn btn-pay" onclick="openPaymentModal()">Upgrade Plan</button>
           </div>
         </div>
 
         <div class="form-grid">
           <div class="form-group">
-            <label>Document Type</label>
+            <label for="docType">Document Type</label>
             <select id="docType" onchange="handleDocTypeChange()">
               <option value="RECEIPT">Receipt</option>
               <option value="INVOICE">Invoice</option>
               <option value="PROPERTY / LAND">Property / Land / Farm Deed</option>
               <option value="LETTERHEAD">Official Letterhead</option>
               <option value="SCHOOL SLIP">School / Admission Slip</option>
+              <option value="PAYMENT RECEIPT">Payment Receipt</option>
+              <option value="SALES RECEIPT">Sales Receipt</option>
+              <option value="PURCHASE RECEIPT">Purchase Receipt</option>
+              <option value="RENT RECEIPT">Rent / Tenancy Receipt</option>
+              <option value="DONATION RECEIPT">Donation Receipt</option>
+              <option value="REFUND RECEIPT">Refund Receipt</option>
+              <option value="SERVICE RECEIPT">Service Receipt</option>
+              <option value="QUOTATION">Quotation / Estimate</option>
+              <option value="PROFORMA INVOICE">Pro Forma Invoice</option>
+              <option value="CREDIT NOTE">Credit Note</option>
+              <option value="DEBIT NOTE">Debit Note</option>
+              <option value="PURCHASE ORDER">Purchase Order</option>
+              <option value="DELIVERY NOTE">Delivery Note</option>
+              <option value="EXPENSE CLAIM">Expense Claim</option>
+              <option value="PAYMENT VOUCHER">Payment Voucher</option>
             </select>
           </div>
+
+          <div class="form-group full template-picker-wrap">
+            <label for="templateSelect">Choose a professional template</label>
+            <select id="templateSelect" onchange="selectDocumentTemplate(this.value)">
+              <option value="modern">Modern Professional</option>
+              <option value="classic">Classic Business</option>
+              <option value="minimal">Minimal Clean</option>
+              <option value="corporate">Corporate Blue</option>
+              <option value="elegant">Elegant Editorial</option>
+              <option value="bold">Bold Contrast</option>
+              <option value="retail">Retail / POS</option>
+              <option value="service">Professional Services</option>
+              <option value="education">Education</option>
+              <option value="property">Property & Real Estate</option>
+              <option value="thermal">Compact Thermal</option>
+              <option value="premium">Premium Gold</option>
+            </select>
+            <div class="template-hint">Switch designs any time. Your information stays unchanged.</div>
+            <div class="template-gallery" id="templateGallery" aria-label="Choose a document design"></div>
+          </div>
+
           <div class="form-group">
-            <label>Number / Ref</label>
+            <label for="docNumber">Number / Ref</label>
             <input type="text" id="docNumber" oninput="updatePreview()" />
           </div>
           <div class="form-group">
-            <label>Date</label>
+            <label for="docDate">Date</label>
             <input type="date" id="docDate" oninput="updatePreview()" />
           </div>
           <div class="form-group">
-            <label>Saved Customer (Quick Fill)</label>
+            <label for="savedCustomerSelect">Saved Customer (Quick Fill)</label>
             <select id="savedCustomerSelect" onchange="applySavedCustomer()">
               <option value="">-- Select saved customer --</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Buyer / Customer / Student (Mai Saye)</label>
+            <label for="custName">Customer / Buyer / Student</label>
             <input type="text" id="custName" placeholder="Name" oninput="updatePreview()" />
           </div>
           <div class="form-group">
-            <label>Phone / Email / ID</label>
+            <label for="custContact">Phone / Email / ID</label>
             <input type="text" id="custContact" placeholder="Phone, email, or plot/student ID" oninput="updatePreview()" />
           </div>
           <div class="form-group full" id="letterheadSubjectGroup">
-            <label>Document Title / Heading (Takardar Sayar Da Gida, Gona, Fili...)</label>
+            <label for="letterheadTitle">Document Title / Heading</label>
             <input type="text" id="letterheadTitle" placeholder="e.g. TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI" oninput="updatePreview()" />
           </div>
         </div>
 
         <div class="deed-form-box" id="deedFieldsBox">
-          <div class="deed-form-title">Property / Land / Farm Deed Details (Gida, Fili, Gona)</div>
-          <div class="form-grid" style="margin-bottom: 0;">
+          <div class="deed-form-title">Property / Land / Farm Deed Details</div>
+          <div class="form-grid">
             <div class="form-group">
-              <label>Seller (Na Sayarwa)</label>
+              <label for="deedSeller">Seller</label>
               <input type="text" id="deedSeller" placeholder="Seller full name" oninput="updatePreview()" />
             </div>
             <div class="form-group">
-              <label>Property / Plot / Farm Desc (Da Ke)</label>
+              <label for="deedPropertyDesc">Property / Plot / Farm Desc (Da Ke)</label>
               <input type="text" id="deedPropertyDesc" placeholder="Plot / house / farm details" oninput="updatePreview()" />
             </div>
             <div class="form-group full">
-              <label>Location / Ward / Layout (Wuri / Unguwa)</label>
+              <label for="deedLocation">Location / Ward / Layout</label>
               <input type="text" id="deedLocation" placeholder="Ward, layout, or village" oninput="updatePreview()" />
             </div>
             <div class="form-group">
-              <label>Buyer Witnesses (Shaidun Mai Saye)</label>
+              <label for="deedBuyerWitnesses">Buyer Witnesses (Shaidun Mai Saye)</label>
               <input type="text" id="deedBuyerWitnesses" placeholder="1. Name, 2. Name, 3. Name" oninput="updatePreview()" />
             </div>
             <div class="form-group">
-              <label>Seller Witnesses (Shaidun Mai Sayarwa)</label>
+              <label for="deedSellerWitnesses">Seller Witnesses (Shaidun Mai Sayarwa)</label>
               <input type="text" id="deedSellerWitnesses" placeholder="1. Name, 2. Name, 3. Name" oninput="updatePreview()" />
             </div>
             <div class="form-group">
-              <label>Chairman / Secretary Note</label>
+              <label for="deedOfficials">Chairman / Secretary Note</label>
               <input type="text" id="deedOfficials" placeholder="Chairman / Secretary sign ref" oninput="updatePreview()" />
             </div>
             <div class="form-group">
-              <label>Mai Unguwa / Jauro / Dagaci / Hakimi</label>
+              <label for="deedTraditionalHead">Mai Unguwa / Jauro / Dagaci / Hakimi</label>
               <input type="text" id="deedTraditionalHead" placeholder="Ward/District head name" oninput="updatePreview()" />
             </div>
           </div>
         </div>
 
         <div class="studio-box">
-          <div class="studio-title">Font, Size & Color (Kamar Word)</div>
-          <div class="form-grid" style="margin-bottom: 6px;">
+          <div class="studio-title">Typography & Colour</div>
+          <div class="form-grid">
             <div class="form-group">
-              <label>Font Name</label>
+              <label for="fontFamilySelect">Font Name</label>
               <select id="fontFamilySelect" onchange="applyStyleChanges()">
                 <option value="Arial, Helvetica, sans-serif">Arial</option>
                 <option value="'Times New Roman', Times, serif">Times New Roman</option>
@@ -1299,7 +1611,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Font Size</label>
+              <label for="fontSizeSelect">Font Size</label>
               <select id="fontSizeSelect" onchange="applyStyleChanges()">
                 <option value="10px">8 / Small</option>
                 <option value="11px">9</option>
@@ -1314,14 +1626,14 @@
             </div>
           </div>
           <div class="color-row">
-            <label style="margin-right: 4px;">Color:</label>
-            <span class="color-swatch" style="background:#0f172a;" title="Black / Automatic" onclick="setTextColor('#0f172a')"></span>
-            <span class="color-swatch" style="background:#065f46;" title="Green" onclick="setTextColor('#065f46')"></span>
-            <span class="color-swatch" style="background:#1e3a8a;" title="Blue" onclick="setTextColor('#1e3a8a')"></span>
-            <span class="color-swatch" style="background:#b91c1c;" title="Red" onclick="setTextColor('#b91c1c')"></span>
-            <span class="color-swatch" style="background:#92400e;" title="Brown" onclick="setTextColor('#92400e')"></span>
-            <span class="color-swatch" style="background:#581c87;" title="Purple" onclick="setTextColor('#581c87')"></span>
-            <input type="color" id="textColorPicker" value="#0f172a" style="width: 36px; height: 24px; padding: 1px;" onchange="applyStyleChanges()" />
+            <label for="textColorPicker">Color:</label>
+            <button type="button" class="color-swatch" data-color="#0f172a" title="Black / Automatic" onclick="setTextColor('#0f172a')"></button>
+            <button type="button" class="color-swatch" data-color="#065f46" title="Green" onclick="setTextColor('#065f46')"></button>
+            <button type="button" class="color-swatch" data-color="#1e3a8a" title="Blue" onclick="setTextColor('#1e3a8a')"></button>
+            <button type="button" class="color-swatch" data-color="#b91c1c" title="Red" onclick="setTextColor('#b91c1c')"></button>
+            <button type="button" class="color-swatch" data-color="#92400e" title="Brown" onclick="setTextColor('#92400e')"></button>
+            <button type="button" class="color-swatch" data-color="#581c87" title="Purple" onclick="setTextColor('#581c87')"></button>
+            <input type="color" id="textColorPicker" value="#0f172a" class="color-picker-input" onchange="applyStyleChanges()" />
           </div>
         </div>
 
@@ -1340,20 +1652,22 @@
             <tbody id="itemsCellsBody"></tbody>
           </table>
         </div>
-        <button type="button" class="btn btn-add" id="addRowBtn" onclick="addItemAndFocus()">+ Row</button>
+        <div>
+          <button type="button" class="btn btn-add" id="addRowBtn" onclick="addItemAndFocus()">+ Row</button>
+        </div>
 
         <div class="calc-box">
-          <div class="form-grid" style="margin-bottom: 0;">
+          <div class="form-grid">
             <div class="form-group">
-              <label>Discount (%)</label>
+              <label for="discountPct">Discount (%)</label>
               <input type="text" inputmode="decimal" id="discountPct" placeholder="0" oninput="handlePercentInput(this, 'discountPct')" />
             </div>
             <div class="form-group">
-              <label>Tax / VAT (%)</label>
+              <label for="taxPct">Tax / VAT (%)</label>
               <input type="text" inputmode="decimal" id="taxPct" placeholder="0" oninput="handlePercentInput(this, 'taxPct')" />
             </div>
             <div class="form-group">
-              <label>Payment Option</label>
+              <label for="paymentMode">Payment Option</label>
               <select id="paymentMode" onchange="handlePaymentModeChange()">
                 <option value="FULL">Full Payment</option>
                 <option value="HALF">Half Payment (50%)</option>
@@ -1362,25 +1676,25 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Amount Paid</label>
+              <label for="amountPaidInput">Amount Paid</label>
               <input type="text" inputmode="decimal" id="amountPaidInput" placeholder="0.00" oninput="handleAmountPaidInput(this)" />
             </div>
           </div>
         </div>
 
-        <div class="form-group full" style="margin-top: 10px;">
-          <label>Terms / Agreement / Footer Note</label>
+        <div class="form-group full">
+          <label for="notes">Terms / Agreement / Footer Note</label>
           <input type="text" id="notes" placeholder="e.g. District Head Office / Terms / Remarks" oninput="updatePreview()" />
         </div>
 
         <div class="sig-grid">
           <div class="sig-box">
-            <label>Issuer / Seller Signature</label>
+            <label for="sigCanvas">Issuer / Seller Signature</label>
             <canvas id="sigCanvas" class="sig-pad"></canvas>
             <button type="button" class="btn btn-clear" onclick="clearSignature()">Clear</button>
           </div>
           <div class="sig-box">
-            <label>Buyer / Customer Signature</label>
+            <label for="buyerSigCanvas">Buyer / Customer Signature</label>
             <canvas id="buyerSigCanvas" class="sig-pad"></canvas>
             <button type="button" class="btn btn-clear" onclick="clearBuyerSignature()">Clear</button>
           </div>
@@ -1404,7 +1718,7 @@
 
           <div class="receipt-content" id="receiptStyledArea">
             <div id="standardDocPreview">
-              <div class="letterhead-banner" id="prevLetterheadBanner" style="display: none;">
+              <div class="letterhead-banner" id="prevLetterheadBanner">
                 <strong>Subject / Ref:</strong> <span id="prevLetterheadTitle"></span>
               </div>
 
@@ -1433,12 +1747,12 @@
                 <div class="party-cell">
                   <div class="lbl">Customer / Second Party</div>
                   <div class="val" id="prevCustName">-</div>
-                  <div id="prevCustContact" style="color: var(--muted);"></div>
+                  <div id="prevCustContact" class="party-sub"></div>
                 </div>
-                <div class="party-cell" style="text-align: right;">
+                <div class="party-cell right">
                   <div class="lbl">Issued By</div>
                   <div class="val" id="prevSellerName">-</div>
-                  <div id="prevBizNameSmall" style="color: var(--muted);"></div>
+                  <div id="prevBizNameSmall" class="party-sub"></div>
                 </div>
               </div>
 
@@ -1487,11 +1801,11 @@
               </table>
             </div>
 
-            <div id="deedDocPreview" style="display: none;">
+            <div id="deedDocPreview" class="hidden-input">
               <div class="deed-center-header">
                 <img id="deedCrestImg" class="deed-crest-img" alt="Crest" crossorigin="anonymous" />
                 <div class="deed-authority-title" id="deedBizTitle"></div>
-                <div style="font-size: 11px; color: var(--muted);" id="deedBizSub"></div>
+                <div class="party-sub" id="deedBizSub"></div>
                 <div class="deed-sub-meta">
                   <span><strong>Receipt NO:</strong> <span id="deedDocNo"></span></span>
                   <span><strong>Date:</strong> <span id="deedDocDate"></span></span>
@@ -1502,29 +1816,29 @@
 
               <table class="deed-lines-table">
                 <tbody>
-                  <tr><td style="width:36%;"><strong>NI ALH/MAL (Mai Saye):</strong></td><td id="deedValBuyer"></td></tr>
-                  <tr><td><strong>NA SAYARWA:</strong></td><td id="deedValSeller"></td></tr>
-                  <tr><td><strong>DA KE:</strong></td><td id="deedValDesc"></td></tr>
-                  <tr><td><strong>WURI / UNGUWA:</strong></td><td id="deedValLocation"></td></tr>
-                  <tr><td><strong>A KAN KUDI:</strong></td><td id="deedValAmount" style="font-weight:900;"></td></tr>
+                  <tr><td style="width:36%;"><strong>BUYER:</strong></td><td id="deedValBuyer"></td></tr>
+                  <tr><td><strong>SELLER:</strong></td><td id="deedValSeller"></td></tr>
+                  <tr><td><strong>PROPERTY DETAILS:</strong></td><td id="deedValDesc"></td></tr>
+                  <tr><td><strong>LOCATION:</strong></td><td id="deedValLocation"></td></tr>
+                  <tr><td><strong>AGREED AMOUNT:</strong></td><td id="deedValAmount" style="font-weight:900;"></td></tr>
                 </tbody>
               </table>
 
               <div class="deed-witness-grid">
                 <div class="deed-witness-card">
-                  <div style="font-weight:800;margin-bottom:4px;">SHAIDUN MAI SAYE</div>
+                  <div class="studio-title">BUYER WITNESSES</div>
                   <div id="deedValBuyerWit">-</div>
                 </div>
                 <div class="deed-witness-card">
-                  <div style="font-weight:800;margin-bottom:4px;">SHAIDUN MAI SAYARWA</div>
+                  <div class="studio-title">SELLER WITNESSES</div>
                   <div id="deedValSellerWit">-</div>
                 </div>
               </div>
 
-              <div style="margin-top:8px;font-size:11px;">
-                <strong>MAI UNGUWA / JAURO / DAGACI / HAKIMI:</strong> <span id="deedValTradHead"></span>
+              <div class="letterhead-banner" style="display:block;background:none;border:none;padding:8px 0 0;margin:0;">
+                <strong>LOCAL AUTHORITY / COMMUNITY LEADER:</strong> <span id="deedValTradHead"></span>
               </div>
-              <div id="deedValOfficials" style="margin-top:3px;font-size:10.5px;color:var(--muted);"></div>
+              <div id="deedValOfficials" class="party-sub" style="margin-top:3px;"></div>
 
               <div class="deed-footer-note" id="deedFooterOffice"></div>
             </div>
@@ -1532,14 +1846,14 @@
             <div class="sig-display-row">
               <div>
                 <div id="prevNotes"></div>
-                <div style="margin-top: 3px; font-weight: 700;" class="notranslate">QuickReceipt</div>
+                <div class="sig-brand-tag notranslate">QuickReceipt</div>
               </div>
-              <div style="display:flex; gap:14px; align-items:flex-end;">
-                <div style="text-align: center;">
+              <div class="sig-pair">
+                <div class="sig-buyer-wrap">
                   <img id="prevBuyerSigImg" class="sig-img" alt="Buyer Signature" />
                   <div id="prevBuyerSigCaption"></div>
                 </div>
-                <div style="text-align: right;">
+                <div class="sig-issuer-wrap">
                   <img id="prevSigImg" class="sig-img" alt="Issuer Signature" />
                   <div id="prevSigCaption"></div>
                 </div>
@@ -1558,30 +1872,30 @@
     </section>
 
     <section class="panel secondary-section" id="customersView">
-      <h3 style="margin-bottom: 8px; font-size: 14px;">Save Customer / Buyer / Student</h3>
+      <h3 class="section-heading">Save Customer / Buyer / Student</h3>
       <div class="form-grid">
         <div class="form-group">
-          <label>Name</label>
+          <label for="newCustName">Name</label>
           <input type="text" id="newCustName" placeholder="Full name" />
         </div>
         <div class="form-group">
-          <label>Phone / Email / ID</label>
+          <label for="newCustContact">Phone / Email / ID</label>
           <input type="text" id="newCustContact" placeholder="Phone or email" />
         </div>
         <div class="form-group full">
-          <label>Address</label>
+          <label for="newCustAddress">Address</label>
           <input type="text" id="newCustAddress" placeholder="Address" />
         </div>
       </div>
       <button type="button" class="btn btn-primary" onclick="saveCustomer()">Add Customer</button>
-      <div id="customersList" style="margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px;"></div>
+      <div id="customersList" class="customers-grid"></div>
     </section>
   </main>
 
   <div class="modal-backdrop" id="historyViewModal">
     <div class="view-modal-card">
       <div id="historyModalReceiptContainer"></div>
-      <div class="actions-bar notranslate" style="margin-top: 12px;">
+      <div class="actions-bar notranslate">
         <button type="button" class="btn btn-whatsapp" onclick="sendHistoryDocVia('whatsapp')">WhatsApp</button>
         <button type="button" class="btn btn-facebook" onclick="sendHistoryDocVia('facebook')">Facebook</button>
         <button type="button" class="btn btn-share" onclick="shareHistoryDocImage()">Share</button>
@@ -1594,8 +1908,8 @@
 
   <div class="modal-backdrop" id="paymentModal">
     <div class="modal">
-      <h3 style="margin-bottom: 6px; font-size: 16px;">QuickReceipt Global Unlimited</h3>
-      <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
+      <h3 class="modal-title">QuickReceipt Global Unlimited</h3>
+      <p class="modal-sub">
         Choose a Monthly or Yearly plan. Global cards, bank transfers, and mobile money supported via Flutterwave.
       </p>
 
@@ -1612,10 +1926,10 @@
         </div>
       </div>
 
-      <div id="flwStatusHint" style="font-size: 11px; color: var(--muted); margin-bottom: 10px;"></div>
+      <div id="flwStatusHint" class="modal-sub"></div>
 
-      <div style="display: flex; gap: 8px;">
-        <button class="btn btn-pay" id="payNowBtn" style="flex: 1;" onclick="startFlutterwavePayment()">Pay Monthly Plan</button>
+      <div class="modal-actions">
+        <button class="btn btn-pay" id="payNowBtn" style="flex:1;" onclick="startFlutterwavePayment()">Pay Monthly Plan</button>
         <button class="btn btn-secondary" onclick="closePaymentModal()">Close</button>
       </div>
       <div id="paymentToast" class="toast"></div>
@@ -1673,6 +1987,81 @@
     let customersCache = [];
     let selectedHistoryDoc = null;
     let activePad = null;
+    let activeDocumentTemplate = localStorage.getItem('qr_template') || 'modern';
+
+    const DOCUMENT_TEMPLATES = {
+      modern: { label: 'Modern Professional', primary: '#0f766e', soft: '#ecfdf5', border: '#99f6e4' },
+      classic: { label: 'Classic Business', primary: '#334155', soft: '#f1f5f9', border: '#cbd5e1' },
+      minimal: { label: 'Minimal Clean', primary: '#475569', soft: '#ffffff', border: '#e2e8f0' },
+      corporate: { label: 'Corporate Blue', primary: '#1d4ed8', soft: '#eff6ff', border: '#bfdbfe' },
+      elegant: { label: 'Elegant Editorial', primary: '#7c3aed', soft: '#f5f3ff', border: '#ddd6fe' },
+      bold: { label: 'Bold Contrast', primary: '#111827', soft: '#f3f4f6', border: '#9ca3af' },
+      retail: { label: 'Retail / POS', primary: '#ea580c', soft: '#fff7ed', border: '#fed7aa' },
+      service: { label: 'Professional Services', primary: '#0369a1', soft: '#f0f9ff', border: '#bae6fd' },
+      education: { label: 'Education', primary: '#0e7490', soft: '#ecfeff', border: '#a5f3fc' },
+      property: { label: 'Property & Real Estate', primary: '#854d0e', soft: '#fefce8', border: '#fde68a' },
+      thermal: { label: 'Compact Thermal', primary: '#111827', soft: '#ffffff', border: '#d1d5db' },
+      premium: { label: 'Premium Gold', primary: '#92400e', soft: '#fffbeb', border: '#fcd34d' }
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function initSwatches() {
+      document.querySelectorAll('.color-swatch[data-color]').forEach(btn => {
+        btn.style.backgroundColor = btn.dataset.color;
+      });
+    }
+
+    function selectDocumentTemplate(templateKey) {
+      const key = DOCUMENT_TEMPLATES[templateKey] ? templateKey : 'modern';
+      activeDocumentTemplate = key;
+      localStorage.setItem('qr_template', key);
+      const paper = document.getElementById('receiptPaper');
+      if (paper) {
+        paper.className = `receipt-paper template-${key}`;
+        paper.style.setProperty('--template-primary', DOCUMENT_TEMPLATES[key].primary);
+        paper.style.setProperty('--template-soft', DOCUMENT_TEMPLATES[key].soft);
+        paper.style.setProperty('--template-border', DOCUMENT_TEMPLATES[key].border);
+      }
+      const picker = document.getElementById('templateSelect');
+      if (picker && picker.value !== key) picker.value = key;
+      document.querySelectorAll('.template-card').forEach(card => {
+        const selected = card.dataset.template === key;
+        card.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+      updatePreview();
+    }
+
+    function renderTemplateGallery() {
+      const gallery = document.getElementById('templateGallery');
+      if (!gallery) return;
+      const descriptions = {
+        modern: 'Clean, contemporary', classic: 'Traditional business', minimal: 'Simple and spacious',
+        corporate: 'Formal and confident', elegant: 'Refined editorial', bold: 'Strong contrast',
+        retail: 'Shop and point of sale', service: 'Consultants and services', education: 'Schools and training',
+        property: 'Property transactions', thermal: 'Compact print layout', premium: 'Premium gold finish'
+      };
+      gallery.innerHTML = Object.entries(DOCUMENT_TEMPLATES).map(([key, item]) => `
+        <button type="button" class="template-card" data-template="${key}" aria-pressed="false"
+          aria-label="Use ${escapeHtml(item.label)} template" onclick="selectDocumentTemplate('${key}')">
+          <span class="template-thumb" style="--thumb-primary:${item.primary};--thumb-bg:${item.soft};--thumb-border:${item.border}">
+            <span class="template-thumb-head"></span>
+            <span class="template-thumb-line"></span>
+            <span class="template-thumb-line short"></span>
+            <span class="template-thumb-total"></span>
+          </span>
+          <span class="template-card-name">${escapeHtml(item.label)}</span>
+          <span class="template-card-tag">${escapeHtml(descriptions[key] || 'Professional layout')}</span>
+        </button>
+      `).join('');
+    }
 
     function handleDocTypeChange() {
       const type = document.getElementById('docType').value;
@@ -1705,9 +2094,14 @@
         body: JSON.stringify({ email })
       });
       const data = await res.json();
-      if (!res.ok) return showAuthToast(data.error || 'Could not generate reset code.', true);
-      document.getElementById('resetCodeDisplay').textContent = `Your Reset Code: ${data.reset_code}`;
-      document.getElementById('resetCodeInput').value = data.reset_code;
+      if (!res.ok) return showAuthToast(data.error || 'Could not process reset request.', true);
+      if (data.reset_code) {
+        document.getElementById('resetCodeDisplay').textContent = `Development reset code: ${data.reset_code}`;
+        document.getElementById('resetCodeInput').value = data.reset_code;
+      } else {
+        document.getElementById('resetCodeDisplay').textContent = 'Check your email for the reset code.';
+        document.getElementById('resetCodeInput').value = '';
+      }
       showAuthToast(data.message);
     }
 
@@ -1747,7 +2141,7 @@
           if (hint) {
             hint.textContent = data.public_key
               ? 'Flutterwave checkout ready.'
-              : 'Set FLW_PUBLIC_KEY and FLW_SECRET_KEY in Render Environment to accept payments.';
+              : 'Set FLW_PUBLIC_KEY and FLW_SECRET_KEY in hosting environment variables to accept payments.';
           }
         }
       } catch {}
@@ -1768,8 +2162,9 @@
 
     function toggleLogoUrlInput() {
       const el = document.getElementById('logoUrlInput');
-      el.style.display = el.style.display === 'none' ? 'block' : 'none';
-      if (el.style.display === 'block') el.focus();
+      const isHidden = el.classList.contains('hidden-input');
+      el.classList.toggle('hidden-input', !isHidden);
+      if (isHidden) el.focus();
     }
 
     function applyLogoUrl(url) {
@@ -1983,8 +2378,8 @@
     function switchAuthTab(tab) {
       document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
       document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
-      document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
-      document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('registerForm').classList.toggle('hidden-input', tab !== 'register');
+      document.getElementById('loginForm').classList.toggle('hidden-input', tab !== 'login');
       document.getElementById('authToast').className = 'toast';
     }
 
@@ -2144,7 +2539,7 @@
       }
       const publicKey = (billingConfig.public_key || '').trim();
       if (!publicKey) {
-        return showPaymentToast('FLW_PUBLIC_KEY is not set in Render Environment Variables yet.', true);
+        return showPaymentToast('FLW_PUBLIC_KEY is not set in hosting environment variables yet.', true);
       }
       if (typeof FlutterwaveCheckout !== 'function') {
         return showPaymentToast('Flutterwave checkout script did not load. Check internet/ad-blocker.', true);
@@ -2294,15 +2689,15 @@
       const wrap = document.getElementById('customersList');
       if (!wrap) return;
       if (!customersCache.length) {
-        wrap.innerHTML = '<p style="font-size:12px;color:var(--muted);">No saved customers yet.</p>';
+        wrap.innerHTML = '<p class="modal-sub">No saved customers yet.</p>';
         return;
       }
       wrap.innerHTML = customersCache.map((c, idx) => `
         <div class="history-card" onclick="useCustomerFromCard(${idx})">
-          <div style="font-weight:800;">${c.name}</div>
-          <div style="color:var(--muted);font-size:11px;">${c.contact || ''}</div>
-          <div style="font-size:11px;margin-top:2px;">${c.address || ''}</div>
-          <div style="color:var(--primary-dark);font-weight:700;font-size:11px;margin-top:4px;">Tap to use in document</div>
+          <div class="plan-card .p-title"><strong>${escapeHtml(c.name)}</strong></div>
+          <div class="party-sub">${escapeHtml(c.contact || '')}</div>
+          <div class="template-hint">${escapeHtml(c.address || '')}</div>
+          <div class="studio-title" style="margin-top:4px;">Tap to use in document</div>
         </div>
       `).join('');
     }
@@ -2370,10 +2765,10 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td class="row-num">${idx + 1}</td>
-          <td><input type="text" data-row="${idx}" data-col="desc" placeholder="Item / plot / fee" value="${item.desc}" oninput="setDesc(${idx}, this.value)" /></td>
-          <td><input type="text" data-row="${idx}" data-col="qty" inputmode="decimal" placeholder="Qty" value="${item.qty}" oninput="setNumeric(${idx}, 'qty', this)" /></td>
-          <td><input type="text" data-row="${idx}" data-col="price" inputmode="decimal" placeholder="Price" value="${item.price}" oninput="setNumeric(${idx}, 'price', this)" /></td>
-          <td style="text-align:center;">
+          <td><input type="text" data-row="${idx}" data-col="desc" placeholder="Item / plot / fee" value="${escapeHtml(item.desc)}" oninput="setDesc(${idx}, this.value)" /></td>
+          <td><input type="text" data-row="${idx}" data-col="qty" inputmode="decimal" placeholder="Qty" value="${escapeHtml(item.qty)}" oninput="setNumeric(${idx}, 'qty', this)" /></td>
+          <td><input type="text" data-row="${idx}" data-col="price" inputmode="decimal" placeholder="Price" value="${escapeHtml(item.price)}" oninput="setNumeric(${idx}, 'price', this)" /></td>
+          <td class="action-cell">
             <button type="button" class="btn-remove" title="Remove row" onclick="removeItem(${idx})">✕</button>
           </td>
         `;
@@ -2500,7 +2895,7 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>${idx + 1}</td>
-          <td>${item.desc || ''}</td>
+          <td>${escapeHtml(item.desc || '')}</td>
           <td class="num">${hasQty ? qtyNum.toLocaleString() : ''}</td>
           <td class="num">${hasPrice ? formatMoney(priceNum) : ''}</td>
           <td class="num">${(hasQty || hasPrice) ? formatMoney(lineTotal) : ''}</td>
@@ -2627,6 +3022,7 @@
         fontFamily: document.getElementById('fontFamilySelect').value,
         fontSize: document.getElementById('fontSizeSelect').value,
         textColor: document.getElementById('textColorPicker').value,
+        documentTemplate: activeDocumentTemplate,
         buyerSig: getBuyerSignatureData(),
         subtotal: calcSummary.subtotal,
         discountPct: calcSummary.discountPct,
@@ -2771,6 +3167,7 @@
       const buyerSig = meta.buyerSig || '';
       const fontFamily = meta.fontFamily || (currentUser && currentUser.font_family) || 'Arial, sans-serif';
       const inkColor = meta.textColor || (currentUser && currentUser.text_color) || '#0f172a';
+      const tpl = DOCUMENT_TEMPLATES[meta.documentTemplate] || DOCUMENT_TEMPLATES.modern;
 
       const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -2789,11 +3186,7 @@
 
       drawCanvasWatermark(ctx, width, height, bizName || 'QuickReceipt');
 
-      const grad = ctx.createLinearGradient(0, 0, width, 0);
-      grad.addColorStop(0, '#064e3b');
-      grad.addColorStop(0.65, '#059669');
-      grad.addColorStop(1, '#d97706');
-      ctx.fillStyle = grad;
+      ctx.fillStyle = tpl.primary;
       ctx.fillRect(0, 0, width, 7);
 
       ctx.fillStyle = inkColor;
@@ -2804,7 +3197,7 @@
       if (bizContact) drawFittedText(ctx, bizContact, 24, 64, 340, 'left', 11, fontFamily);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#065f46';
+      ctx.fillStyle = tpl.primary;
       ctx.font = `800 12px ${fontFamily}`;
       ctx.fillText(docObj.doc_type || 'RECEIPT', width - 24, 32);
       ctx.fillStyle = '#64748b';
@@ -2849,7 +3242,7 @@
         dy += 18;
         ctx.fillStyle = '#64748b';
         if (meta.note) drawFittedText(ctx, meta.note, 28, dy, 340, 'left', 11, fontFamily);
-        ctx.fillStyle = '#065f46';
+        ctx.fillStyle = tpl.primary;
         ctx.font = `800 11px ${fontFamily}`;
         ctx.fillText('QuickReceipt', 28, dy + 18);
 
@@ -2891,11 +3284,11 @@
       const paidVal = meta.amountPaid ?? docObj.grand_total;
       const dueVal = meta.balanceDue ?? 0;
       const statusTxt = getStatusBadgeLabel(docObj.doc_type || 'RECEIPT', Number(docObj.grand_total || 0), Number(paidVal), Number(dueVal));
-      ctx.fillStyle = '#f0fdf4';
+      ctx.fillStyle = tpl.soft;
       ctx.fillRect(24, topOffset, width - 48, 22);
-      ctx.strokeStyle = '#86efac';
+      ctx.strokeStyle = tpl.border;
       ctx.strokeRect(24, topOffset, width - 48, 22);
-      ctx.fillStyle = '#065f46';
+      ctx.fillStyle = tpl.primary;
       ctx.font = `800 10px ${fontFamily}`;
       ctx.textAlign = 'center';
       ctx.fillText(`STATUS: ${statusTxt}`, width / 2, topOffset + 14);
@@ -2924,7 +3317,7 @@
       let y = topOffset + 60;
       const cols = [24, 54, 174, 264, 424, 596];
 
-      ctx.fillStyle = '#ecfdf5';
+      ctx.fillStyle = tpl.soft;
       ctx.fillRect(24, y, 572, 26);
       ctx.strokeStyle = '#94a3b8';
       ctx.strokeRect(24, y, 572, 26);
@@ -2936,7 +3329,7 @@
         ctx.stroke();
       });
 
-      ctx.fillStyle = '#065f46';
+      ctx.fillStyle = tpl.primary;
       ctx.font = `800 10.5px ${fontFamily}`;
       ctx.textAlign = 'left';
       ctx.fillText('#', 32, y + 17);
@@ -2980,7 +3373,7 @@
         ['Subtotal', fmt(subVal), '#ffffff', inkColor, false],
         [`Discount (${discPct}%)`, '- ' + fmt(discAmt), '#ffffff', inkColor, false],
         [`Tax / VAT (${taxPct}%)`, '+ ' + fmt(taxAmt), '#ffffff', inkColor, false],
-        ['Grand Total', fmt(docObj.grand_total), '#f0fdf4', '#065f46', true],
+        ['Grand Total', fmt(docObj.grand_total), tpl.soft, tpl.primary, true],
         ['Amount Paid', fmt(paidVal), '#ffffff', inkColor, true],
         ['Balance Due', fmt(dueVal), '#fffbeb', '#b45309', true]
       ];
@@ -3003,7 +3396,7 @@
       if (meta.note) drawFittedText(ctx, meta.note, 28, y, 320, 'left', 11, fontFamily);
       ctx.font = `800 11px ${fontFamily}`;
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#065f46';
+      ctx.fillStyle = tpl.primary;
       ctx.fillText('QuickReceipt', 28, y + 18);
 
       if (buyerSig) {
@@ -3139,35 +3532,37 @@
       const meta = parseStoredNotes(doc.notes);
       const parsedItems = JSON.parse(doc.items_json || '[]');
       const fmt = (n) => sym + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const tplKey = DOCUMENT_TEMPLATES[meta.documentTemplate] ? meta.documentTemplate : 'modern';
+      const tpl = DOCUMENT_TEMPLATES[tplKey];
       const fontStyle = `font-family:${meta.fontFamily || 'inherit'};font-size:${meta.fontSize || '14px'};color:${meta.textColor || '#0f172a'};`;
 
       let innerHtml = '';
       if (doc.doc_type === 'PROPERTY / LAND') {
         innerHtml = `
           <div class="deed-center-header">
-            <div class="deed-authority-title">${bizName}</div>
-            <div style="font-size:11px;color:var(--muted);">${[bizContact, bizAddress].filter(Boolean).join(' • ')}</div>
+            <div class="deed-authority-title">${escapeHtml(bizName)}</div>
+            <div class="party-sub">${escapeHtml([bizContact, bizAddress].filter(Boolean).join(' • '))}</div>
             <div class="deed-sub-meta">
-              <span><strong>Receipt NO:</strong> ${doc.doc_number || ''}</span>
-              <span><strong>Date:</strong> ${doc.doc_date || ''}</span>
+              <span><strong>Receipt NO:</strong> ${escapeHtml(doc.doc_number || '')}</span>
+              <span><strong>Date:</strong> ${escapeHtml(doc.doc_date || '')}</span>
             </div>
           </div>
-          <div class="deed-heading-bar">${meta.letterheadTitle || 'TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI'}</div>
+          <div class="deed-heading-bar">${escapeHtml(meta.letterheadTitle || 'TAKARDAR SAYAR DA GIDA, GONA, FILI, RABIN FILI')}</div>
           <table class="deed-lines-table">
             <tbody>
-              <tr><td style="width:36%;"><strong>NI ALH/MAL (Mai Saye):</strong></td><td>${doc.cust_name || '-'}</td></tr>
-              <tr><td><strong>NA SAYARWA:</strong></td><td>${meta.deedSeller || sellerName || '-'}</td></tr>
-              <tr><td><strong>DA KE:</strong></td><td>${meta.deedPropertyDesc || '-'}</td></tr>
-              <tr><td><strong>WURI / UNGUWA:</strong></td><td>${meta.deedLocation || '-'}</td></tr>
-              <tr><td><strong>A KAN KUDI:</strong></td><td style="font-weight:900;">${fmt(doc.grand_total)}</td></tr>
+              <tr><td style="width:36%;"><strong>BUYER:</strong></td><td>${escapeHtml(doc.cust_name || '-')}</td></tr>
+              <tr><td><strong>SELLER:</strong></td><td>${escapeHtml(meta.deedSeller || sellerName || '-')}</td></tr>
+              <tr><td><strong>PROPERTY DETAILS:</strong></td><td>${escapeHtml(meta.deedPropertyDesc || '-')}</td></tr>
+              <tr><td><strong>LOCATION:</strong></td><td>${escapeHtml(meta.deedLocation || '-')}</td></tr>
+              <tr><td><strong>AGREED AMOUNT:</strong></td><td style="font-weight:900;">${escapeHtml(fmt(doc.grand_total))}</td></tr>
             </tbody>
           </table>
           <div class="deed-witness-grid">
-            <div class="deed-witness-card"><div style="font-weight:800;margin-bottom:4px;">SHAIDUN MAI SAYE</div><div>${meta.deedBuyerWitnesses || '-'}</div></div>
-            <div class="deed-witness-card"><div style="font-weight:800;margin-bottom:4px;">SHAIDUN MAI SAYARWA</div><div>${meta.deedSellerWitnesses || '-'}</div></div>
+            <div class="deed-witness-card"><div class="studio-title">BUYER WITNESSES</div><div>${escapeHtml(meta.deedBuyerWitnesses || '-')}</div></div>
+            <div class="deed-witness-card"><div class="studio-title">SELLER WITNESSES</div><div>${escapeHtml(meta.deedSellerWitnesses || '-')}</div></div>
           </div>
-          <div style="margin-top:8px;font-size:11px;"><strong>MAI UNGUWA / JAURO / DAGACI / HAKIMI:</strong> ${meta.deedTraditionalHead || '-'}</div>
-          <div class="deed-footer-note">${meta.note || bizAddress || 'DISTRICT / LOCAL AUTHORITY OFFICE'}</div>
+          <div class="letterhead-banner" style="display:block;background:none;border:none;padding:8px 0 0;margin:0;"><strong>LOCAL AUTHORITY / COMMUNITY LEADER:</strong> ${escapeHtml(meta.deedTraditionalHead || '-')}</div>
+          <div class="deed-footer-note">${escapeHtml(meta.note || bizAddress || 'DISTRICT / LOCAL AUTHORITY OFFICE')}</div>
         `;
       } else {
         const paidVal = meta.amountPaid ?? doc.grand_total;
@@ -3179,46 +3574,46 @@
           return `
             <tr>
               <td>${i + 1}</td>
-              <td>${it.desc || '-'}</td>
+              <td>${escapeHtml(it.desc || '-')}</td>
               <td class="num">${q.toLocaleString()}</td>
-              <td class="num">${fmt(p)}</td>
-              <td class="num">${fmt(q * p)}</td>
+              <td class="num">${escapeHtml(fmt(p))}</td>
+              <td class="num">${escapeHtml(fmt(q * p))}</td>
             </tr>
           `;
         }).join('');
 
         innerHtml = `
-          ${meta.letterheadTitle ? `<div class="letterhead-banner"><strong>Subject / Ref:</strong> ${meta.letterheadTitle}</div>` : ''}
+          ${meta.letterheadTitle ? `<div class="letterhead-banner" style="display:block;"><strong>Subject / Ref:</strong> ${escapeHtml(meta.letterheadTitle)}</div>` : ''}
           <div class="receipt-top">
             <div class="biz-brand">
               <div>
-                <h2>${bizName}</h2>
-                <p>${bizAddress}</p>
-                <p>${bizContact}</p>
+                <h2>${escapeHtml(bizName)}</h2>
+                <p>${escapeHtml(bizAddress)}</p>
+                <p>${escapeHtml(bizContact)}</p>
               </div>
             </div>
             <div class="doc-meta-right">
-              <span class="doc-pill">${doc.doc_type || 'RECEIPT'}</span>
-              <p><strong>#:</strong> ${doc.doc_number || ''}</p>
-              <p><strong>Date:</strong> ${doc.doc_date || ''}</p>
+              <span class="doc-pill">${escapeHtml(doc.doc_type || 'RECEIPT')}</span>
+              <p><strong>#:</strong> ${escapeHtml(doc.doc_number || '')}</p>
+              <p><strong>Date:</strong> ${escapeHtml(doc.doc_date || '')}</p>
             </div>
           </div>
 
           <div class="amount-hero">
-            <div class="big-amt">${fmt(doc.grand_total)}</div>
-            <div class="status-tag">${statusBadge}</div>
+            <div class="big-amt">${escapeHtml(fmt(doc.grand_total))}</div>
+            <div class="status-tag">${escapeHtml(statusBadge)}</div>
           </div>
 
           <div class="parties-grid">
             <div class="party-cell">
               <div class="lbl">Customer / Second Party</div>
-              <div class="val">${doc.cust_name || '-'}</div>
-              <div style="color: var(--muted);">${doc.cust_contact || ''}</div>
+              <div class="val">${escapeHtml(doc.cust_name || '-')}</div>
+              <div class="party-sub">${escapeHtml(doc.cust_contact || '')}</div>
             </div>
-            <div class="party-cell" style="text-align: right;">
+            <div class="party-cell right">
               <div class="lbl">Issued By</div>
-              <div class="val">${sellerName || '-'}</div>
-              <div style="color: var(--muted);">${bizName}</div>
+              <div class="val">${escapeHtml(sellerName || '-')}</div>
+              <div class="party-sub">${escapeHtml(bizName)}</div>
             </div>
           </div>
 
@@ -3239,33 +3634,33 @@
 
           <table class="summary-cells">
             <tbody>
-              <tr><td>Subtotal</td><td class="val-col">${fmt(meta.subtotal ?? doc.grand_total)}</td></tr>
-              <tr><td>Discount (${meta.discountPct ?? 0}%)</td><td class="val-col">- ${fmt(meta.discountAmt ?? 0)}</td></tr>
-              <tr><td>Tax / VAT (${meta.taxPct ?? 0}%)</td><td class="val-col">+ ${fmt(meta.taxAmt ?? 0)}</td></tr>
-              <tr class="grand-row"><td>Grand Total</td><td class="val-col">${fmt(doc.grand_total)}</td></tr>
-              <tr><td>Amount Paid</td><td class="val-col">${fmt(paidVal)}</td></tr>
-              <tr class="due-row"><td>Balance Due</td><td class="val-col">${fmt(dueVal)}</td></tr>
+              <tr><td>Subtotal</td><td class="val-col">${escapeHtml(fmt(meta.subtotal ?? doc.grand_total))}</td></tr>
+              <tr><td>Discount (${escapeHtml(meta.discountPct ?? 0)}%)</td><td class="val-col">- ${escapeHtml(fmt(meta.discountAmt ?? 0))}</td></tr>
+              <tr><td>Tax / VAT (${escapeHtml(meta.taxPct ?? 0)}%)</td><td class="val-col">+ ${escapeHtml(fmt(meta.taxAmt ?? 0))}</td></tr>
+              <tr class="grand-row"><td>Grand Total</td><td class="val-col">${escapeHtml(fmt(doc.grand_total))}</td></tr>
+              <tr><td>Amount Paid</td><td class="val-col">${escapeHtml(fmt(paidVal))}</td></tr>
+              <tr class="due-row"><td>Balance Due</td><td class="val-col">${escapeHtml(fmt(dueVal))}</td></tr>
             </tbody>
           </table>
         `;
       }
 
       document.getElementById('historyModalReceiptContainer').innerHTML = `
-        <div class="receipt-paper">
+        <div class="receipt-paper template-${tplKey}" style="--template-primary:${tpl.primary};--template-soft:${tpl.soft};--template-border:${tpl.border};">
           <div class="receipt-top-ribbon"></div>
           <div class="receipt-watermark" id="modalWatermark"></div>
           <div class="receipt-content" style="${fontStyle}">
             ${innerHtml}
             <div class="sig-display-row">
               <div>
-                ${meta.note && doc.doc_type !== 'PROPERTY / LAND' ? `<div>${meta.note}</div>` : ''}
-                <div style="margin-top: 3px; font-weight: 700;" class="notranslate">QuickReceipt</div>
+                ${meta.note && doc.doc_type !== 'PROPERTY / LAND' ? `<div>${escapeHtml(meta.note)}</div>` : ''}
+                <div class="sig-brand-tag notranslate">QuickReceipt</div>
               </div>
-              <div style="display:flex; gap:14px; align-items:flex-end;">
-                ${meta.buyerSig ? `<div style="text-align:center;"><img src="${meta.buyerSig}" class="sig-img" style="display:inline-block;" alt="Client Signature" /><div>Client Signed</div></div>` : ''}
-                <div style="text-align: right;">
+              <div class="sig-pair">
+                ${meta.buyerSig ? `<div class="sig-buyer-wrap"><img src="${meta.buyerSig}" class="sig-img" style="display:inline-block;" alt="Client Signature" /><div>Client Signed</div></div>` : ''}
+                <div class="sig-issuer-wrap">
                   ${doc.signature_data ? `<img src="${doc.signature_data}" class="sig-img" style="display:inline-block;" alt="Signature" />` : ''}
-                  <div>${sellerName ? `Signed: ${sellerName}` : ''}</div>
+                  <div>${sellerName ? `Signed: ${escapeHtml(sellerName)}` : ''}</div>
                 </div>
               </div>
             </div>
@@ -3318,7 +3713,7 @@
       });
 
       if (!filtered.length) {
-        list.innerHTML = '<p style="font-size: 12px; color: var(--muted);">No records found.</p>';
+        list.innerHTML = '<p class="modal-sub">No records found.</p>';
         return;
       }
 
@@ -3326,16 +3721,16 @@
       filtered.forEach(doc => {
         const meta = parseStoredNotes(doc.notes);
         const dueText = meta.balanceDue !== null && meta.balanceDue > 0
-          ? `<div style="color:#b45309;font-weight:700;">Due: ${formatMoney(meta.balanceDue, doc.currency)}</div>`
+          ? `<div class="template-hint" style="color:#b45309;font-weight:700;">Due: ${escapeHtml(formatMoney(meta.balanceDue, doc.currency))}</div>`
           : '';
         const card = document.createElement('div');
         card.className = 'history-card';
         card.innerHTML = `
-          <div><strong>${doc.doc_number}</strong> • <span style="color:var(--primary);font-weight:800;">${doc.doc_type}</span></div>
-          <div style="color:var(--muted);margin:2px 0;">Date: ${doc.doc_date}</div>
-          <div>Customer: ${doc.cust_name || '-'}</div>
-          ${meta.letterheadTitle ? `<div style="font-size:11px;color:#334155;">Ref: ${meta.letterheadTitle}</div>` : ''}
-          <div style="margin-top:5px;font-weight:800;">Total: ${formatMoney(doc.grand_total, doc.currency)}</div>
+          <div><strong>${escapeHtml(doc.doc_number)}</strong> • <span class="studio-title">${escapeHtml(doc.doc_type)}</span></div>
+          <div class="party-sub">Date: ${escapeHtml(doc.doc_date)}</div>
+          <div>Customer: ${escapeHtml(doc.cust_name || '-')}</div>
+          ${meta.letterheadTitle ? `<div class="template-hint">Ref: ${escapeHtml(meta.letterheadTitle)}</div>` : ''}
+          <div class="plan-card .p-price" style="margin-top:5px;">Total: ${escapeHtml(formatMoney(doc.grand_total, doc.currency))}</div>
           ${dueText}
         `;
         card.onclick = () => openHistoryReadOnlyModal(doc);
@@ -3361,6 +3756,9 @@
       }
     }
 
+    initSwatches();
+    renderTemplateGallery();
+    selectDocumentTemplate(activeDocumentTemplate);
     checkExistingSession();
   </script>
 </body>
