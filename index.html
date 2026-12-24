@@ -22,30 +22,28 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.4; }
+    html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.4; top: 0 !important; position: static !important; }
+    .goog-te-banner-frame.skiptranslate, iframe.goog-te-banner-frame, .skiptranslate > iframe, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; visibility: hidden !important; }
 
     header {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      color: #fff; padding: 9px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
       position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
     }
-    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .app-icon-svg {
-      width: 34px; height: 34px; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .brand h1 { font-size: 16px; font-weight: 900; white-space: nowrap; }
-    .header-controls { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+    .brand { display: flex; align-items: center; gap: 6px; min-width: 0; flex-shrink: 1; }
+    .app-icon-svg { width: 30px; height: 30px; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .brand h1 { font-size: 14px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .lang-btn {
-      background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.45);
-      padding: 5px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      background: rgba(255,255,255,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.45);
+      padding: 4px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
-    .quota-pill { background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .quota-pill { background: rgba(255,255,255,0.2); padding: 4px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; white-space: nowrap; }
     .btn-upgrade-top {
-      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none; padding: 5px 9px;
-      border-radius: 999px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none; padding: 4px 8px;
+      border-radius: 999px; font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
-    .btn-logout { background: rgba(15,23,42,0.35); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 5px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-logout { background: rgba(15,23,42,0.35); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 4px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
     .auth-wrapper { max-width: 500px; margin: 18px auto 34px; padding: 0 12px; }
     .app-container { max-width: 1220px; margin: 14px auto 34px; padding: 0 12px; display: none; }
@@ -85,11 +83,9 @@
     input:focus, select:focus { border-color: var(--primary); background: #fff; }
 
     .pass-wrap { position: relative; display: flex; align-items: center; }
-    .pass-wrap input { padding-right: 44px; }
-    .pass-toggle {
-      position: absolute; right: 8px; background: none; border: none; font-size: 11px; font-weight: 800;
-      color: var(--primary-dark); cursor: pointer;
-    }
+    .pass-wrap input { padding-right: 48px; }
+    .pass-toggle { position: absolute; right: 8px; background: none; border: none; font-size: 11px; font-weight: 800; color: var(--primary-dark); cursor: pointer; }
+    .link-btn { background: none; border: none; color: var(--primary-dark); font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: underline; margin-top: 8px; }
 
     .theme-swatches { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 3px; }
     .swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #94a3b8; cursor: pointer; }
@@ -97,7 +93,7 @@
     .logo-picker-box { border: 1px dashed #94a3b8; border-radius: 10px; padding: 9px; background: #f8fafc; }
     .logo-btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
     .chip-btn { padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .logo-thumb { width: 42px; height: 42px; object-fit: contain; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; display: none; }
+    .logo-thumb { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; display: none; }
 
     canvas.sig-pad { width: 100%; height: 78px; background: #fff; border: 1px dashed #94a3b8; border-radius: 9px; touch-action: none; display: block; margin-top: 4px; }
 
@@ -115,22 +111,11 @@
     .btn-secondary { background: #475569; color: #fff; }
     .actions-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 
-    .paywall-banner {
-      display: none; background: #fef3c7; border: 1.5px solid #f59e0b; color: #78350f;
-      padding: 11px; border-radius: 10px; margin-bottom: 12px; font-size: 12px;
-    }
+    .paywall-banner { display: none; background: #fef3c7; border: 1.5px solid #f59e0b; color: #78350f; padding: 11px; border-radius: 10px; margin-bottom: 12px; font-size: 12px; }
 
-    .receipt-paper {
-      position: relative; overflow: hidden; background: #fff;
-      border: 1.5px solid var(--primary); border-radius: 14px; padding: 16px;
-      width: 100%;
-    }
+    .receipt-paper { position: relative; overflow: hidden; background: #fff; border: 1.5px solid var(--primary); border-radius: 14px; padding: 16px; width: 100%; }
     .receipt-top-ribbon { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--primary-dark), var(--primary), #f59e0b); }
-    .receipt-watermark {
-      position: absolute; inset: 0; pointer-events: none;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: center; justify-items: center;
-      opacity: 0.095; font-size: 13px; font-weight: 900; color: var(--primary-dark); transform: rotate(-25deg); z-index: 0;
-    }
+    .receipt-watermark { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: center; justify-items: center; opacity: 0.095; font-size: 13px; font-weight: 900; color: var(--primary-dark); transform: rotate(-25deg); z-index: 0; }
     .receipt-content { position: relative; z-index: 1; }
     .receipt-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 10px; gap: 8px; }
     .receipt-biz-flex { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
@@ -151,16 +136,8 @@
     .history-card { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 12px; padding: 12px; font-size: 12px; cursor: pointer; }
     .history-card:hover { border-color: var(--primary); }
 
-    @keyframes modalPop {
-      0% { opacity: 0; transform: scale(0.9) translateY(14px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.72); align-items: center; justify-content: center; padding: 12px; z-index: 100; overflow-y: auto; }
-    .modal-premium {
-      background: linear-gradient(160deg, #0f172a 0%, #4c1d95 55%, #0f172a 100%);
-      color: #fff; max-width: 450px; width: 100%; border-radius: 20px; padding: 20px;
-      animation: modalPop 0.3s ease;
-    }
+    .modal-premium { background: linear-gradient(160deg, #0f172a 0%, #4c1d95 55%, #0f172a 100%); color: #fff; max-width: 450px; width: 100%; border-radius: 20px; padding: 20px; }
     .plan-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
     .plan-card { position: relative; border: 1.5px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); border-radius: 14px; padding: 12px; cursor: pointer; }
     .plan-card.selected { border-color: #c4b5fd; background: rgba(139,92,246,0.3); }
@@ -184,10 +161,9 @@
   <header class="notranslate">
     <div class="brand">
       <div class="app-icon-svg" aria-label="QuickReceipt Icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
           <rect x="4" y="2" width="16" height="20" rx="3" fill="#6d28d9"/>
           <path d="M7.5 7.5H16.5M7.5 11.5H16.5M7.5 15.5H12.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="15.5" cy="16.5" r="2.2" fill="#f59e0b"/>
         </svg>
       </div>
       <h1>QuickReceipt</h1>
@@ -199,6 +175,8 @@
       <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
     </div>
   </header>
+
+  <div id="google_translate_element" style="display:none;"></div>
 
   <div class="auth-wrapper" id="authWrapper">
     <div class="panel">
@@ -257,9 +235,9 @@
                 <button type="button" class="chip-btn" onclick="logoCameraInput.click()">📷 Camera</button>
                 <button type="button" class="chip-btn" onclick="toggleLogoUrl()">🔗 Image Link</button>
               </div>
-              <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoFile(this)" />
-              <input type="file" id="logoCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleLogoFile(this)" />
-              <input type="url" id="logoUrlInput" placeholder="https://..." style="display:none;margin-bottom:6px;" oninput="applyLogoUrl(this.value)" />
+              <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoFile(this,'reg')" />
+              <input type="file" id="logoCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleLogoFile(this,'reg')" />
+              <input type="url" id="logoUrlInput" placeholder="https://..." style="display:none;margin-bottom:6px;" oninput="applyLogoUrl(this.value,'reg')" />
               <img id="regLogoPreview" class="logo-thumb" alt="Logo preview" />
             </div>
           </div>
@@ -267,7 +245,7 @@
           <div class="form-group full">
             <label>Business Owner Signature</label>
             <canvas id="regSigCanvas" class="sig-pad"></canvas>
-            <button type="button" class="chip-btn" style="margin-top:5px;width:fit-content;" onclick="clearRegSignature()">Clear Signature</button>
+            <button type="button" class="chip-btn" style="margin-top:5px;width:fit-content;" onclick="clearSignature('regSigCanvas')">Clear Signature</button>
           </div>
         </div>
         <button class="btn btn-primary" style="width:100%;" onclick="registerUser()">Create Account</button>
@@ -285,6 +263,24 @@
           </div>
         </div>
         <button class="btn btn-primary" style="width:100%;" onclick="loginUser()">Sign In</button>
+        <button type="button" class="link-btn" onclick="toggleAuthResetBox()">Forgot / Change Password?</button>
+
+        <div id="authResetBox" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;">
+          <div class="form-grid">
+            <div class="form-group"><label>Reset Code</label><input type="text" id="authResetCode" placeholder="6-digit code" /></div>
+            <div class="form-group">
+              <label>New Password</label>
+              <div class="pass-wrap">
+                <input type="password" id="authNewPass" placeholder="New password" />
+                <button type="button" class="pass-toggle" onclick="togglePass('authNewPass', this)">Show</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" onclick="requestAuthResetCode()">Send Reset Code</button>
+            <button type="button" class="btn btn-save" onclick="submitAuthPasswordReset()">Reset Password</button>
+          </div>
+        </div>
       </div>
       <div id="authToast" class="toast"></div>
     </div>
@@ -415,11 +411,21 @@
     </section>
 
     <section class="panel" id="profileView" style="display:none;">
-      <h3 style="margin-bottom:10px;">Profile & Password Settings</h3>
+      <h3 style="margin-bottom:10px;">Edit Profile, Logo & Signature</h3>
       <div class="form-grid">
+        <div class="form-group"><label>Full Name</label><input type="text" id="profFullName" /></div>
         <div class="form-group"><label>Business Name</label><input type="text" id="profBizName" /></div>
-        <div class="form-group"><label>Phone / Email / Ref</label><input type="text" id="profBizContact" /></div>
-        <div class="form-group full"><label>Address</label><input type="text" id="profBizAddress" /></div>
+        <div class="form-group"><label>Phone / Ref</label><input type="text" id="profPhoneRef" /></div>
+        <div class="form-group"><label>Email / Ref</label><input type="text" id="profEmailRef" /></div>
+        <div class="form-group"><label>Address</label><input type="text" id="profBizAddress" /></div>
+        <div class="form-group">
+          <label>Currency</label>
+          <select id="profCurrency">
+            <option value="$">USD ($)</option><option value="₦">NGN (₦)</option><option value="£">GBP (£)</option>
+            <option value="€">EUR (€)</option><option value="₵">GHS (₵)</option><option value="KSh">KES (KSh)</option>
+            <option value="R">ZAR (R)</option><option value="SAR">SAR</option><option value="AED">AED</option>
+          </select>
+        </div>
         <div class="form-group full">
           <label>App Color Theme</label>
           <div class="theme-swatches">
@@ -431,16 +437,32 @@
             <span class="swatch" style="background:#334155;" onclick="setAppTheme('#334155','#0f172a')"></span>
           </div>
         </div>
+        <div class="form-group full">
+          <label>Update Business Logo</label>
+          <div class="logo-picker-box">
+            <div class="logo-btn-row">
+              <button type="button" class="chip-btn" onclick="profLogoFile.click()">📁 Device Files</button>
+              <button type="button" class="chip-btn" onclick="profLogoCamera.click()">📷 Camera</button>
+              <button type="button" class="chip-btn" onclick="profLogoUrl.style.display = profLogoUrl.style.display==='none'?'block':'none'">🔗 Image Link</button>
+            </div>
+            <input type="file" id="profLogoFile" accept="image/*" style="display:none;" onchange="handleLogoFile(this,'prof')" />
+            <input type="file" id="profLogoCamera" accept="image/*" capture="environment" style="display:none;" onchange="handleLogoFile(this,'prof')" />
+            <input type="url" id="profLogoUrl" placeholder="https://..." style="display:none;margin-bottom:6px;" oninput="applyLogoUrl(this.value,'prof')" />
+            <img id="profLogoPreview" class="logo-thumb" alt="Profile logo" />
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Update Signature</label>
+          <canvas id="profSigCanvas" class="sig-pad"></canvas>
+          <button type="button" class="chip-btn" style="margin-top:5px;width:fit-content;" onclick="clearSignature('profSigCanvas')">Clear Signature</button>
+        </div>
       </div>
       <button type="button" class="btn btn-primary" onclick="saveProfileSettings()">Save Profile</button>
 
       <hr style="margin:16px 0;border:none;border-top:1px solid #e2e8f0;" />
       <h4 style="margin-bottom:8px;">Change Password</h4>
       <div class="form-grid">
-        <div class="form-group">
-          <label>Reset Code (from Forgot Password)</label>
-          <input type="text" id="resetCodeInput" placeholder="6-digit code" />
-        </div>
+        <div class="form-group"><label>Reset Code</label><input type="text" id="resetCodeInput" placeholder="6-digit code" /></div>
         <div class="form-group">
           <label>New Password</label>
           <div class="pass-wrap">
@@ -459,9 +481,9 @@
 
   <div class="modal-backdrop" id="langModal">
     <div class="view-modal-card" style="max-width:360px;">
-      <h3 style="margin-bottom:8px;">Choose Language</h3>
+      <h3 style="margin-bottom:8px;">All Google Translate Languages</h3>
       <input type="text" id="langSearch" placeholder="Search language..." oninput="renderLangList()" style="margin-bottom:8px;" />
-      <div id="langList" style="max-height:240px;overflow-y:auto;display:grid;gap:4px;"></div>
+      <div id="langList" style="max-height:260px;overflow-y:auto;display:grid;gap:4px;"></div>
       <button class="btn btn-secondary" style="margin-top:10px;width:100%;" onclick="langModal.style.display='none'">Close</button>
     </div>
   </div>
@@ -503,11 +525,33 @@
     </div>
   </div>
 
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
   <script>
-    const LANGUAGES = [
-      ['en','English'],['ha','Hausa'],['yo','Yoruba'],['ig','Igbo'],['ar','Arabic'],['fr','French'],
-      ['es','Spanish'],['pt','Portuguese'],['de','German'],['zh-CN','Chinese'],['sw','Swahili'],['tr','Turkish']
+    const GOOGLE_LANGUAGES = [
+      ['af','Afrikaans'],['sq','Albanian'],['am','Amharic'],['ar','Arabic'],['hy','Armenian'],['az','Azerbaijani'],
+      ['eu','Basque'],['be','Belarusian'],['bn','Bengali'],['bs','Bosnian'],['bg','Bulgarian'],['ca','Catalan'],
+      ['ceb','Cebuano'],['zh-CN','Chinese (Simplified)'],['zh-TW','Chinese (Traditional)'],['co','Corsican'],['hr','Croatian'],
+      ['cs','Czech'],['da','Danish'],['nl','Dutch'],['en','English'],['eo','Esperanto'],['et','Estonian'],['fi','Finnish'],
+      ['fr','French'],['fy','Frisian'],['gl','Galician'],['ka','Georgian'],['de','German'],['el','Greek'],['gu','Gujarati'],
+      ['ht','Haitian Creole'],['ha','Hausa'],['haw','Hawaiian'],['he','Hebrew'],['hi','Hindi'],['hmn','Hmong'],['hu','Hungarian'],
+      ['is','Icelandic'],['ig','Igbo'],['id','Indonesian'],['ga','Irish'],['it','Italian'],['ja','Japanese'],['jv','Javanese'],
+      ['kn','Kannada'],['kk','Kazakh'],['km','Khmer'],['rw','Kinyarwanda'],['ko','Korean'],['ku','Kurdish'],['ky','Kyrgyz'],
+      ['lo','Lao'],['la','Latin'],['lv','Latvian'],['lt','Lithuanian'],['lb','Luxembourgish'],['mk','Macedonian'],['mg','Malagasy'],
+      ['ms','Malay'],['ml','Malayalam'],['mt','Maltese'],['mi','Maori'],['mr','Marathi'],['mn','Mongolian'],['my','Myanmar'],
+      ['ne','Nepali'],['no','Norwegian'],['ny','Nyanja'],['or','Odia'],['ps','Pashto'],['fa','Persian'],['pl','Polish'],
+      ['pt','Portuguese'],['pa','Punjabi'],['ro','Romanian'],['ru','Russian'],['sm','Samoan'],['gd','Scots Gaelic'],['sr','Serbian'],
+      ['st','Sesotho'],['sn','Shona'],['sd','Sindhi'],['si','Sinhala'],['sk','Slovak'],['sl','Slovenian'],['so','Somali'],
+      ['es','Spanish'],['su','Sundanese'],['sw','Swahili'],['sv','Swedish'],['tl','Tagalog'],['tg','Tajik'],['ta','Tamil'],
+      ['tt','Tatar'],['te','Telugu'],['th','Thai'],['tr','Turkish'],['tk','Turkmen'],['uk','Ukrainian'],['ur','Urdu'],
+      ['ug','Uyghur'],['uz','Uzbek'],['vi','Vietnamese'],['cy','Welsh'],['xh','Xhosa'],['yi','Yiddish'],['yo','Yoruba'],['zu','Zulu']
     ];
+
     let authToken = localStorage.getItem('qr_token') || '';
     let currentUser = null;
     let docsUsed = 0, freeLimit = 5, selectedPlan = 'yearly';
@@ -515,10 +559,10 @@
     let items = [{ desc: '', qty: '', price: '' }];
     let lastGrandTotal = 0;
     let uploadedLogoData = '';
+    let profLogoData = '';
     let savedOwnerSig = localStorage.getItem('qr_owner_sig') || '';
     let historyCache = [];
     let selectedHistoryDoc = null;
-    let regDrawing = false;
 
     function togglePass(inputId, btn) {
       const el = document.getElementById(inputId);
@@ -530,11 +574,14 @@
     function openLangModal() { langSearch.value = ''; renderLangList(); langModal.style.display = 'flex'; }
     function renderLangList() {
       const q = (langSearch.value || '').toLowerCase();
-      langList.innerHTML = LANGUAGES.filter(([,name]) => name.toLowerCase().includes(q)).map(([code, name]) =>
-        `<button class="chip-btn" style="text-align:left;border-radius:8px;" onclick="applyLanguage('${code}')">${name}</button>`
+      langList.innerHTML = GOOGLE_LANGUAGES.filter(([,name]) => name.toLowerCase().includes(q)).map(([code, name]) =>
+        `<button class="chip-btn" style="text-align:left;border-radius:8px;" onclick="applyGoogleLanguage('${code}')">${name}</button>`
       ).join('');
     }
-    function applyLanguage(code) {
+    function applyGoogleLanguage(code) {
+      document.cookie = `googtrans=/en/${code};path=/`;
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) { combo.value = code; combo.dispatchEvent(new Event('change')); }
       document.documentElement.lang = code;
       document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
       langModal.style.display = 'none';
@@ -547,44 +594,43 @@
       localStorage.setItem('qr_theme_dark', dark);
     }
     (function loadSavedTheme() {
-      const p = localStorage.getItem('qr_theme_primary') || '#6d28d9';
-      const d = localStorage.getItem('qr_theme_dark') || '#4c1d95';
-      setAppTheme(p, d);
+      setAppTheme(localStorage.getItem('qr_theme_primary') || '#6d28d9', localStorage.getItem('qr_theme_dark') || '#4c1d95');
     })();
 
     function applyCurrencyPreview(sym) { if (currentUser) currentUser.currency = sym; updatePreview(); }
     function toggleLogoUrl() { logoUrlInput.style.display = logoUrlInput.style.display === 'none' ? 'block' : 'none'; }
-    function applyLogoUrl(url) { uploadedLogoData = (url || '').trim(); regLogoPreview.src = uploadedLogoData; regLogoPreview.style.display = uploadedLogoData ? 'block' : 'none'; }
-    function handleLogoFile(input) {
+    function applyLogoUrl(url, target) {
+      const val = (url || '').trim();
+      if (target === 'prof') { profLogoData = val; profLogoPreview.src = val; profLogoPreview.style.display = val ? 'block' : 'none'; }
+      else { uploadedLogoData = val; regLogoPreview.src = val; regLogoPreview.style.display = val ? 'block' : 'none'; }
+    }
+    function handleLogoFile(input, target) {
       const file = input.files && input.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => { uploadedLogoData = e.target.result; regLogoPreview.src = uploadedLogoData; regLogoPreview.style.display = 'block'; };
+      reader.onload = (e) => applyLogoUrl(e.target.result, target);
       reader.readAsDataURL(file);
     }
 
-    function initRegSigPad() {
-      const canvas = document.getElementById('regSigCanvas');
+    function bindSigPad(canvasId) {
+      const canvas = document.getElementById(canvasId);
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       canvas.width = canvas.offsetWidth || 300;
       canvas.height = 78;
       ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.lineCap = 'round';
-      const pos = (e) => {
-        const r = canvas.getBoundingClientRect();
-        const t = e.touches ? e.touches[0] : e;
-        return { x: t.clientX - r.left, y: t.clientY - r.top };
-      };
-      canvas.addEventListener('mousedown', (e) => { regDrawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-      canvas.addEventListener('mousemove', (e) => { if (!regDrawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-      window.addEventListener('mouseup', () => { regDrawing = false; });
-      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); regDrawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
-      canvas.addEventListener('touchmove', (e) => { if (!regDrawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
-      window.addEventListener('touchend', () => { regDrawing = false; });
+      let drawing = false;
+      const pos = (e) => { const r = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: t.clientX - r.left, y: t.clientY - r.top }; };
+      canvas.addEventListener('mousedown', (e) => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      canvas.addEventListener('mousemove', (e) => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+      window.addEventListener('mouseup', () => { drawing = false; });
+      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+      window.addEventListener('touchend', () => { drawing = false; });
     }
-    function clearRegSignature() { const c = regSigCanvas; c.getContext('2d').clearRect(0, 0, c.width, c.height); }
-    function readRegSignature() {
-      const c = regSigCanvas;
+    function clearSignature(id) { const c = document.getElementById(id); if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+    function readSignature(id) {
+      const c = document.getElementById(id); if (!c) return '';
       const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
       for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return c.toDataURL('image/png');
       return '';
@@ -596,14 +642,11 @@
       registerForm.style.display = tab === 'register' ? 'block' : 'none';
       loginForm.style.display = tab === 'login' ? 'block' : 'none';
     }
-    function showToast(id, msg, isErr = false) {
-      const el = document.getElementById(id);
-      el.textContent = msg;
-      el.className = 'toast ' + (isErr ? 'error' : 'success');
-    }
+    function toggleAuthResetBox() { authResetBox.style.display = authResetBox.style.display === 'none' ? 'block' : 'none'; }
+    function showToast(id, msg, isErr = false) { const el = document.getElementById(id); el.textContent = msg; el.className = 'toast ' + (isErr ? 'error' : 'success'); }
 
     async function registerUser() {
-      const sigData = readRegSignature();
+      const sigData = readSignature('regSigCanvas');
       if (sigData) { savedOwnerSig = sigData; localStorage.setItem('qr_owner_sig', sigData); }
       const res = await fetch('/api/auth/register', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -629,23 +672,52 @@
       onAuth(data);
     }
 
+    async function requestAuthResetCode() {
+      const email = loginEmail.value.trim();
+      if (!email) return showToast('authToast', 'Enter your email above first.', true);
+      const res = await fetch('/api/auth/forgot-password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+      const data = await res.json();
+      if (!res.ok) return showToast('authToast', data.error || 'Failed', true);
+      authResetCode.value = data.reset_code || '';
+      showToast('authToast', `Reset code: ${data.reset_code}`);
+    }
+
+    async function submitAuthPasswordReset() {
+      const res = await fetch('/api/auth/reset-password', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: loginEmail.value.trim(), code: authResetCode.value.trim(), new_password: authNewPass.value })
+      });
+      const data = await res.json();
+      showToast('authToast', data.message || data.error || 'Done', !res.ok);
+    }
+
     function onAuth(data) {
       authToken = data.token; localStorage.setItem('qr_token', authToken);
       currentUser = data.user; docsUsed = Number(data.docs_used || 0); freeLimit = Number(data.free_limit || 5);
       authWrapper.style.display = 'none'; appContainer.style.display = 'block';
       logoutBtn.style.display = quotaPill.style.display = upgradeTopBtn.style.display = 'inline-block';
 
+      profFullName.value = currentUser.full_name || '';
+      profBizName.value = currentUser.biz_name || '';
+      const parts = (currentUser.biz_contact || '').split('•').map(s => s.trim());
+      profPhoneRef.value = parts[0] || '';
+      profEmailRef.value = parts[1] || '';
+      profBizAddress.value = currentUser.biz_address || '';
+      profCurrency.value = currentUser.currency || '$';
+      profLogoData = currentUser.logo_url || '';
+      if (profLogoData) { profLogoPreview.src = profLogoData; profLogoPreview.style.display = 'block'; }
+
+      syncProfileBanner();
+      resetDoc(); updateQuotaUI(); loadBillingConfig(); loadHistory();
+      setTimeout(() => bindSigPad('profSigCanvas'), 80);
+    }
+
+    function syncProfileBanner() {
       profileBizTitle.textContent = currentUser.biz_name || 'Business';
       profileSubTitle.textContent = `${currentUser.full_name || ''} • ${currentUser.biz_address || ''}`;
       statCurrency.textContent = currentUser.currency || '$';
-      profBizName.value = currentUser.biz_name || '';
-      profBizContact.value = currentUser.biz_contact || '';
-      profBizAddress.value = currentUser.biz_address || '';
-
       if (currentUser.logo_url) { profileAvatarImg.src = currentUser.logo_url; profileAvatarImg.style.display = 'block'; profileAvatarText.style.display = 'none'; }
-      else { profileAvatarText.textContent = (currentUser.biz_name || 'QR').slice(0, 2).toUpperCase(); }
-
-      resetDoc(); updateQuotaUI(); loadBillingConfig(); loadHistory();
+      else { profileAvatarText.textContent = (currentUser.biz_name || 'QR').slice(0, 2).toUpperCase(); profileAvatarImg.style.display = 'none'; profileAvatarText.style.display = 'flex'; }
     }
 
     function logout() {
@@ -743,9 +815,7 @@
       if (canvas && navigator.canShare) {
         const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
         const file = new File([blob], `${docNumber.value || 'receipt'}.png`, { type: 'image/png' });
-        if (navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], title: docNumber.value }); return; } catch {}
-        }
+        if (navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: docNumber.value }); return; } catch {} }
       }
       const txt = encodeURIComponent(`${prevBizName.textContent} #${docNumber.value} | Total: ${fmtMoney(lastGrandTotal)}`);
       window.open(channel === 'whatsapp' ? `https://wa.me/?text=${txt}` : `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}&quote=${txt}`, '_blank', 'noopener,noreferrer');
@@ -833,22 +903,27 @@
     }
 
     async function saveProfileSettings() {
+      const sigData = readSignature('profSigCanvas');
+      if (sigData) { savedOwnerSig = sigData; localStorage.setItem('qr_owner_sig', sigData); }
+      const contact = [profPhoneRef.value.trim(), profEmailRef.value.trim()].filter(Boolean).join(' • ');
       const res = await fetch('/api/profile/style', {
         method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
-        body: JSON.stringify({ biz_name: profBizName.value.trim(), biz_contact: profBizContact.value.trim(), biz_address: profBizAddress.value.trim() })
+        body: JSON.stringify({
+          biz_name: profBizName.value.trim(),
+          biz_contact: contact,
+          biz_address: profBizAddress.value.trim(),
+          currency: profCurrency.value,
+          logo_url: profLogoData
+        })
       });
       const data = await res.json();
       if (!res.ok) return showToast('profileToast', data.error || 'Failed', true);
-      currentUser = data.user; profileBizTitle.textContent = currentUser.biz_name;
-      profileSubTitle.textContent = `${currentUser.full_name || ''} • ${currentUser.biz_address || ''}`;
-      updatePreview(); showToast('profileToast', 'Profile updated.');
+      currentUser = { ...data.user, full_name: profFullName.value.trim() || data.user.full_name };
+      syncProfileBanner(); updatePreview(); showToast('profileToast', 'Profile, logo & signature updated.');
     }
 
     async function requestResetCode() {
-      const res = await fetch('/api/auth/forgot-password', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: currentUser.email })
-      });
+      const res = await fetch('/api/auth/forgot-password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: currentUser.email }) });
       const data = await res.json();
       if (!res.ok) return showToast('profileToast', data.error || 'Failed', true);
       resetCodeInput.value = data.reset_code || '';
@@ -871,6 +946,7 @@
       createView.style.display = v === 'create' ? 'grid' : 'none';
       historyView.style.display = v === 'history' ? 'block' : 'none';
       profileView.style.display = v === 'profile' ? 'block' : 'none';
+      if (v === 'profile') setTimeout(() => bindSigPad('profSigCanvas'), 60);
     }
 
     async function loadBillingConfig() { const res = await fetch('/api/billing/config'); if (res.ok) billingConfig = await res.json(); }
@@ -898,7 +974,7 @@
       });
     }
 
-    initRegSigPad();
+    bindSigPad('regSigCanvas');
     if (authToken) {
       fetch('/api/me', { headers: { Authorization: `Bearer ${authToken}` } })
         .then(r => r.ok ? r.json() : Promise.reject())
