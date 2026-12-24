@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
+  <meta name="theme-color" content="#6d28d9" />
   <title>QuickReceipt</title>
+  <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='2' width='18' height='20' rx='4' fill='%236d28d9'/%3E%3Cpath d='M7 7.5h10M7 11.5h10M7 15.5h6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://checkout.flutterwave.com/v3.js"></script>
   <style>
     :root {
@@ -91,10 +94,30 @@
     .theme-swatches { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 3px; }
     .swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #94a3b8; cursor: pointer; }
 
-    .logo-picker-box { border: 1px dashed #94a3b8; border-radius: 10px; padding: 9px; background: #f8fafc; }
-    .logo-btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    /* Gemini-style attach menu for Business Logo */
+    .gemini-attach-wrap { position: relative; display: inline-flex; align-items: center; gap: 10px; margin-top: 4px; }
+    .gemini-plus-btn {
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: #0f172a; font-size: 22px; font-weight: 500;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.08); transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .gemini-plus-btn:hover { background: #e2e8f0; }
+    .gemini-plus-btn:active { transform: scale(0.94); }
+    .gemini-menu {
+      display: none; position: absolute; left: 0; bottom: 50px; min-width: 205px;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 6px;
+      box-shadow: 0 12px 32px rgba(15,23,42,0.18); z-index: 60;
+    }
+    .gemini-menu.open { display: grid; gap: 2px; }
+    .gemini-menu-item {
+      display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+      padding: 10px 12px; border: none; background: transparent; border-radius: 12px;
+      font-size: 13.5px; font-weight: 600; color: #0f172a; cursor: pointer;
+    }
+    .gemini-menu-item:hover { background: #f1f5f9; }
+    .logo-thumb { width: 42px; height: 42px; object-fit: contain; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; display: none; }
     .chip-btn { padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .logo-thumb { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; display: none; }
 
     canvas.sig-pad { width: 100%; height: 78px; background: #fff; border: 1px dashed #94a3b8; border-radius: 9px; touch-action: none; display: block; margin-top: 4px; }
 
@@ -107,9 +130,8 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-save { background: #0284c7; color: #fff; }
-    .btn-pdf { background: #0f172a; color: #fff; }
-    .btn-whatsapp { background: #16a34a; color: #fff; }
-    .btn-facebook { background: #1877f2; color: #fff; }
+    .btn-download { background: #0f172a; color: #fff; }
+    .btn-share { background: #16a34a; color: #fff; }
     .btn-secondary { background: #475569; color: #fff; }
     .actions-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 
@@ -224,7 +246,7 @@
     @page { margin: 8mm; }
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { background: #fff !important; }
+      html, body { background: #fff !important; }
       header, .social-banner, .top-nav-tabs, .editor-panel, .actions-bar, .no-print, .modal-backdrop { display: none !important; }
       body.printing-modal #appContainer { display: none !important; }
       body.printing-modal #historyModal {
@@ -234,7 +256,7 @@
         max-width: 100% !important; box-shadow: none !important; padding: 0 !important; max-height: none !important; overflow: visible !important;
       }
       .workspace-grid { display: block !important; }
-      .receipt-paper { border: 1.5px solid var(--primary) !important; box-shadow: none !important; }
+      .receipt-paper { border: 1.5px solid var(--primary) !important; box-shadow: none !important; margin: 0 auto !important; }
     }
   </style>
 </head>
@@ -250,6 +272,7 @@
       <h1>QuickReceipt</h1>
     </div>
     <div class="header-controls">
+      <button type="button" class="lang-btn" id="installAppBtn" onclick="installPWA()">Install</button>
       <button type="button" class="lang-btn" onclick="openLangModal()">🌐 Lang</button>
       <div class="quota-pill" id="quotaPill" style="display:none;">Free: 5/5</div>
       <button class="btn-upgrade-top" id="upgradeTopBtn" style="display:none;" onclick="openPaymentModal()">Upgrade</button>
@@ -310,17 +333,20 @@
 
           <div class="form-group full">
             <label>Business Logo</label>
-            <div class="logo-picker-box">
-              <div class="logo-btn-row">
-                <button type="button" class="chip-btn" onclick="logoFileInput.click()">📁 Device Files</button>
-                <button type="button" class="chip-btn" onclick="logoCameraInput.click()">📷 Camera</button>
-                <button type="button" class="chip-btn" onclick="toggleLogoUrl()">🔗 Image Link</button>
+            <div class="gemini-attach-wrap">
+              <button type="button" class="gemini-plus-btn" onclick="toggleGeminiMenu('regGeminiMenu')" title="Add logo">+</button>
+              <div class="gemini-menu" id="regGeminiMenu">
+                <button type="button" class="gemini-menu-item" onclick="logoCameraInput.click();closeGeminiMenus()"><span>📷</span> Camera</button>
+                <button type="button" class="gemini-menu-item" onclick="logoPhotosInput.click();closeGeminiMenus()"><span>🖼️</span> Photos</button>
+                <button type="button" class="gemini-menu-item" onclick="logoFileInput.click();closeGeminiMenus()"><span>📎</span> Files</button>
+                <button type="button" class="gemini-menu-item" onclick="toggleLogoUrl('reg');closeGeminiMenus()"><span>🔗</span> Image Link</button>
               </div>
-              <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoFile(this,'reg')" />
-              <input type="file" id="logoCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleLogoFile(this,'reg')" />
-              <input type="url" id="logoUrlInput" placeholder="https://..." style="display:none;margin-bottom:6px;" oninput="applyLogoUrl(this.value,'reg')" />
               <img id="regLogoPreview" class="logo-thumb" alt="Logo preview" />
             </div>
+            <input type="file" id="logoCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleLogoFile(this,'reg')" />
+            <input type="file" id="logoPhotosInput" accept="image/*" style="display:none;" onchange="handleLogoFile(this,'reg')" />
+            <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoFile(this,'reg')" />
+            <input type="url" id="logoUrlInput" placeholder="https://..." style="display:none;margin-top:6px;" oninput="applyLogoUrl(this.value,'reg')" />
           </div>
 
           <div class="form-group full">
@@ -427,10 +453,9 @@
 
         <div class="actions-bar notranslate">
           <button type="button" class="btn btn-save" id="saveBtn" onclick="saveDocument()">Save</button>
-          <button type="button" class="btn btn-pdf" id="pdfBtn" onclick="openPdfModal('create')">Download PDF</button>
+          <button type="button" class="btn btn-download" id="downloadBtn" onclick="openDownloadModal('create')">Download</button>
           <button type="button" class="btn btn-secondary" onclick="printCurrentReceipt('create')">Print</button>
-          <button type="button" class="btn btn-whatsapp" id="waBtn" onclick="shareReceipt('whatsapp')">WhatsApp</button>
-          <button type="button" class="btn btn-facebook" id="fbBtn" onclick="shareReceipt('facebook')">Facebook</button>
+          <button type="button" class="btn btn-share" id="shareBtn" onclick="shareReceipt('create')">Share</button>
           <button type="button" class="btn btn-secondary" id="newDocBtn" onclick="resetDoc()">New</button>
         </div>
         <div id="appToast" class="toast"></div>
@@ -477,17 +502,20 @@
         </div>
         <div class="form-group full">
           <label>Update Business Logo</label>
-          <div class="logo-picker-box">
-            <div class="logo-btn-row">
-              <button type="button" class="chip-btn" onclick="profLogoFile.click()">📁 Device Files</button>
-              <button type="button" class="chip-btn" onclick="profLogoCamera.click()">📷 Camera</button>
-              <button type="button" class="chip-btn" onclick="profLogoUrl.style.display = profLogoUrl.style.display==='none'?'block':'none'">🔗 Image Link</button>
+          <div class="gemini-attach-wrap">
+            <button type="button" class="gemini-plus-btn" onclick="toggleGeminiMenu('profGeminiMenu')" title="Add logo">+</button>
+            <div class="gemini-menu" id="profGeminiMenu">
+              <button type="button" class="gemini-menu-item" onclick="profLogoCamera.click();closeGeminiMenus()"><span>📷</span> Camera</button>
+              <button type="button" class="gemini-menu-item" onclick="profLogoPhotos.click();closeGeminiMenus()"><span>🖼️</span> Photos</button>
+              <button type="button" class="gemini-menu-item" onclick="profLogoFile.click();closeGeminiMenus()"><span>📎</span> Files</button>
+              <button type="button" class="gemini-menu-item" onclick="toggleLogoUrl('prof');closeGeminiMenus()"><span>🔗</span> Image Link</button>
             </div>
-            <input type="file" id="profLogoFile" accept="image/*" style="display:none;" onchange="handleLogoFile(this,'prof')" />
-            <input type="file" id="profLogoCamera" accept="image/*" capture="environment" style="display:none;" onchange="handleLogoFile(this,'prof')" />
-            <input type="url" id="profLogoUrl" placeholder="https://..." style="display:none;margin-bottom:6px;" oninput="applyLogoUrl(this.value,'prof')" />
             <img id="profLogoPreview" class="logo-thumb" alt="Profile logo" />
           </div>
+          <input type="file" id="profLogoCamera" accept="image/*" capture="environment" style="display:none;" onchange="handleLogoFile(this,'prof')" />
+          <input type="file" id="profLogoPhotos" accept="image/*" style="display:none;" onchange="handleLogoFile(this,'prof')" />
+          <input type="file" id="profLogoFile" accept="image/*" style="display:none;" onchange="handleLogoFile(this,'prof')" />
+          <input type="url" id="profLogoUrl" placeholder="https://..." style="display:none;margin-top:6px;" oninput="applyLogoUrl(this.value,'prof')" />
         </div>
         <div class="form-group full">
           <label>Update Signature</label>
@@ -517,37 +545,45 @@
     </section>
   </main>
 
-  <div class="modal-backdrop" id="pdfModal">
-    <div class="view-modal-card" style="max-width:380px;">
-      <h3 style="margin-bottom:8px;">Download PDF Settings</h3>
+  <div class="modal-backdrop" id="downloadModal">
+    <div class="view-modal-card" style="max-width:400px;">
+      <h3 style="margin-bottom:10px;">Download Options</h3>
       <div class="form-grid">
-        <div class="form-group">
+        <div class="form-group full">
+          <label>File Format</label>
+          <select id="dlFormat" onchange="togglePaperOptions()">
+            <option value="pdf" selected>PDF Document (.pdf)</option>
+            <option value="image">Image (.png)</option>
+            <option value="excel">Excel Spreadsheet (.xlsx)</option>
+            <option value="word">Word Document (.doc)</option>
+          </select>
+        </div>
+        <div class="form-group" id="dlPaperGroup">
           <label>Paper Size</label>
-          <select id="pdfPaperSize">
+          <select id="dlPaperSize">
             <option value="a4" selected>A4 (210 × 297 mm)</option>
             <option value="letter">Letter (8.5 × 11 in)</option>
             <option value="legal">Legal (8.5 × 14 in)</option>
             <option value="receipt80">Thermal Receipt (80 mm)</option>
           </select>
         </div>
-        <div class="form-group">
+        <div class="form-group" id="dlOrientGroup">
           <label>Orientation</label>
-          <select id="pdfOrientation">
-            <option value="p" selected>Portrait</option>
-            <option value="l">Landscape</option>
+          <select id="dlOrientation">
+            <option value="p" selected>Portrait (Tsayayyiya)</option>
+            <option value="l">Landscape (Kwantacciya)</option>
           </select>
         </div>
       </div>
       <div style="display:flex;gap:8px;margin-top:8px;">
-        <button type="button" class="btn btn-pdf" style="flex:1;" onclick="confirmDownloadPDF()">Download PDF</button>
-        <button type="button" class="btn btn-secondary" onclick="pdfModal.style.display='none'">Cancel</button>
+        <button type="button" class="btn btn-download" style="flex:1;" onclick="confirmDownload()">Download</button>
+        <button type="button" class="btn btn-secondary" onclick="downloadModal.style.display='none'">Cancel</button>
       </div>
     </div>
   </div>
 
   <div class="modal-backdrop" id="langModal">
     <div class="view-modal-card" style="max-width:360px;">
-      <h3 style="margin-bottom:8px;">All Google Translate Languages</h3>
       <input type="text" id="langSearch" placeholder="Search language..." oninput="renderLangList()" style="margin-bottom:8px;" />
       <div id="langList" style="max-height:260px;overflow-y:auto;display:grid;gap:4px;"></div>
       <button class="btn btn-secondary" style="margin-top:10px;width:100%;" onclick="langModal.style.display='none'">Close</button>
@@ -558,10 +594,9 @@
     <div class="view-modal-card">
       <div id="historyModalBody"></div>
       <div class="actions-bar no-print" style="margin-top:12px;">
-        <button class="btn btn-pdf" onclick="openPdfModal('history')">Download PDF</button>
+        <button class="btn btn-download" onclick="openDownloadModal('history')">Download</button>
         <button class="btn btn-secondary" onclick="printCurrentReceipt('history')">Print</button>
-        <button class="btn btn-whatsapp" onclick="shareHistoryReceipt('whatsapp')">WhatsApp</button>
-        <button class="btn btn-facebook" onclick="shareHistoryReceipt('facebook')">Facebook</button>
+        <button class="btn btn-share" onclick="shareReceipt('history')">Share</button>
         <button class="btn btn-secondary" onclick="historyModal.style.display='none'">Close</button>
       </div>
     </div>
@@ -598,7 +633,7 @@
       <div class="plan-features">
         <div>✓ Unlimited receipts & invoices</div>
         <div>✓ Business logo & owner signature</div>
-        <div>✓ Instant PDF & WhatsApp sharing</div>
+        <div>✓ Instant PDF, Image, Excel, Word & Share</div>
       </div>
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn btn-pay-glow" onclick="startFlutterwave()">Pay Now</button>
@@ -658,13 +693,74 @@
     let savedOwnerSig = localStorage.getItem('qr_owner_sig') || '';
     let historyCache = [];
     let selectedHistoryDoc = null;
-    let pdfTarget = 'create';
+    let dlTarget = 'create';
     let isHardLocked = false;
     let modalAutoShown = false;
+    let deferredInstallPrompt = null;
+
+    function formatNumberWithCommas(raw) {
+      const cleaned = String(raw || '').replace(/[^0-9.]/g, '');
+      if (!cleaned) return '';
+      const parts = cleaned.split('.');
+      const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return parts.length > 1 ? `${intPart}.${parts.slice(1).join('')}` : intPart;
+    }
+
+    function parseFormattedNumber(val) {
+      const num = parseFloat(String(val || '').replace(/,/g, ''));
+      return isNaN(num) ? 0 : num;
+    }
+
+    function updateItemNumeric(index, field, inputEl) {
+      const formatted = formatNumberWithCommas(inputEl.value);
+      inputEl.value = formatted;
+      items[index][field] = formatted;
+      updatePreview();
+    }
+
+    function toggleGeminiMenu(id) {
+      const el = document.getElementById(id);
+      const wasOpen = el.classList.contains('open');
+      closeGeminiMenus();
+      if (!wasOpen) el.classList.add('open');
+    }
+    function closeGeminiMenus() {
+      document.querySelectorAll('.gemini-menu').forEach(m => m.classList.remove('open'));
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.gemini-attach-wrap')) closeGeminiMenus();
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.style.display = 'inline-block';
+    });
+
+    async function installPWA() {
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+      if (isStandalone) return alert('QuickReceipt is already installed on this device.');
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        return;
+      }
+      if (isIOS) return alert('On iPhone/iPad (Safari): tap Share, then choose "Add to Home Screen".');
+      alert('Open browser menu (⋮) and choose "Install app" or "Add to Home screen".');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((err) => console.warn('SW error:', err));
+      });
+    }
 
     function buildReceiptHTML(data, elementId) {
       const parsedItems = Array.isArray(data.items) ? data.items : [];
-      const subtotal = parsedItems.reduce((sum, it) => sum + (Number(it.qty || 0) * Number(it.price || 0)), 0);
+      const subtotal = parsedItems.reduce((sum, it) => sum + (parseFormattedNumber(it.qty) * parseFormattedNumber(it.price)), 0);
       const disc = Math.min(100, Math.max(0, Number(data.discountPct || 0)));
       const tax = Math.max(0, Number(data.taxPct || 0));
       const grand = data.grandTotal !== undefined ? Number(data.grandTotal) : (subtotal * (1 - disc / 100)) * (1 + tax / 100);
@@ -700,8 +796,8 @@
               <thead><tr><th>#</th><th>Item</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Total</th></tr></thead>
               <tbody>
                 ${parsedItems.map((it, i) => {
-                  const q = Number(it.qty || 0), p = Number(it.price || 0);
-                  return `<tr><td>${i+1}</td><td>${it.desc||'-'}</td><td class="num">${q}</td><td class="num">${fmtMoney(p, sym)}</td><td class="num">${fmtMoney(q*p, sym)}</td></tr>`;
+                  const q = parseFormattedNumber(it.qty), p = parseFormattedNumber(it.price);
+                  return `<tr><td>${i+1}</td><td>${it.desc||'-'}</td><td class="num">${q.toLocaleString()}</td><td class="num">${fmtMoney(p, sym)}</td><td class="num">${fmtMoney(q*p, sym)}</td></tr>`;
                 }).join('')}
               </tbody>
             </table>
@@ -786,7 +882,10 @@
       syncPaymentCurrency(sym);
       updatePreview();
     }
-    function toggleLogoUrl() { logoUrlInput.style.display = logoUrlInput.style.display === 'none' ? 'block' : 'none'; }
+    function toggleLogoUrl(target) {
+      const el = target === 'prof' ? profLogoUrl : logoUrlInput;
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
     function applyLogoUrl(url, target) {
       const val = (url || '').trim();
       if (target === 'prof') { profLogoData = val; profLogoPreview.src = val; profLogoPreview.style.display = val ? 'block' : 'none'; }
@@ -957,8 +1056,8 @@
       itemsCellsBody.innerHTML = items.map((it, i) => `
         <tr>
           <td><input value="${it.desc}" oninput="items[${i}].desc=this.value;updatePreview()" placeholder="Item" /></td>
-          <td><input type="number" value="${it.qty}" oninput="items[${i}].qty=this.value;updatePreview()" placeholder="1" /></td>
-          <td><input type="number" value="${it.price}" oninput="items[${i}].price=this.value;updatePreview()" placeholder="0" /></td>
+          <td><input type="text" inputmode="decimal" value="${it.qty}" oninput="updateItemNumeric(${i},'qty',this)" placeholder="1" /></td>
+          <td><input type="text" inputmode="decimal" value="${it.price}" oninput="updateItemNumeric(${i},'price',this)" placeholder="0" /></td>
           <td><button type="button" class="btn" style="background:#dc2626;color:#fff;padding:5px 9px;" onclick="removeItem(${i})">X</button></td>
         </tr>
       `).join('');
@@ -972,7 +1071,7 @@
     }
 
     function updatePreview() {
-      const subtotal = items.reduce((sum, it) => sum + (Number(it.qty || 0) * Number(it.price || 0)), 0);
+      const subtotal = items.reduce((sum, it) => sum + (parseFormattedNumber(it.qty) * parseFormattedNumber(it.price)), 0);
       const disc = Math.min(100, Math.max(0, Number(discountPct.value || 0)));
       const tax = Math.max(0, Number(taxPct.value || 0));
       lastGrandTotal = (subtotal * (1 - disc / 100)) * (1 + tax / 100);
@@ -997,10 +1096,110 @@
       }, 'receiptPaper');
     }
 
-    function openPdfModal(target) {
+    function openDownloadModal(target) {
       if (isHardLocked) return openPaymentModal();
-      pdfTarget = target;
-      pdfModal.style.display = 'flex';
+      dlTarget = target;
+      togglePaperOptions();
+      downloadModal.style.display = 'flex';
+    }
+
+    function togglePaperOptions() {
+      const isPdf = dlFormat.value === 'pdf';
+      dlPaperGroup.style.display = isPdf ? 'flex' : 'none';
+      dlOrientGroup.style.display = isPdf ? 'flex' : 'none';
+    }
+
+    function getActiveDocData() {
+      if (dlTarget === 'history' && selectedHistoryDoc) {
+        return {
+          docNumber: selectedHistoryDoc.doc_number || 'receipt',
+          docType: selectedHistoryDoc.doc_type || 'CASH RECEIPT',
+          docDate: selectedHistoryDoc.doc_date || '',
+          bizName: selectedHistoryDoc.biz_name || 'QuickReceipt',
+          custName: selectedHistoryDoc.cust_name || '-',
+          custContact: selectedHistoryDoc.cust_contact || '',
+          currency: selectedHistoryDoc.currency || '$',
+          items: JSON.parse(selectedHistoryDoc.items_json || '[]'),
+          grandTotal: Number(selectedHistoryDoc.grand_total || 0)
+        };
+      }
+      return {
+        docNumber: docNumber.value || 'receipt',
+        docType: docType.value || 'CASH RECEIPT',
+        docDate: docDate.value || '',
+        bizName: (currentUser && currentUser.biz_name) || 'QuickReceipt',
+        custName: custName.value || '-',
+        custContact: custContact.value || '',
+        currency: (currentUser && currentUser.currency) || '$',
+        items: items.map(it => ({ desc: it.desc, qty: parseFormattedNumber(it.qty), price: parseFormattedNumber(it.price) })),
+        grandTotal: lastGrandTotal
+      };
+    }
+
+    async function captureReceiptCanvas(el) {
+      if (typeof html2canvas !== 'function' || !el) return null;
+      return html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: -window.scrollY });
+    }
+
+    async function confirmDownload() {
+      const format = dlFormat.value;
+      const paperSize = dlPaperSize.value;
+      const orientation = dlOrientation.value;
+      const targetEl = document.getElementById(dlTarget === 'history' ? 'modalReceiptPaper' : 'receiptPaper');
+      const d = getActiveDocData();
+      downloadModal.style.display = 'none';
+
+      if (format === 'image') {
+        const canvas = await captureReceiptCanvas(targetEl);
+        if (!canvas) return;
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `${d.docNumber}.png`;
+        a.click();
+        return;
+      }
+
+      if (format === 'excel') {
+        const rows = [
+          [d.bizName, d.docType],
+          ['Receipt #', d.docNumber, 'Date', d.docDate],
+          ['Client', d.custName, 'Contact', d.custContact],
+          [],
+          ['#', 'Item', 'Qty', 'Price', 'Total']
+        ];
+        d.items.forEach((it, idx) => {
+          const q = Number(it.qty || 0), p = Number(it.price || 0);
+          rows.push([idx + 1, it.desc || '-', q, p, q * p]);
+        });
+        rows.push([], ['', '', '', 'Grand Total', d.grandTotal]);
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Receipt');
+        XLSX.writeFile(wb, `${d.docNumber}.xlsx`);
+        return;
+      }
+
+      if (format === 'word') {
+        const htmlContent = `<html><head><meta charset="utf-8"><title>${d.docNumber}</title></head><body>${targetEl ? targetEl.outerHTML : ''}</body></html>`;
+        const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${d.docNumber}.doc`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        return;
+      }
+
+      const canvas = await captureReceiptCanvas(targetEl);
+      if (!canvas || !window.jspdf) return window.print();
+      const { jsPDF } = window.jspdf;
+      const pdfFormat = paperSize === 'receipt80' ? [80, 220] : paperSize;
+      const pdf = new jsPDF(orientation, 'mm', pdfFormat);
+      const margin = paperSize === 'receipt80' ? 3 : 8;
+      const pageW = pdf.internal.pageSize.getWidth() - margin * 2;
+      const pageH = (canvas.height * pageW) / canvas.width;
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', margin, margin, pageW, pageH);
+      pdf.save(`${d.docNumber}-${paperSize}.pdf`);
     }
 
     function printCurrentReceipt(target) {
@@ -1010,47 +1209,36 @@
       setTimeout(() => document.body.classList.remove('printing-modal'), 500);
     }
 
-    async function captureReceiptCanvas(el) {
-      if (typeof html2canvas !== 'function' || !el) return null;
-      return html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: -window.scrollY });
-    }
-
-    async function confirmDownloadPDF() {
-      const targetEl = document.getElementById(pdfTarget === 'history' ? 'modalReceiptPaper' : 'receiptPaper');
-      const paperSize = pdfPaperSize.value;
-      const orientation = pdfOrientation.value;
-      pdfModal.style.display = 'none';
-
-      const canvas = await captureReceiptCanvas(targetEl);
-      if (!canvas || !window.jspdf) return window.print();
-
-      const { jsPDF } = window.jspdf;
-      const format = paperSize === 'receipt80' ? [80, 220] : paperSize;
-      const pdf = new jsPDF(orientation, 'mm', format);
-      const margin = paperSize === 'receipt80' ? 3 : 8;
-      const pageW = pdf.internal.pageSize.getWidth() - margin * 2;
-      const pageH = (canvas.height * pageW) / canvas.width;
-      pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', margin, margin, pageW, pageH);
-      const docNum = (pdfTarget === 'history' && selectedHistoryDoc ? selectedHistoryDoc.doc_number : docNumber.value) || 'receipt';
-      pdf.save(`${docNum}-${paperSize}.pdf`);
-    }
-
-    async function shareReceipt(channel) {
+    async function shareReceipt(target) {
       if (isHardLocked) return openPaymentModal();
-      const canvas = await captureReceiptCanvas(document.getElementById('receiptPaper'));
-      if (canvas && navigator.canShare) {
+      const isHist = target === 'history' && selectedHistoryDoc;
+      const el = document.getElementById(isHist ? 'modalReceiptPaper' : 'receiptPaper');
+      const num = isHist ? selectedHistoryDoc.doc_number : docNumber.value;
+      const total = isHist ? fmtMoney(selectedHistoryDoc.grand_total, selectedHistoryDoc.currency) : fmtMoney(lastGrandTotal);
+      const biz = isHist ? selectedHistoryDoc.biz_name : ((currentUser && currentUser.biz_name) || 'QuickReceipt');
+      const text = `${biz} #${num} | Total: ${total}`;
+
+      const canvas = await captureReceiptCanvas(el);
+      if (canvas && navigator.share) {
         const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
-        const file = new File([blob], `${docNumber.value || 'receipt'}.png`, { type: 'image/png' });
-        if (navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: docNumber.value }); return; } catch {} }
+        const file = new File([blob], `${num || 'receipt'}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file], title: `${biz} #${num}`, text }); return; } catch (e) { return; }
+        }
+        try { await navigator.share({ title: `${biz} #${num}`, text, url: location.href }); return; } catch (e) { return; }
       }
-      const bizName = (currentUser && currentUser.biz_name) || 'QuickReceipt';
-      const txt = encodeURIComponent(`${bizName} #${docNumber.value} | Total: ${fmtMoney(lastGrandTotal)}`);
-      window.open(channel === 'whatsapp' ? `https://wa.me/?text=${txt}` : `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}&quote=${txt}`, '_blank', 'noopener,noreferrer');
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text).catch(() => {});
+        showToast(isHist ? 'appToast' : 'appToast', 'Receipt link copied. Paste anywhere to share.');
+      }
+      alert(text);
     }
 
     async function saveDocument() {
       if (isHardLocked) return openPaymentModal();
-      const cleanItems = items.filter(x => x.desc || Number(x.qty) > 0 || Number(x.price) > 0);
+      const cleanItems = items
+        .map(x => ({ desc: x.desc, qty: parseFormattedNumber(x.qty), price: parseFormattedNumber(x.price) }))
+        .filter(x => x.desc || x.qty > 0 || x.price > 0);
       if (!cleanItems.length) return showToast('appToast', 'Add at least one item first.', true);
       const res = await fetch('/api/documents', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
@@ -1106,19 +1294,6 @@
         signerName: d.seller_name || (currentUser && currentUser.full_name)
       }, 'modalReceiptPaper');
       historyModal.style.display = 'flex';
-    }
-
-    async function shareHistoryReceipt(channel) {
-      if (isHardLocked) return openPaymentModal();
-      const canvas = await captureReceiptCanvas(document.getElementById('modalReceiptPaper'));
-      if (canvas && navigator.canShare) {
-        const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
-        const file = new File([blob], `${selectedHistoryDoc.doc_number || 'receipt'}.png`, { type: 'image/png' });
-        if (navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch {} }
-      }
-      const d = selectedHistoryDoc;
-      const txt = encodeURIComponent(`${d.biz_name} #${d.doc_number} | Total: ${fmtMoney(d.grand_total, d.currency)}`);
-      window.open(channel === 'whatsapp' ? `https://wa.me/?text=${txt}` : `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}&quote=${txt}`, '_blank', 'noopener,noreferrer');
     }
 
     async function saveProfileSettings() {
