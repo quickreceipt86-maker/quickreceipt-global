@@ -12,14 +12,14 @@ const PLANS = {
   monthly: {
     id: 'monthly',
     label: 'Monthly Unlimited',
-    amount: Number(process.env.FLW_MONTHLY_AMOUNT || 2500),
+    amount: Number(process.env.FLW_MONTHLY_AMOUNT || 3500),
     currency: process.env.FLW_CURRENCY || 'NGN',
     days: 30
   },
   yearly: {
     id: 'yearly',
     label: 'Yearly Unlimited',
-    amount: Number(process.env.FLW_YEARLY_AMOUNT || 25000),
+    amount: Number(process.env.FLW_YEARLY_AMOUNT || 35000),
     currency: process.env.FLW_CURRENCY || 'NGN',
     days: 365
   }
@@ -100,7 +100,7 @@ async function initDatabase() {
         biz_contact TEXT DEFAULT '',
         biz_address TEXT DEFAULT '',
         logo_url TEXT DEFAULT '',
-        currency TEXT DEFAULT '₦',
+        currency TEXT DEFAULT '$',
         is_paid INTEGER DEFAULT 0,
         plan_type TEXT DEFAULT '',
         subscription_expires_at TIMESTAMP NULL,
@@ -115,7 +115,7 @@ async function initDatabase() {
 
     const userAlters = [
       `ALTER TABLE users ADD COLUMN IF NOT EXISTS logo_url TEXT DEFAULT ''`,
-      `ALTER TABLE users ADD COLUMN IF NOT EXISTS currency TEXT DEFAULT '₦'`,
+      `ALTER TABLE users ADD COLUMN IF NOT EXISTS currency TEXT DEFAULT '$'`,
       `ALTER TABLE users ADD COLUMN IF NOT EXISTS is_paid INTEGER DEFAULT 0`,
       `ALTER TABLE users ADD COLUMN IF NOT EXISTS plan_type TEXT DEFAULT ''`,
       `ALTER TABLE users ADD COLUMN IF NOT EXISTS subscription_expires_at TIMESTAMP NULL`,
@@ -290,7 +290,7 @@ app.post('/api/auth/register', async (req, res) => {
         (biz_contact || '').trim(),
         (biz_address || '').trim(),
         logo_url || '',
-        currency || '₦'
+        currency || '$'
       ]
     );
 
@@ -435,24 +435,26 @@ app.get('/api/me', requireAuth, async (req, res) => {
 });
 
 app.put('/api/profile/style', requireAuth, async (req, res) => {
-  const { font_family, font_size, text_color, biz_name, biz_contact, biz_address, logo_url, currency } = req.body;
+  const { full_name, font_family, font_size, text_color, biz_name, biz_contact, biz_address, logo_url, currency } = req.body;
   try {
     await pool.query(
       `UPDATE users
-       SET font_family = COALESCE($1, font_family),
-           font_size = COALESCE($2, font_size),
-           text_color = COALESCE($3, text_color),
-           biz_name = COALESCE($4, biz_name),
-           biz_contact = COALESCE($5, biz_contact),
-           biz_address = COALESCE($6, biz_address),
-           logo_url = COALESCE($7, logo_url),
-           currency = COALESCE($8, currency)
-       WHERE id = $9`,
+       SET full_name = COALESCE($1, full_name),
+           font_family = COALESCE($2, font_family),
+           font_size = COALESCE($3, font_size),
+           text_color = COALESCE($4, text_color),
+           biz_name = COALESCE($5, biz_name),
+           biz_contact = COALESCE($6, biz_contact),
+           biz_address = COALESCE($7, biz_address),
+           logo_url = COALESCE($8, logo_url),
+           currency = COALESCE($9, currency)
+       WHERE id = $10`,
       [
+        full_name !== undefined && String(full_name).trim() ? String(full_name).trim() : null,
         font_family || null,
         font_size || null,
         text_color || null,
-        biz_name !== undefined ? String(biz_name).trim() : null,
+        biz_name !== undefined && String(biz_name).trim() ? String(biz_name).trim() : null,
         biz_contact !== undefined ? String(biz_contact).trim() : null,
         biz_address !== undefined ? String(biz_address).trim() : null,
         logo_url !== undefined ? logo_url : null,
@@ -638,7 +640,7 @@ app.post('/api/documents', requireAuth, async (req, res) => {
       req.userId,
       doc_number,
       doc_type,
-      user.currency || '₦',
+      user.currency || '$',
       user.full_name || '',
       user.biz_name,
       user.biz_contact || '',
@@ -704,6 +706,6 @@ app.get('*', (req, res) => {
 
 initDatabase().then(() => {
   app.listen(PORT, () => {
-    console.log(`QuickReceipt Global Server running on port ${PORT}`);
+    console.log(`QuickReceipt Server running on port ${PORT}`);
   });
 });
