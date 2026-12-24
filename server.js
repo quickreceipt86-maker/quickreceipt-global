@@ -2,6 +2,7 @@ const express = require('express');
 const { Pool } = require('pg');
 const cors = require('cors');
 const crypto = require('crypto');
+const fs = require('fs');
 const path = require('path');
 
 const app = express();
@@ -270,7 +271,7 @@ async function verifyFlutterwaveTransaction(transactionId) {
   return data.data;
 }
 
-// Health check (for keeping Render warm / monitoring)
+// Health check
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, time: new Date().toISOString() });
 });
@@ -287,6 +288,22 @@ app.get('/sw.js', (req, res) => {
   res.setHeader('Service-Worker-Allowed', '/');
   res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(__dirname, 'sw.js'));
+});
+
+app.get('/icon-192.png', (req, res) => {
+  const filePath = path.join(__dirname, 'icon-192.png');
+  if (!fs.existsSync(filePath)) return res.status(404).end();
+  res.setHeader('Content-Type', 'image/png');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.sendFile(filePath);
+});
+
+app.get('/icon-512.png', (req, res) => {
+  const filePath = path.join(__dirname, 'icon-512.png');
+  if (!fs.existsSync(filePath)) return res.status(404).end();
+  res.setHeader('Content-Type', 'image/png');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.sendFile(filePath);
 });
 
 app.get('/api/billing/config', (req, res) => {
@@ -698,7 +715,7 @@ app.delete('/api/documents/:id', requireAuth, async (req, res) => {
 
 app.use(express.static(__dirname, { maxAge: '1h' }));
 
-app.get('*', (req, res) => {
+app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
