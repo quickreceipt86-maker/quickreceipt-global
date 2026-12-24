@@ -94,7 +94,6 @@
     .theme-swatches { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 3px; }
     .swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #94a3b8; cursor: pointer; }
 
-    /* Gemini-style attach menu for Business Logo */
     .gemini-attach-wrap { position: relative; display: inline-flex; align-items: center; gap: 10px; margin-top: 4px; }
     .gemini-plus-btn {
       width: 42px; height: 42px; border-radius: 50%; border: 1px solid #cbd5e1;
@@ -355,7 +354,7 @@
             <button type="button" class="chip-btn" style="margin-top:5px;width:fit-content;" onclick="clearSignature('regSigCanvas')">Clear Signature</button>
           </div>
         </div>
-        <button class="btn btn-primary" style="width:100%;" onclick="registerUser()">Create Account</button>
+        <button class="btn btn-primary" id="registerBtn" style="width:100%;" onclick="registerUser()">Create Account</button>
       </div>
 
       <div id="loginForm" style="display:none;">
@@ -369,7 +368,7 @@
             </div>
           </div>
         </div>
-        <button class="btn btn-primary" style="width:100%;" onclick="loginUser()">Sign In</button>
+        <button class="btn btn-primary" id="loginBtn" style="width:100%;" onclick="loginUser()">Sign In</button>
         <button type="button" class="link-btn" onclick="toggleAuthResetBox()">Forgot / Change Password?</button>
 
         <div id="authResetBox" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;">
@@ -576,7 +575,7 @@
         </div>
       </div>
       <div style="display:flex;gap:8px;margin-top:8px;">
-        <button type="button" class="btn btn-download" style="flex:1;" onclick="confirmDownload()">Download</button>
+        <button type="button" class="btn btn-download" id="confirmDownloadBtn" style="flex:1;" onclick="confirmDownload()">Download</button>
         <button type="button" class="btn btn-secondary" onclick="downloadModal.style.display='none'">Cancel</button>
       </div>
     </div>
@@ -758,6 +757,25 @@
       });
     }
 
+    function compressLogoDataUrl(dataUrl, maxSize = 256) {
+      return new Promise((resolve) => {
+        if (!dataUrl || !dataUrl.startsWith('data:image/')) return resolve(dataUrl);
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.8));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
     function buildReceiptHTML(data, elementId) {
       const parsedItems = Array.isArray(data.items) ? data.items : [];
       const subtotal = parsedItems.reduce((sum, it) => sum + (parseFormattedNumber(it.qty) * parseFormattedNumber(it.price)), 0);
@@ -886,8 +904,9 @@
       const el = target === 'prof' ? profLogoUrl : logoUrlInput;
       el.style.display = el.style.display === 'none' ? 'block' : 'none';
     }
-    function applyLogoUrl(url, target) {
-      const val = (url || '').trim();
+    async function applyLogoUrl(url, target) {
+      const raw = (url || '').trim();
+      const val = raw ? await compressLogoDataUrl(raw) : '';
       if (target === 'prof') { profLogoData = val; profLogoPreview.src = val; profLogoPreview.style.display = val ? 'block' : 'none'; }
       else { uploadedLogoData = val; regLogoPreview.src = val; regLogoPreview.style.display = val ? 'block' : 'none'; }
     }
@@ -934,34 +953,46 @@
     function showToast(id, msg, isErr = false) { const el = document.getElementById(id); el.textContent = msg; el.className = 'toast ' + (isErr ? 'error' : 'success'); }
 
     async function registerUser() {
-      const sigData = readSignature('regSigCanvas');
-      if (sigData) { savedOwnerSig = sigData; localStorage.setItem('qr_owner_sig', sigData); }
-      const email = regEmail.value.trim();
-      const res = await fetch('/api/auth/register', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          full_name: regFullName.value.trim(), email, password: regPassword.value,
-          currency: regCurrency.value, biz_name: regBizName.value.trim(),
-          biz_contact: [regBizContact.value.trim(), regEmailRef.value.trim()].filter(Boolean).join(' • '),
-          biz_address: regBizAddress.value.trim(), logo_url: uploadedLogoData
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) return showToast('authToast', data.error || 'Registration failed', true);
-      localStorage.setItem('qr_saved_email', email);
-      onAuth(data);
+      const btn = document.getElementById('registerBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Creating account...'; }
+      try {
+        const sigData = readSignature('regSigCanvas');
+        if (sigData) { savedOwnerSig = sigData; localStorage.setItem('qr_owner_sig', sigData); }
+        const email = regEmail.value.trim();
+        const res = await fetch('/api/auth/register', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            full_name: regFullName.value.trim(), email, password: regPassword.value,
+            currency: regCurrency.value, biz_name: regBizName.value.trim(),
+            biz_contact: [regBizContact.value.trim(), regEmailRef.value.trim()].filter(Boolean).join(' • '),
+            biz_address: regBizAddress.value.trim(), logo_url: uploadedLogoData
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast('authToast', data.error || 'Registration failed', true);
+        localStorage.setItem('qr_saved_email', email);
+        onAuth(data);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Create Account'; }
+      }
     }
 
     async function loginUser() {
-      const email = loginEmail.value.trim();
-      const res = await fetch('/api/auth/login', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password: loginPassword.value })
-      });
-      const data = await res.json();
-      if (!res.ok) return showToast('authToast', data.error || 'Login failed', true);
-      localStorage.setItem('qr_saved_email', email);
-      onAuth(data);
+      const btn = document.getElementById('loginBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
+      try {
+        const email = loginEmail.value.trim();
+        const res = await fetch('/api/auth/login', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: loginPassword.value })
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast('authToast', data.error || 'Login failed', true);
+        localStorage.setItem('qr_saved_email', email);
+        onAuth(data);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Sign In'; }
+      }
     }
 
     async function requestAuthResetCode() {
@@ -1138,68 +1169,75 @@
 
     async function captureReceiptCanvas(el) {
       if (typeof html2canvas !== 'function' || !el) return null;
-      return html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: -window.scrollY });
+      const scale = window.innerWidth < 600 ? 1.25 : 1.6;
+      return html2canvas(el, { scale, useCORS: true, backgroundColor: '#ffffff', logging: false, scrollY: -window.scrollY });
     }
 
     async function confirmDownload() {
-      const format = dlFormat.value;
-      const paperSize = dlPaperSize.value;
-      const orientation = dlOrientation.value;
-      const targetEl = document.getElementById(dlTarget === 'history' ? 'modalReceiptPaper' : 'receiptPaper');
-      const d = getActiveDocData();
-      downloadModal.style.display = 'none';
+      const dlBtn = document.getElementById('confirmDownloadBtn');
+      if (dlBtn) { dlBtn.disabled = true; dlBtn.textContent = 'Preparing...'; }
+      try {
+        const format = dlFormat.value;
+        const paperSize = dlPaperSize.value;
+        const orientation = dlOrientation.value;
+        const targetEl = document.getElementById(dlTarget === 'history' ? 'modalReceiptPaper' : 'receiptPaper');
+        const d = getActiveDocData();
+        downloadModal.style.display = 'none';
 
-      if (format === 'image') {
+        if (format === 'image') {
+          const canvas = await captureReceiptCanvas(targetEl);
+          if (!canvas) return;
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = `${d.docNumber}.png`;
+          a.click();
+          return;
+        }
+
+        if (format === 'excel') {
+          const rows = [
+            [d.bizName, d.docType],
+            ['Receipt #', d.docNumber, 'Date', d.docDate],
+            ['Client', d.custName, 'Contact', d.custContact],
+            [],
+            ['#', 'Item', 'Qty', 'Price', 'Total']
+          ];
+          d.items.forEach((it, idx) => {
+            const q = Number(it.qty || 0), p = Number(it.price || 0);
+            rows.push([idx + 1, it.desc || '-', q, p, q * p]);
+          });
+          rows.push([], ['', '', '', 'Grand Total', d.grandTotal]);
+          const ws = XLSX.utils.aoa_to_sheet(rows);
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, 'Receipt');
+          XLSX.writeFile(wb, `${d.docNumber}.xlsx`);
+          return;
+        }
+
+        if (format === 'word') {
+          const htmlContent = `<html><head><meta charset="utf-8"><title>${d.docNumber}</title></head><body>${targetEl ? targetEl.outerHTML : ''}</body></html>`;
+          const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${d.docNumber}.doc`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+          return;
+        }
+
         const canvas = await captureReceiptCanvas(targetEl);
-        if (!canvas) return;
-        const a = document.createElement('a');
-        a.href = canvas.toDataURL('image/png');
-        a.download = `${d.docNumber}.png`;
-        a.click();
-        return;
+        if (!canvas || !window.jspdf) return window.print();
+        const { jsPDF } = window.jspdf;
+        const pdfFormat = paperSize === 'receipt80' ? [80, 220] : paperSize;
+        const pdf = new jsPDF(orientation, 'mm', pdfFormat);
+        const margin = paperSize === 'receipt80' ? 3 : 8;
+        const pageW = pdf.internal.pageSize.getWidth() - margin * 2;
+        const pageH = (canvas.height * pageW) / canvas.width;
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', margin, margin, pageW, pageH);
+        pdf.save(`${d.docNumber}-${paperSize}.pdf`);
+      } finally {
+        if (dlBtn) { dlBtn.disabled = false; dlBtn.textContent = 'Download'; }
       }
-
-      if (format === 'excel') {
-        const rows = [
-          [d.bizName, d.docType],
-          ['Receipt #', d.docNumber, 'Date', d.docDate],
-          ['Client', d.custName, 'Contact', d.custContact],
-          [],
-          ['#', 'Item', 'Qty', 'Price', 'Total']
-        ];
-        d.items.forEach((it, idx) => {
-          const q = Number(it.qty || 0), p = Number(it.price || 0);
-          rows.push([idx + 1, it.desc || '-', q, p, q * p]);
-        });
-        rows.push([], ['', '', '', 'Grand Total', d.grandTotal]);
-        const ws = XLSX.utils.aoa_to_sheet(rows);
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'Receipt');
-        XLSX.writeFile(wb, `${d.docNumber}.xlsx`);
-        return;
-      }
-
-      if (format === 'word') {
-        const htmlContent = `<html><head><meta charset="utf-8"><title>${d.docNumber}</title></head><body>${targetEl ? targetEl.outerHTML : ''}</body></html>`;
-        const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `${d.docNumber}.doc`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-        return;
-      }
-
-      const canvas = await captureReceiptCanvas(targetEl);
-      if (!canvas || !window.jspdf) return window.print();
-      const { jsPDF } = window.jspdf;
-      const pdfFormat = paperSize === 'receipt80' ? [80, 220] : paperSize;
-      const pdf = new jsPDF(orientation, 'mm', pdfFormat);
-      const margin = paperSize === 'receipt80' ? 3 : 8;
-      const pageW = pdf.internal.pageSize.getWidth() - margin * 2;
-      const pageH = (canvas.height * pageW) / canvas.width;
-      pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', margin, margin, pageW, pageH);
-      pdf.save(`${d.docNumber}-${paperSize}.pdf`);
     }
 
     function printCurrentReceipt(target) {
@@ -1229,7 +1267,7 @@
       }
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(text).catch(() => {});
-        showToast(isHist ? 'appToast' : 'appToast', 'Receipt link copied. Paste anywhere to share.');
+        showToast('appToast', 'Receipt details copied. Paste anywhere to share.');
       }
       alert(text);
     }
