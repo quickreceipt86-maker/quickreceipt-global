@@ -28,11 +28,14 @@ const PLANS = {
 };
 
 app.use(cors());
-app.use(express.json({ limit: '8mb' }));
+app.use(express.json({ limit: '5mb' }));
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false
+  ssl: process.env.DATABASE_URL ? { rejectUnauthorized: false } : false,
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000
 });
 
 function hashPassword(password) {
@@ -161,7 +164,8 @@ async function initDatabase() {
       `ALTER TABLE documents ADD COLUMN IF NOT EXISTS seller_name TEXT DEFAULT ''`,
       `ALTER TABLE documents ADD COLUMN IF NOT EXISTS logo_url TEXT DEFAULT ''`,
       `ALTER TABLE documents ADD COLUMN IF NOT EXISTS signature_data TEXT DEFAULT ''`,
-      `ALTER TABLE documents ADD COLUMN IF NOT EXISTS notes TEXT DEFAULT ''`
+      `ALTER TABLE documents ADD COLUMN IF NOT EXISTS notes TEXT DEFAULT ''`,
+      `CREATE INDEX IF NOT EXISTS idx_documents_user_id ON documents(user_id)`
     ];
     for (const q of docAlters) {
       await safeAlter(q);
@@ -266,9 +270,15 @@ async function verifyFlutterwaveTransaction(transactionId) {
   return data.data;
 }
 
+// Health check (for keeping Render warm / monitoring)
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true, time: new Date().toISOString() });
+});
+
 // PWA files with proper headers
 app.get('/manifest.json', (req, res) => {
   res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
   res.sendFile(path.join(__dirname, 'manifest.json'));
 });
 
@@ -302,7 +312,8 @@ app.post('/api/auth/register', async (req, res) => {
     const inserted = await pool.query(
       `INSERT INTO users (full_name, email, password_hash, biz_name, biz_contact, biz_address, logo_url, currency, is_paid)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 0)
-       RETURNING id`,
+       RETURNING id, full_name, email, biz_name, biz_contact, biz_address, logo_url, currency,
+                 is_paid, plan_type, billing_mode, subscription_expires_at, font_family, font_size, text_color`,
       [
         full_name.trim(),
         normalizedEmail,
@@ -315,11 +326,7 @@ app.post('/api/auth/register', async (req, res) => {
       ]
     );
 
-    const newId = inserted.rows[0].id;
-    const userRes = await pool.query('SELECT * FROM users WHERE id = $1', [newId]);
-    const user = { ...userRes.rows[0] };
-    delete user.password_hash;
-    delete user.reset_code_hash;
+    const user = { ...inserted.rows[0] };
     user.has_active_sub = isSubscriptionActive(user);
 
     const token = createToken(user.id);
@@ -382,9 +389,6 @@ app.post('/api/auth/forgot-password', async (req, res) => {
     const code = String(Math.floor(100000 + Math.random() * 900000));
     const codeHash = hashPassword(code);
     const expiresAt = new Date(Date.now() + 20 * 60 * 1000).toISOString();
-
-    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_hash TEXT DEFAULT ''`);
-    await safeAlter(`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code_expires TIMESTAMP NULL`);
 
     await pool.query(
       'UPDATE users SET reset_code_hash = $1, reset_code_expires = $2 WHERE id = $3',
@@ -692,7 +696,7 @@ app.delete('/api/documents/:id', requireAuth, async (req, res) => {
   }
 });
 
-app.use(express.static(__dirname));
+app.use(express.static(__dirname, { maxAge: '1h' }));
 
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
