@@ -266,6 +266,19 @@ async function verifyFlutterwaveTransaction(transactionId) {
   return data.data;
 }
 
+// PWA files with proper headers
+app.get('/manifest.json', (req, res) => {
+  res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+  res.sendFile(path.join(__dirname, 'manifest.json'));
+});
+
+app.get('/sw.js', (req, res) => {
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  res.setHeader('Service-Worker-Allowed', '/');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.sendFile(path.join(__dirname, 'sw.js'));
+});
+
 app.get('/api/billing/config', (req, res) => {
   res.json({
     public_key: process.env.FLW_PUBLIC_KEY || '',
