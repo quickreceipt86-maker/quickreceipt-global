@@ -28,7 +28,7 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #fff; padding: 9px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
     }
     .brand { display: flex; align-items: center; gap: 6px; min-width: 0; flex-shrink: 1; }
     .app-icon-svg { width: 30px; height: 30px; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -101,8 +101,9 @@
     table.input-cells-grid th, table.input-cells-grid td { border: 1px solid var(--cell-border); padding: 5px; }
     table.input-cells-grid th { background: #e2e8f0; text-align: left; }
 
-    .btn { padding: 8px 13px; border-radius: 999px; border: none; font-weight: 800; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn { padding: 8px 13px; border-radius: 999px; border: none; font-weight: 800; cursor: pointer; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: transform 0.15s ease; }
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-save { background: #0284c7; color: #fff; }
     .btn-pdf { background: #0f172a; color: #fff; }
@@ -111,7 +112,10 @@
     .btn-secondary { background: #475569; color: #fff; }
     .actions-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 
-    .paywall-banner { display: none; background: #fef3c7; border: 1.5px solid #f59e0b; color: #78350f; padding: 11px; border-radius: 10px; margin-bottom: 12px; font-size: 12px; }
+    .paywall-banner {
+      display: none; background: #fff7ed; border: 2px solid #ea580c; color: #7c2d12;
+      padding: 13px; border-radius: 12px; margin-bottom: 12px; font-size: 12.5px; text-align: center;
+    }
 
     .receipt-paper { position: relative; overflow: hidden; background: #fff; border: 1.5px solid var(--primary); border-radius: 14px; padding: 16px; width: 100%; }
     .receipt-top-ribbon { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--primary-dark), var(--primary), #f59e0b); }
@@ -136,14 +140,54 @@
     .history-card { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 12px; padding: 12px; font-size: 12px; cursor: pointer; }
     .history-card:hover { border-color: var(--primary); }
 
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.72); align-items: center; justify-content: center; padding: 12px; z-index: 100; overflow-y: auto; }
-    .modal-premium { background: linear-gradient(160deg, #0f172a 0%, #4c1d95 55%, #0f172a 100%); color: #fff; max-width: 450px; width: 100%; border-radius: 20px; padding: 20px; }
-    .plan-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
-    .plan-card { position: relative; border: 1.5px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); border-radius: 14px; padding: 12px; cursor: pointer; }
-    .plan-card.selected { border-color: #c4b5fd; background: rgba(139,92,246,0.3); }
-    .best-badge { position: absolute; top: -10px; right: 8px; background: #f59e0b; color: #fff; font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px; }
-    .plan-price { font-size: 19px; font-weight: 900; color: #ddd6fe; margin: 4px 0; }
-    .btn-pay-glow { background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff; flex: 1; padding: 10px 14px; font-size: 13px; font-weight: 900; }
+    @keyframes modalRise {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(15,23,42,0.78); backdrop-filter: blur(5px);
+      align-items: center; justify-content: center; padding: 14px; z-index: 200; overflow-y: auto;
+    }
+    .modal-premium {
+      background: linear-gradient(155deg, #1e1b4b 0%, var(--primary-dark) 52%, #0f172a 100%);
+      color: #fff; max-width: 440px; width: 100%; border-radius: 22px; padding: 22px 18px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+      animation: modalRise 0.28s ease-out;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+    .modal-close-x {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+      width: 30px; height: 30px; border-radius: 50%; font-weight: 900; cursor: pointer; flex-shrink: 0;
+    }
+    .plan-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+    @media (max-width: 400px) { .plan-options { grid-template-columns: 1fr; } }
+    .plan-card {
+      position: relative; border: 1.5px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 14px 12px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .plan-card.selected {
+      border-color: #fbbf24; background: rgba(255,255,255,0.16);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28); transform: translateY(-2px);
+    }
+    .best-badge {
+      position: absolute; top: -10px; right: 10px;
+      background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff;
+      font-size: 9px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      animation: floatBadge 2.2s ease-in-out infinite;
+    }
+    .plan-price { font-size: 21px; font-weight: 900; color: #fde68a; margin: 4px 0; }
+    .plan-features { font-size: 11.5px; color: #e2e8f0; display: grid; gap: 5px; margin-bottom: 14px; }
+    .btn-pay-glow {
+      background: linear-gradient(90deg, #f59e0b, #ea580c); color: #fff; flex: 1;
+      padding: 11px 14px; font-size: 13px; font-weight: 900; box-shadow: 0 8px 20px rgba(234,88,12,0.45);
+    }
 
     .view-modal-card { background: #fff; max-width: 540px; width: 100%; border-radius: 16px; padding: 14px; max-height: 92vh; overflow-y: auto; }
     .toast { margin-top: 8px; padding: 8px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; display: none; }
@@ -315,8 +359,8 @@
     <div class="workspace-grid" id="createView">
       <section class="panel editor-panel">
         <div class="paywall-banner" id="paywallBanner">
-          <strong>Free limit reached (5/5 used).</strong> Upgrade to Monthly or Yearly to continue.
-          <div style="margin-top:7px;"><button class="btn btn-pay-glow" onclick="openPaymentModal()">Upgrade Now</button></div>
+          <strong>LOCKED: Free limit reached (5/5 used).</strong> Choose Monthly or Yearly to unlock and continue.
+          <div style="margin-top:8px;"><button type="button" class="btn btn-pay-glow" onclick="openPaymentModal()">Upgrade Now</button></div>
         </div>
 
         <div class="form-grid">
@@ -337,7 +381,7 @@
           <thead><tr><th>Item / Description</th><th>Qty</th><th>Price</th><th>Action</th></tr></thead>
           <tbody id="itemsCellsBody"></tbody>
         </table>
-        <button type="button" class="btn btn-primary" style="margin-top:6px;" onclick="addItemRow()">+ Add Item</button>
+        <button type="button" class="btn btn-primary" id="addItemBtn" style="margin-top:6px;" onclick="addItemRow()">+ Add Item</button>
 
         <div class="form-grid" style="margin-top:10px;">
           <div class="form-group"><label>Discount (%)</label><input type="number" id="discountPct" value="0" oninput="updatePreview()" /></div>
@@ -346,10 +390,10 @@
 
         <div class="actions-bar notranslate">
           <button type="button" class="btn btn-save" id="saveBtn" onclick="saveDocument()">Save</button>
-          <button type="button" class="btn btn-pdf" onclick="downloadPDF()">Download PDF</button>
-          <button type="button" class="btn btn-whatsapp" onclick="shareReceipt('whatsapp')">WhatsApp</button>
-          <button type="button" class="btn btn-facebook" onclick="shareReceipt('facebook')">Facebook</button>
-          <button type="button" class="btn btn-secondary" onclick="resetDoc()">New</button>
+          <button type="button" class="btn btn-pdf" id="pdfBtn" onclick="downloadPDF()">Download PDF</button>
+          <button type="button" class="btn btn-whatsapp" id="waBtn" onclick="shareReceipt('whatsapp')">WhatsApp</button>
+          <button type="button" class="btn btn-facebook" id="fbBtn" onclick="shareReceipt('facebook')">Facebook</button>
+          <button type="button" class="btn btn-secondary" id="newDocBtn" onclick="resetDoc()">New</button>
         </div>
         <div id="appToast" class="toast"></div>
       </section>
@@ -502,8 +546,13 @@
 
   <div class="modal-backdrop" id="paymentModal">
     <div class="modal-premium">
-      <h3>Upgrade QuickReceipt</h3>
-      <p style="font-size:12px;color:#e2e8f0;">Unlock unlimited receipts, custom themes, logos, and PDF exports.</p>
+      <div class="modal-head">
+        <div>
+          <h3>Upgrade QuickReceipt</h3>
+          <p style="font-size:12px;color:#e2e8f0;">Choose Monthly or Yearly to unlock unlimited receipts.</p>
+        </div>
+        <button type="button" class="modal-close-x" onclick="closePaymentModal()">✕</button>
+      </div>
       <div class="plan-options">
         <div class="plan-card" id="planMonthly" onclick="selectPlan('monthly')">
           <div style="font-size:12px;font-weight:800;">Monthly</div>
@@ -517,9 +566,14 @@
           <div style="font-size:10.5px;color:#cbd5e1;">₦35,000 / 365 days</div>
         </div>
       </div>
+      <div class="plan-features">
+        <div>✓ Unlimited receipts & invoices</div>
+        <div>✓ Business logo & owner signature</div>
+        <div>✓ Instant PDF & WhatsApp sharing</div>
+      </div>
       <div style="display:flex;gap:8px;">
-        <button class="btn btn-pay-glow" onclick="startFlutterwave()">Pay Now</button>
-        <button class="btn btn-secondary" onclick="closePaymentModal()">Close</button>
+        <button type="button" class="btn btn-pay-glow" onclick="startFlutterwave()">Pay Now</button>
+        <button type="button" class="btn btn-secondary" onclick="closePaymentModal()">Close</button>
       </div>
       <div id="paymentToast" class="toast"></div>
     </div>
@@ -563,6 +617,8 @@
     let savedOwnerSig = localStorage.getItem('qr_owner_sig') || '';
     let historyCache = [];
     let selectedHistoryDoc = null;
+    let isHardLocked = false;
+    let modalAutoShown = false;
 
     function togglePass(inputId, btn) {
       const el = document.getElementById(inputId);
@@ -694,6 +750,7 @@
     function onAuth(data) {
       authToken = data.token; localStorage.setItem('qr_token', authToken);
       currentUser = data.user; docsUsed = Number(data.docs_used || 0); freeLimit = Number(data.free_limit || 5);
+      modalAutoShown = false;
       authWrapper.style.display = 'none'; appContainer.style.display = 'block';
       logoutBtn.style.display = quotaPill.style.display = upgradeTopBtn.style.display = 'inline-block';
 
@@ -729,13 +786,25 @@
     function updateQuotaUI() {
       const paid = Boolean(currentUser && (currentUser.has_active_sub || Number(currentUser.is_paid) === 1));
       const remaining = Math.max(0, freeLimit - docsUsed);
+      isHardLocked = !paid && remaining === 0;
+
       quotaPill.textContent = paid ? 'PRO' : `Free: ${remaining}/${freeLimit}`;
       statDocsCount.textContent = `${docsUsed} Receipts`;
-      paywallBanner.style.display = (!paid && remaining === 0) ? 'block' : 'none';
-      saveBtn.disabled = (!paid && remaining === 0);
+      paywallBanner.style.display = isHardLocked ? 'block' : 'none';
+
+      document.querySelectorAll('.editor-panel input, .editor-panel select, .editor-panel button').forEach(el => {
+        if (el.closest('#paywallBanner')) return;
+        el.disabled = isHardLocked;
+      });
+
+      if (isHardLocked && !modalAutoShown) {
+        modalAutoShown = true;
+        openPaymentModal();
+      }
     }
 
     function resetDoc() {
+      if (isHardLocked) return openPaymentModal();
       docNumber.value = 'QR-' + Math.floor(100000 + Math.random() * 900000);
       docDate.value = new Date().toISOString().split('T')[0];
       custName.value = custContact.value = '';
@@ -753,8 +822,8 @@
         </tr>
       `).join('');
     }
-    function addItemRow() { items.push({ desc: '', qty: '', price: '' }); renderItems(); }
-    function removeItem(i) { if (items.length > 1) { items.splice(i, 1); renderItems(); updatePreview(); } }
+    function addItemRow() { if (isHardLocked) return openPaymentModal(); items.push({ desc: '', qty: '', price: '' }); renderItems(); }
+    function removeItem(i) { if (isHardLocked) return openPaymentModal(); if (items.length > 1) { items.splice(i, 1); renderItems(); updatePreview(); } }
 
     function fmtMoney(n, sym) {
       const s = sym || (currentUser && currentUser.currency) || '$';
@@ -800,6 +869,7 @@
     }
 
     async function downloadPDF() {
+      if (isHardLocked) return openPaymentModal();
       const canvas = await captureReceiptCanvas(receiptPaper);
       if (!canvas || !window.jspdf) return window.print();
       const { jsPDF } = window.jspdf;
@@ -811,6 +881,7 @@
     }
 
     async function shareReceipt(channel) {
+      if (isHardLocked) return openPaymentModal();
       const canvas = await captureReceiptCanvas(receiptPaper);
       if (canvas && navigator.canShare) {
         const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
@@ -822,6 +893,7 @@
     }
 
     async function saveDocument() {
+      if (isHardLocked) return openPaymentModal();
       const cleanItems = items.filter(x => x.desc || Number(x.qty) > 0 || Number(x.price) > 0);
       if (!cleanItems.length) return showToast('appToast', 'Add at least one item first.', true);
       const res = await fetch('/api/documents', {
@@ -890,6 +962,7 @@
     }
 
     async function shareHistoryReceipt(channel) {
+      if (isHardLocked) return openPaymentModal();
       const el = document.getElementById('modalReceiptPaper');
       const canvas = el ? await captureReceiptCanvas(el) : null;
       if (canvas && navigator.canShare) {
@@ -909,6 +982,7 @@
       const res = await fetch('/api/profile/style', {
         method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
         body: JSON.stringify({
+          full_name: profFullName.value.trim(),
           biz_name: profBizName.value.trim(),
           biz_contact: contact,
           biz_address: profBizAddress.value.trim(),
@@ -918,7 +992,7 @@
       });
       const data = await res.json();
       if (!res.ok) return showToast('profileToast', data.error || 'Failed', true);
-      currentUser = { ...data.user, full_name: profFullName.value.trim() || data.user.full_name };
+      currentUser = data.user;
       syncProfileBanner(); updatePreview(); showToast('profileToast', 'Profile, logo & signature updated.');
     }
 
@@ -968,7 +1042,7 @@
             body: JSON.stringify({ transaction_id: resData.transaction_id, plan_type: selectedPlan })
           });
           const out = await r.json();
-          if (r.ok) { currentUser = out.user; updateQuotaUI(); closePaymentModal(); }
+          if (r.ok) { currentUser = out.user; modalAutoShown = false; updateQuotaUI(); closePaymentModal(); }
           else showToast('paymentToast', out.error || 'Verification failed', true);
         }
       });
