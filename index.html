@@ -10,7 +10,6 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='2' width='18' height='20' rx='4' fill='%236d28d9'/%3E%3Cpath d='M7 7.5h10M7 11.5h10M7 15.5h6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://checkout.flutterwave.com/v3.js"></script>
   <style>
     :root {
@@ -544,8 +543,8 @@
     </section>
   </main>
 
-  <div class="modal-backdrop" id="downloadModal">
-    <div class="view-modal-card" style="max-width:400px;">
+  <div class="modal-backdrop" id="downloadModal" style="z-index:350;">
+    <div class="view-modal-card" style="max-width:420px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h3>Download Options</h3>
         <button type="button" class="chip-btn" onclick="downloadModal.style.display='none'">✕</button>
@@ -556,24 +555,30 @@
           <select id="dlFormat" onchange="togglePaperOptions()">
             <option value="pdf" selected>PDF Document (.pdf)</option>
             <option value="image">Image (.png)</option>
-            <option value="excel">Excel Spreadsheet (.xlsx)</option>
-            <option value="word">Word Document (.doc)</option>
           </select>
         </div>
         <div class="form-group" id="dlPaperGroup">
           <label>Paper Size</label>
           <select id="dlPaperSize">
             <option value="a4" selected>A4 (210 × 297 mm)</option>
+            <option value="a3">A3 (297 × 420 mm)</option>
+            <option value="a5">A5 (148 × 210 mm)</option>
+            <option value="a6">A6 (105 × 148 mm)</option>
             <option value="letter">Letter (8.5 × 11 in)</option>
             <option value="legal">Legal (8.5 × 14 in)</option>
+            <option value="tabloid">Tabloid (11 × 17 in)</option>
+            <option value="executive">Executive (7.25 × 10.5 in)</option>
+            <option value="b4">B4 (250 × 353 mm)</option>
+            <option value="b5">B5 (176 × 250 mm)</option>
             <option value="receipt80">Thermal Receipt (80 mm)</option>
+            <option value="receipt58">Thermal Receipt (58 mm)</option>
           </select>
         </div>
         <div class="form-group" id="dlOrientGroup">
           <label>Orientation</label>
           <select id="dlOrientation">
-            <option value="p" selected>Portrait (Tsayayyiya)</option>
-            <option value="l">Landscape (Kwantacciya)</option>
+            <option value="p" selected>Portrait</option>
+            <option value="l">Landscape</option>
           </select>
         </div>
       </div>
@@ -581,6 +586,7 @@
         <button type="button" class="btn btn-download" id="confirmDownloadBtn" style="flex:1;" onclick="confirmDownload()">Download</button>
         <button type="button" class="btn btn-secondary" onclick="downloadModal.style.display='none'">Cancel</button>
       </div>
+      <div id="downloadToast" class="toast"></div>
     </div>
   </div>
 
@@ -635,7 +641,7 @@
       <div class="plan-features">
         <div>✓ Unlimited receipts & invoices</div>
         <div>✓ Business logo & owner signature</div>
-        <div>✓ Instant PDF, Image, Excel, Word & Share</div>
+        <div>✓ Instant PDF, Image & Share</div>
       </div>
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn btn-pay-glow" onclick="startFlutterwave()">Pay Now</button>
@@ -1133,6 +1139,8 @@
     function openDownloadModal(target) {
       if (isHardLocked) return openPaymentModal();
       dlTarget = target;
+      const dlToast = document.getElementById('downloadToast');
+      if (dlToast) { dlToast.className = 'toast'; dlToast.textContent = ''; }
       togglePaperOptions();
       downloadModal.style.display = 'flex';
     }
@@ -1141,6 +1149,24 @@
       const isPdf = dlFormat.value === 'pdf';
       dlPaperGroup.style.display = isPdf ? 'flex' : 'none';
       dlOrientGroup.style.display = isPdf ? 'flex' : 'none';
+    }
+
+    function getPdfFormat(paperSize) {
+      const sizes = {
+        a3: 'a3',
+        a4: 'a4',
+        a5: 'a5',
+        a6: 'a6',
+        letter: 'letter',
+        legal: 'legal',
+        tabloid: 'tabloid',
+        executive: [184.15, 266.7],
+        b4: [250, 353],
+        b5: [176, 250],
+        receipt80: [80, 220],
+        receipt58: [58, 220]
+      };
+      return sizes[paperSize] || 'a4';
     }
 
     function getActiveDocData() {
@@ -1204,70 +1230,49 @@
 
     async function confirmDownload() {
       const dlBtn = document.getElementById('confirmDownloadBtn');
-      if (dlBtn) { dlBtn.disabled = true; dlBtn.textContent = 'Preparing...'; }
+      const dlToast = document.getElementById('downloadToast');
+      if (dlToast) { dlToast.className = 'toast'; dlToast.textContent = ''; }
+      if (dlBtn) { dlBtn.disabled = true; dlBtn.textContent = 'Downloading...'; }
       try {
         const format = dlFormat.value;
         const paperSize = dlPaperSize.value;
         const orientation = dlOrientation.value;
         const targetEl = document.getElementById(dlTarget === 'history' ? 'modalReceiptPaper' : 'receiptPaper');
         const d = getActiveDocData();
-        downloadModal.style.display = 'none';
-        showToast('appToast', `Preparing ${d.docNumber} (${format.toUpperCase()})...`);
+
+        if (!targetEl) {
+          showToast('downloadToast', 'Receipt preview not found.', true);
+          return;
+        }
 
         if (format === 'image') {
           const canvas = await captureReceiptCanvas(targetEl);
           if (!canvas) {
-            showToast('appToast', 'Could not render image. Try Print / Save as PDF.', true);
+            showToast('downloadToast', 'Could not generate image. Please try again.', true);
             return;
           }
           triggerBlobDownload(canvas.toDataURL('image/png'), `${d.docNumber}.png`);
           showToast('appToast', `Downloaded ${d.docNumber}.png`);
-          return;
-        }
-
-        if (format === 'excel') {
-          const rows = [
-            [d.bizName, d.docType],
-            ['Receipt #', d.docNumber, 'Date', d.docDate],
-            ['Client', d.custName, 'Contact', d.custContact],
-            [],
-            ['#', 'Item', 'Qty', 'Price', 'Total']
-          ];
-          d.items.forEach((it, idx) => {
-            const q = Number(it.qty || 0), p = Number(it.price || 0);
-            rows.push([idx + 1, it.desc || '-', q, p, q * p]);
-          });
-          rows.push([], ['', '', '', 'Grand Total', d.grandTotal]);
-          const ws = XLSX.utils.aoa_to_sheet(rows);
-          const wb = XLSX.utils.book_new();
-          XLSX.utils.book_append_sheet(wb, ws, 'Receipt');
-          XLSX.writeFile(wb, `${d.docNumber}.xlsx`);
-          showToast('appToast', `Downloaded ${d.docNumber}.xlsx`);
-          return;
-        }
-
-        if (format === 'word') {
-          const htmlContent = `<html><head><meta charset="utf-8"><title>${d.docNumber}</title></head><body>${targetEl ? targetEl.outerHTML : ''}</body></html>`;
-          const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
-          triggerBlobDownload(blob, `${d.docNumber}.doc`);
-          showToast('appToast', `Downloaded ${d.docNumber}.doc`);
+          downloadModal.style.display = 'none';
           return;
         }
 
         const canvas = await captureReceiptCanvas(targetEl);
         if (!canvas || !window.jspdf) {
-          showToast('appToast', 'PDF library fallback: opening print dialog.', true);
+          showToast('downloadToast', 'PDF generator unavailable. Opening print dialog.', true);
           return window.print();
         }
         const { jsPDF } = window.jspdf;
-        const pdfFormat = paperSize === 'receipt80' ? [80, 220] : paperSize;
+        const pdfFormat = getPdfFormat(paperSize);
         const pdf = new jsPDF(orientation, 'mm', pdfFormat);
-        const margin = paperSize === 'receipt80' ? 3 : 8;
+        const isThermal = paperSize === 'receipt80' || paperSize === 'receipt58';
+        const margin = isThermal ? 3 : 8;
         const pageW = pdf.internal.pageSize.getWidth() - margin * 2;
         const pageH = (canvas.height * pageW) / canvas.width;
-        pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', margin, margin, pageW, pageH);
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', margin, margin, pageW, pageH);
         pdf.save(`${d.docNumber}-${paperSize}.pdf`);
         showToast('appToast', `Downloaded ${d.docNumber}-${paperSize}.pdf`);
+        downloadModal.style.display = 'none';
       } finally {
         if (dlBtn) { dlBtn.disabled = false; dlBtn.textContent = 'Download'; }
       }
