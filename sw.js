@@ -1,5 +1,5 @@
-const CACHE_NAME = 'quickreceipt-pwa-v1';
-const ASSETS = ['/', '/index.html', '/manifest.json'];
+const CACHE_NAME = 'quickreceipt-pwa-v2';
+const ASSETS = ['/', '/index.html', '/manifest.json', '/icon-192.jpeg', '/icon-512.jpeg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
