@@ -290,18 +290,18 @@ app.get('/sw.js', (req, res) => {
   res.sendFile(path.join(__dirname, 'sw.js'));
 });
 
-app.get('/icon-192.png', (req, res) => {
-  const filePath = path.join(__dirname, 'icon-192.png');
+app.get('/icon-192.jpeg', (req, res) => {
+  const filePath = path.join(__dirname, 'icon-192.jpeg');
   if (!fs.existsSync(filePath)) return res.status(404).end();
-  res.setHeader('Content-Type', 'image/png');
+  res.setHeader('Content-Type', 'image/jpeg');
   res.setHeader('Cache-Control', 'public, max-age=86400');
   res.sendFile(filePath);
 });
 
-app.get('/icon-512.png', (req, res) => {
-  const filePath = path.join(__dirname, 'icon-512.png');
+app.get('/icon-512.jpeg', (req, res) => {
+  const filePath = path.join(__dirname, 'icon-512.jpeg');
   if (!fs.existsSync(filePath)) return res.status(404).end();
-  res.setHeader('Content-Type', 'image/png');
+  res.setHeader('Content-Type', 'image/jpeg');
   res.setHeader('Cache-Control', 'public, max-age=86400');
   res.sendFile(filePath);
 });
