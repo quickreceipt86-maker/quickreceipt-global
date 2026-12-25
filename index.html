@@ -546,7 +546,10 @@
 
   <div class="modal-backdrop" id="downloadModal">
     <div class="view-modal-card" style="max-width:400px;">
-      <h3 style="margin-bottom:10px;">Download Options</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>Download Options</h3>
+        <button type="button" class="chip-btn" onclick="downloadModal.style.display='none'">✕</button>
+      </div>
       <div class="form-grid">
         <div class="form-group full">
           <label>File Format</label>
@@ -1169,8 +1172,34 @@
 
     async function captureReceiptCanvas(el) {
       if (typeof html2canvas !== 'function' || !el) return null;
-      const scale = window.innerWidth < 600 ? 1.25 : 1.6;
-      return html2canvas(el, { scale, useCORS: true, backgroundColor: '#ffffff', logging: false, scrollY: -window.scrollY });
+      const scale = window.innerWidth < 600 ? 1.25 : 1.5;
+      try {
+        return await html2canvas(el, {
+          scale,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: '#ffffff',
+          logging: false,
+          scrollY: -window.scrollY
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    function triggerBlobDownload(blobOrDataUrl, filename) {
+      const a = document.createElement('a');
+      if (typeof blobOrDataUrl === 'string') {
+        a.href = blobOrDataUrl;
+      } else {
+        const url = URL.createObjectURL(blobOrDataUrl);
+        a.href = url;
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
 
     async function confirmDownload() {
@@ -1183,14 +1212,16 @@
         const targetEl = document.getElementById(dlTarget === 'history' ? 'modalReceiptPaper' : 'receiptPaper');
         const d = getActiveDocData();
         downloadModal.style.display = 'none';
+        showToast('appToast', `Preparing ${d.docNumber} (${format.toUpperCase()})...`);
 
         if (format === 'image') {
           const canvas = await captureReceiptCanvas(targetEl);
-          if (!canvas) return;
-          const a = document.createElement('a');
-          a.href = canvas.toDataURL('image/png');
-          a.download = `${d.docNumber}.png`;
-          a.click();
+          if (!canvas) {
+            showToast('appToast', 'Could not render image. Try Print / Save as PDF.', true);
+            return;
+          }
+          triggerBlobDownload(canvas.toDataURL('image/png'), `${d.docNumber}.png`);
+          showToast('appToast', `Downloaded ${d.docNumber}.png`);
           return;
         }
 
@@ -1211,22 +1242,23 @@
           const wb = XLSX.utils.book_new();
           XLSX.utils.book_append_sheet(wb, ws, 'Receipt');
           XLSX.writeFile(wb, `${d.docNumber}.xlsx`);
+          showToast('appToast', `Downloaded ${d.docNumber}.xlsx`);
           return;
         }
 
         if (format === 'word') {
           const htmlContent = `<html><head><meta charset="utf-8"><title>${d.docNumber}</title></head><body>${targetEl ? targetEl.outerHTML : ''}</body></html>`;
           const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = `${d.docNumber}.doc`;
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+          triggerBlobDownload(blob, `${d.docNumber}.doc`);
+          showToast('appToast', `Downloaded ${d.docNumber}.doc`);
           return;
         }
 
         const canvas = await captureReceiptCanvas(targetEl);
-        if (!canvas || !window.jspdf) return window.print();
+        if (!canvas || !window.jspdf) {
+          showToast('appToast', 'PDF library fallback: opening print dialog.', true);
+          return window.print();
+        }
         const { jsPDF } = window.jspdf;
         const pdfFormat = paperSize === 'receipt80' ? [80, 220] : paperSize;
         const pdf = new jsPDF(orientation, 'mm', pdfFormat);
@@ -1235,6 +1267,7 @@
         const pageH = (canvas.height * pageW) / canvas.width;
         pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', margin, margin, pageW, pageH);
         pdf.save(`${d.docNumber}-${paperSize}.pdf`);
+        showToast('appToast', `Downloaded ${d.docNumber}-${paperSize}.pdf`);
       } finally {
         if (dlBtn) { dlBtn.disabled = false; dlBtn.textContent = 'Download'; }
       }
@@ -1252,24 +1285,29 @@
       const isHist = target === 'history' && selectedHistoryDoc;
       const el = document.getElementById(isHist ? 'modalReceiptPaper' : 'receiptPaper');
       const num = isHist ? selectedHistoryDoc.doc_number : docNumber.value;
+      const client = isHist ? (selectedHistoryDoc.cust_name || '-') : (custName.value || '-');
       const total = isHist ? fmtMoney(selectedHistoryDoc.grand_total, selectedHistoryDoc.currency) : fmtMoney(lastGrandTotal);
       const biz = isHist ? selectedHistoryDoc.biz_name : ((currentUser && currentUser.biz_name) || 'QuickReceipt');
-      const text = `${biz} #${num} | Total: ${total}`;
+      const text = `${biz}\n${isHist ? selectedHistoryDoc.doc_type : docType.value} #${num}\nClient: ${client}\nTotal: ${total}\n${location.origin}`;
 
       const canvas = await captureReceiptCanvas(el);
       if (canvas && navigator.share) {
         const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
-        const file = new File([blob], `${num || 'receipt'}.png`, { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], title: `${biz} #${num}`, text }); return; } catch (e) { return; }
+        if (blob) {
+          const file = new File([blob], `${num || 'receipt'}.png`, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], title: `${biz} #${num}`, text }); return; } catch { /* fallback */ }
+          }
         }
-        try { await navigator.share({ title: `${biz} #${num}`, text, url: location.href }); return; } catch (e) { return; }
+        try { await navigator.share({ title: `${biz} #${num}`, text, url: location.href }); return; } catch { /* fallback */ }
       }
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(text).catch(() => {});
-        showToast('appToast', 'Receipt details copied. Paste anywhere to share.');
+        showToast('appToast', 'Receipt details copied. Opening WhatsApp...');
       }
-      alert(text);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
     async function saveDocument() {
